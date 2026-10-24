@@ -207,6 +207,10 @@ public:
 	void setRevealedPlots(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly = false);
 	void setAllPlotTypes(PlotTypes ePlotType);
 
+	void RecomputeVisibilityHashes();
+	void SetVisibilityHashesDirty();
+	bool IsVisibilityHashesDirty() const;
+
 	void doTurn();
 
 	void updateFog();
@@ -449,6 +453,7 @@ protected:
 	int m_iGridSize; // not serialized as it is always w*h
 	int m_iLandPlots;
 	int m_iOwnedPlots;
+	bool m_bVisibilityHashesDirty; // not serialized
 	int m_iTopLatitude;
 	int m_iBottomLatitude;
 	int m_iNumNaturalWonders;

@@ -1625,6 +1625,9 @@ void CvGame::update()
 	g_ulTContainerCacheThread = GetCurrentThreadId(); // see TContainer::Get
 	UpdateDeferredLayout();
 
+	if (GC.getMap().IsVisibilityHashesDirty())
+		GC.getMap().RecomputeVisibilityHashes();
+
 	if(IsWaitingForBlockingInput())
 	{
 		if(!GC.GetEngineUserInterface()->isDiploActive())

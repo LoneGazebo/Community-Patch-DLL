@@ -617,6 +617,7 @@ public:
 	}
 
 	void flipVisibility(TeamTypes eTeam);
+	uint GetVisibilityHash(TeamTypes eTeam) const;
 	int getVisiblityCount(TeamTypes eTeam);
 	PlotVisibilityChangeResult changeVisibilityCount(TeamTypes eTeam, int iChange, InvisibleTypes eSeeInvisible, bool bInformExplorationTracking, bool bAlwaysSeeInvisible, CvUnit* pUnit = NULL);
 

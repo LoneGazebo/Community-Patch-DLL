@@ -108,6 +108,10 @@ public:
 	void updateTeamStatus();
 	void ClearWarDeclarationCache();
 
+	uint GetVisibilityHash() const;
+	void SetVisibilityHash(uint uiHash);
+	void ChangeVisibilityHash(uint uiChange);
+
 	int getCorporationsEnabledCount() const;
 	bool IsCorporationsEnabled() const;
 	void changeCorporationsEnabledCount(int iChange);
@@ -493,6 +497,7 @@ protected:
 	//we care about iteration speed, so use a vector over a set
 	std::vector<PlayerTypes> m_members;
 	std::map<std::pair<TeamTypes,PlayerTypes>,bool> m_cacheCanDeclareWar;
+	uint m_uiVisibilityHash; // not serialized, see CvMap::RecomputeVisibilityHashes
 	bool m_bIsMinorTeam;
 	bool m_bIsObserverTeam;
 	int m_iCorporationsEnabledCount;

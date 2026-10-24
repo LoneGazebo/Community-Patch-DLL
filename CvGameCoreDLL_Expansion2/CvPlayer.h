@@ -329,6 +329,9 @@ public:
 
 	void updateTimers();
 
+	int GetTeamVisibilityHash() const;
+	void SetTeamVisibilityHash(int iValue);
+
 	bool hasPromotableUnit() const;
 
 	bool hasReadyUnit() const;
@@ -3626,6 +3629,7 @@ protected:
 	std::vector<int> m_aiWarValueLost;
 	std::vector<int> m_aiWarDamageValue;
 	std::vector<int> m_aiWarWeariness;
+	int m_iTeamVisibilityHash; // copy of CvTeam::GetVisibilityHash for the sync check, not serialized
 	std::vector<int> m_aiMostRecentWarScore;
 	std::vector<int> m_aiNumUnitsBuilt;
 	std::vector<int> m_aiProximityToPlayer;
@@ -4493,6 +4497,7 @@ SYNC_ARCHIVE_VAR(bool, m_refuseDefensivePactTrade)
 SYNC_ARCHIVE_VAR(bool, m_refuseBrokeredWarTrade)
 SYNC_ARCHIVE_VAR(bool, m_refuseBrokeredPeaceTrade)
 SYNC_ARCHIVE_VAR(bool, m_refuseResearchAgreementTrade)
+SYNC_ARCHIVE_VAR(int, m_iTeamVisibilityHash)
 SYNC_ARCHIVE_END()
 
 
