@@ -709,7 +709,10 @@ void SqliteLogger::BatchWriter::flush()
 	if (iErrorCode != 0)
 	{
 		SQLITE_LOGGER_REPORT(m_pkOwner, "failed to commit a batch, batch dropped", m_strTableName, iErrorCode);
-		m_pkOwner->m_kConnection.RollbackTransaction();
+		// ROLLBACK as SQL, not Connection::RollbackTransaction(): a host that runs the DLL outside the EXE serves the
+		// DLL's database imports and covers only those it used before; Execute(sql) is one of them and passes
+		// through for this (non-game) connection
+		m_pkOwner->m_kConnection.Execute("ROLLBACK");
 	}
 
 	m_pkResults->Reset();
