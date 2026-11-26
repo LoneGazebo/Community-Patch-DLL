@@ -182,9 +182,6 @@ CvUnit* CvUnitCycler::FindClosest(const CvUnit* pkHeadUnit, bool bSkipHead, bool
 		pkFrom = m_pkPlayer->getCapitalCity()->plot();
 	}
 
-	if (!pkFrom)
-		return NULL;
-
 	int iBestScore = MAX_INT;
 	CvUnit* pBestUnit = NULL;
 	int iLoop = 0;
@@ -199,7 +196,8 @@ CvUnit* CvUnitCycler::FindClosest(const CvUnit* pkHeadUnit, bool bSkipHead, bool
 		if (bSkipShown && FindShown(pLoopUnit->GetID()) != -1)
 			continue;
 
-		int iDistance = plotDistance(*pkFrom, *pLoopUnit->plot());
+		// with no head unit, anchor or capital (a load before the first city) every unit is at distance 0: the oldest wins
+		int iDistance = pkFrom ? plotDistance(*pkFrom, *pLoopUnit->plot()) : 0;
 
 		// Distance plus unlikeness decides; between equals the closer unit wins (no map is 1000 tiles across)
 		int iScore = (iDistance + GetUnitTypeUnlikeness(eLikeType, pLoopUnit->getUnitType())) * 1000 + iDistance;
