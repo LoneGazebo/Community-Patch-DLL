@@ -229,11 +229,12 @@ local tOrderTypeDetails = {
 	},
 };
 
+-- IDs of the advisor icons in each ProductionButtonInstance
 local tAdvisorImages = {
-	[AdvisorTypes.ADVISOR_MILITARY] = Controls.MilitaryRecommendation,
-	[AdvisorTypes.ADVISOR_ECONOMIC] = Controls.EconomicRecommendation,
-	[AdvisorTypes.ADVISOR_FOREIGN] = Controls.ForeignRecommendation,
-	[AdvisorTypes.ADVISOR_SCIENCE] = Controls.ScienceRecommendation,
+	[AdvisorTypes.ADVISOR_MILITARY] = "MilitaryRecommendation",
+	[AdvisorTypes.ADVISOR_ECONOMIC] = "EconomicRecommendation",
+	[AdvisorTypes.ADVISOR_FOREIGN] = "ForeignRecommendation",
+	[AdvisorTypes.ADVISOR_SCIENCE] = "ScienceRecommendation",
 };
 
 local eActivePlayer = Game.GetActivePlayer();
@@ -409,8 +410,8 @@ local function AddProductionButton(eItem, eOrder, ePurchaseYield, strTurnsOrCost
 	end
 
 	-- Advisors
-	for eAdvisor, image in pairs(tAdvisorImages) do
-		image:SetHide(not tOrder.IsRecommendedFunc(eItem, eAdvisor));
+	for eAdvisor, strImageID in pairs(tAdvisorImages) do
+		instance[strImageID]:SetHide(not tOrder.IsRecommendedFunc(eItem, eAdvisor));
 	end
 
 	-- Button callbacks
