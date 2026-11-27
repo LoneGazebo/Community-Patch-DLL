@@ -17,8 +17,6 @@
 // must be included after all other headers
 #include "LintFree.h"
 
-#define NUM_COUNSEL_SLOTS 50
-
 CvAdvisorCounsel::CvAdvisorCounsel(void) : m_aCounsel()
 {
 	Init();
@@ -31,7 +29,6 @@ CvAdvisorCounsel::~CvAdvisorCounsel(void)
 
 void CvAdvisorCounsel::Init(void)
 {
-	m_aCounsel.resize(NUM_COUNSEL_SLOTS);
 	Reset();
 }
 
@@ -42,11 +39,7 @@ void CvAdvisorCounsel::Uninit(void)
 
 void CvAdvisorCounsel::Reset(void)
 {
-	for(uint ui = 0; ui < m_aCounsel.size(); ui++)
-	{
-		m_aCounsel[ui].m_eAdvisor = NO_ADVISOR_TYPE;
-		m_aCounsel[ui].m_iValue = -1;
-	}
+	m_aCounsel.clear();
 }
 
 bool CounselSort(const CvAdvisorCounsel::Counsel& Counsel1, const CvAdvisorCounsel::Counsel& Counsel2)
@@ -78,33 +71,23 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 	Reset();
 
 	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
-	uint uiCounselIndex = 0;
 	Localization::String strLoc;
 
 	if(GET_PLAYER(ePlayer).getNumCities() == 0)
 	{
-		bool bSuccess = false;
 		strLoc = Localization::Lookup("TXT_KEY_BUILD_A_CITY_MCFLY_ECONOMIC");
-		bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_ECONOMIC, strLoc.toUTF8(), 99);
-		ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-		uiCounselIndex++;
+		AddCounselEntry(ADVISOR_ECONOMIC, strLoc.toUTF8(), 99);
 
 		strLoc = Localization::Lookup("TXT_KEY_BUILD_A_CITY_MCFLY_MILITARY");
-		bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_MILITARY, strLoc.toUTF8(), 99);
-		ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-		uiCounselIndex++;
+		AddCounselEntry(ADVISOR_MILITARY, strLoc.toUTF8(), 99);
 
 		strLoc = Localization::Lookup("TXT_KEY_BUILD_A_CITY_MCFLY_SCIENCE");
-		bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_SCIENCE, strLoc.toUTF8(), 99);
-		ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-		uiCounselIndex++;
+		AddCounselEntry(ADVISOR_SCIENCE, strLoc.toUTF8(), 99);
 
 		strLoc = Localization::Lookup("TXT_KEY_BUILD_A_CITY_MCFLY_FOREIGN");
-		bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_FOREIGN, strLoc.toUTF8(), 99);
-		ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-		uiCounselIndex++;
+		AddCounselEntry(ADVISOR_FOREIGN, strLoc.toUTF8(), 99);
 
-		std::stable_sort(&m_aCounsel[0], &m_aCounsel[0] + m_aCounsel.size(), CounselSort);
+		std::stable_sort(m_aCounsel.begin(), m_aCounsel.end(), CounselSort);
 		return;
 	}
 
@@ -122,13 +105,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 			if(pStrategy->GetAdvisor() != NO_ADVISOR_TYPE)
 			{
 				strLoc = Localization::Lookup(pStrategy->GetAdvisorCounselText());
-				bool bSuccess = SetCounselEntry(uiCounselIndex, pStrategy->GetAdvisor(), strLoc.toUTF8(), pStrategy->GetAdvisorCounselImportance());
-				ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-				if(!bSuccess)
-				{
-					break;
-				}
-				uiCounselIndex++;
+				AddCounselEntry(pStrategy->GetAdvisor(), strLoc.toUTF8(), pStrategy->GetAdvisorCounselImportance());
 			}
 		}
 	}
@@ -150,13 +127,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				if(pStrategy->GetAdvisor() != NO_ADVISOR_TYPE)
 				{
 					strLoc = Localization::Lookup(pStrategy->GetAdvisorCounselText());
-					bool bSuccess = SetCounselEntry(uiCounselIndex, pStrategy->GetAdvisor(), strLoc.toUTF8(), pStrategy->GetAdvisorCounselImportance());
-					ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-					if(!bSuccess)
-					{
-						break;
-					}
-					uiCounselIndex++;
+					AddCounselEntry(pStrategy->GetAdvisor(), strLoc.toUTF8(), pStrategy->GetAdvisorCounselImportance());
 				}
 			}
 		}
@@ -180,13 +151,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				{
 					strLoc = Localization::Lookup(pStrategy->GetAdvisorCounselText());
 					strLoc << pLoopCity->getNameKey();
-					bool bSuccess = SetCounselEntry(uiCounselIndex, pStrategy->GetAdvisor(), strLoc.toUTF8(), pStrategy->GetAdvisorCounselImportance());
-					ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-					if(!bSuccess)
-					{
-						break;
-					}
-					uiCounselIndex++;
+					AddCounselEntry(pStrategy->GetAdvisor(), strLoc.toUTF8(), pStrategy->GetAdvisorCounselImportance());
 				}
 			}
 		}
@@ -227,13 +192,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc << GC.getUnitInfo(pPlayerTechs->GetCivTechUniqueUnit(eTech))->GetTextKey();
 					strLoc << GET_PLAYER(ePlayer).getCivilizationInfo().getAdjectiveKey();
 
-					bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_SCIENCE, strLoc.toUTF8(), 2);
-					ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-					if(!bSuccess)
-					{
-						break;
-					}
-					uiCounselIndex++;
+					AddCounselEntry(ADVISOR_SCIENCE, strLoc.toUTF8(), 2);
 					bUniquenessFound = true;
 				}
 
@@ -243,13 +202,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc << pPlayerTechs->GetTechs()->GetEntry(eTech)->GetTextKey();
 					strLoc << GC.getBuildingInfo(pPlayerTechs->GetCivTechUniqueBuilding(eTech))->GetTextKey();
 					strLoc << GET_PLAYER(ePlayer).getCivilizationInfo().getAdjectiveKey();
-					bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_SCIENCE, strLoc.toUTF8(), 2);
-					ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-					if(!bSuccess)
-					{
-						break;
-					}
-					uiCounselIndex++;
+					AddCounselEntry(ADVISOR_SCIENCE, strLoc.toUTF8(), 2);
 					bUniquenessFound = true;
 				}
 
@@ -259,13 +212,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc << pPlayerTechs->GetTechs()->GetEntry(eTech)->GetTextKey();
 					strLoc << GC.getImprovementInfo(pPlayerTechs->GetCivTechUniqueImprovement(eTech))->GetTextKey();
 					strLoc << GET_PLAYER(ePlayer).getCivilizationInfo().getAdjectiveKey();
-					bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_SCIENCE, strLoc.toUTF8(), 2);
-					ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-					if(!bSuccess)
-					{
-						break;
-					}
-					uiCounselIndex++;
+					AddCounselEntry(ADVISOR_SCIENCE, strLoc.toUTF8(), 2);
 					bUniquenessFound = true;
 				}
 
@@ -275,13 +222,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc = Localization::Lookup("TXT_KEY_TECHSTRATEGY_CIV_BONUS");
 					strLoc << pPlayerTechs->GetTechs()->GetEntry(eTech)->GetTextKey();
 					strLoc << GET_PLAYER(ePlayer).getCivilizationInfo().getAdjectiveKey();
-					bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_SCIENCE, strLoc.toUTF8(), 2);
-					ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-					if(!bSuccess)
-					{
-						break;
-					}
-					uiCounselIndex++;
+					AddCounselEntry(ADVISOR_SCIENCE, strLoc.toUTF8(), 2);
 				}
 			}
 
@@ -299,13 +240,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc = Localization::Lookup("TXT_KEY_TECHSTRATEGY_RESOURCE");
 					strLoc << pPlayerTechs->GetTechs()->GetEntry(eTech)->GetTextKey();
 					strLoc << GC.getResourceInfo(eResource)->GetTextKey();
-					bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_SCIENCE, strLoc.toUTF8(), 60);
-					ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-					if (!bSuccess)
-					{
-						break;
-					}
-					uiCounselIndex++;
+					AddCounselEntry(ADVISOR_SCIENCE, strLoc.toUTF8(), 60);
 				}
 			}
 
@@ -367,13 +302,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 					strLoc << GC.getBuildingInfo(eBuilding1)->GetTextKey();
 				}
 
-				bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_SCIENCE, strLoc.toUTF8(), 15);
-				ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-				if(!bSuccess)
-				{
-					break;
-				}
-				uiCounselIndex++;
+				AddCounselEntry(ADVISOR_SCIENCE, strLoc.toUTF8(), 15);
 			}
 
 			for(int i = 0; i < GC.getNumUnitInfos(); i++)
@@ -441,10 +370,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 			strLoc << pPlayerTechs->GetTechs()->GetEntry(eMilitaryUnitTech)->GetTextKey();
 			strLoc << pkUnitInfo->GetTextKey();
 
-			bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_MILITARY, strLoc.toUTF8(), 15);
-			DEBUG_VARIABLE(bSuccess);
-			ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-			uiCounselIndex++;
+			AddCounselEntry(ADVISOR_MILITARY, strLoc.toUTF8(), 15);
 		}
 	}
 
@@ -457,10 +383,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 			strLoc << pPlayerTechs->GetTechs()->GetEntry(eMilitaryBuildingTech)->GetTextKey();
 			strLoc << pkBuildingInfo->GetTextKey();
 
-			bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_MILITARY, strLoc.toUTF8(), 15);
-			DEBUG_VARIABLE(bSuccess);
-			ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-			uiCounselIndex++;
+			AddCounselEntry(ADVISOR_MILITARY, strLoc.toUTF8(), 15);
 		}
 	}
 
@@ -510,13 +433,8 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 			iRating = 99;
 		}
 
-		bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_SCIENCE, strLoc.toUTF8(), iRating);
-		DEBUG_VARIABLE(bSuccess);
-		ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-		uiCounselIndex++;
+		AddCounselEntry(ADVISOR_SCIENCE, strLoc.toUTF8(), iRating);
 	}
-
-
 
 	// diplomacy info
 	// go through all the other major civs and build info on them
@@ -973,13 +891,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 
 		if(eAdvisor != NO_ADVISOR_TYPE)
 		{
-			bool bSuccess = SetCounselEntry(uiCounselIndex, eAdvisor, strLoc.toUTF8(), iMessageRating);
-			ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-			if(!bSuccess)
-			{
-				break;
-			}
-			uiCounselIndex++;
+			AddCounselEntry(eAdvisor, strLoc.toUTF8(), iMessageRating);
 		}
 	}
 
@@ -1086,13 +998,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 
 		if(eAdvisor != NO_ADVISOR_TYPE)
 		{
-			bool bSuccess = SetCounselEntry(uiCounselIndex, eAdvisor, strLoc.toUTF8(), iMessageRating);
-			ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-			if(!bSuccess)
-			{
-				break;
-			}
-			uiCounselIndex++;
+			AddCounselEntry(eAdvisor, strLoc.toUTF8(), iMessageRating);
 		}
 	}
 
@@ -1150,7 +1056,6 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				break;
 			}
 		}
-
 
 		if(iGold <= 0)  // we're bankrupt
 		{
@@ -1297,10 +1202,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 
 		if(iHighestCost > 0)
 		{
-			bool bSuccess = SetCounselEntry(uiCounselIndex, eAdvisor, strLoc.toUTF8(), iMessageRating);
-			DEBUG_VARIABLE(bSuccess);
-			ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-			uiCounselIndex++;
+			AddCounselEntry(eAdvisor, strLoc.toUTF8(), iMessageRating);
 		}
 	}
 
@@ -1372,20 +1274,13 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				strLoc << GET_PLAYER(eCapturingPlayer).getCivilizationInfo().GetTextKey();
 				strLoc << GC.getMinorCivInfo(pMinorCivAI->GetMinorCivType())->GetTextKey();
 
-				bool bSuccess = SetCounselEntry(uiCounselIndex, eAdvisor, strLoc.toUTF8(), iMessageRating);
-				ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-				if(!bSuccess)
-				{
-					break;
-				}
-				uiCounselIndex++;
+				AddCounselEntry(eAdvisor, strLoc.toUTF8(), iMessageRating);
 			}
 
 			continue;
 		}
 
 		CvMinorCivAI* pMinorCivAI = GET_PLAYER(eMinorPlayer).GetMinorCivAI();
-
 
 		if(pMinorCivAI->IsAllies(ePlayer) && pMinorCivAI->IsCloseToNotBeingAllies(ePlayer))
 		{
@@ -1599,13 +1494,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 
 		if(iMessageRating > 0)
 		{
-			bool bSuccess = SetCounselEntry(uiCounselIndex, eAdvisor, strLoc.toUTF8(), iMessageRating);
-			ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-			if(!bSuccess)
-			{
-				break;
-			}
-			uiCounselIndex++;
+			AddCounselEntry(eAdvisor, strLoc.toUTF8(), iMessageRating);
 		}
 	}
 
@@ -1691,13 +1580,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				strLoc << GC.getBuildingInfo(eRecommendedResearchBuilding)->GetTextKey();
 				strLoc << GC.getBuildingInfo(eRecommendedResearchBuilding)->GetTextKey();
 
-				bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_SCIENCE, strLoc.toUTF8(), 20);
-				ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-				if(!bSuccess)
-				{
-					break;
-				}
-				uiCounselIndex++;
+				AddCounselEntry(ADVISOR_SCIENCE, strLoc.toUTF8(), 20);
 
 				break;
 			}
@@ -1816,10 +1699,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 		strLoc << GC.getResourceInfo(eRecommendedResource)->GetTextKey();
 		strLoc << pResourcePlot->getEffectiveOwningCity()->getNameKey();
 
-		bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_ECONOMIC, strLoc.toUTF8(), 20);
-		DEBUG_VARIABLE(bSuccess);
-		ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-		uiCounselIndex++;
+		AddCounselEntry(ADVISOR_ECONOMIC, strLoc.toUTF8(), 20);
 	}
 
 	ResourceTypes eTradableResource = NO_RESOURCE;
@@ -1926,10 +1806,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 		strLoc << GC.getResourceInfo(eTradableResource)->GetTextKey();
 		strLoc << GET_PLAYER(eTargetPlayer).getCivilizationInfo().GetTextKey();
 
-		bool bSuccess = SetCounselEntry(uiCounselIndex, ADVISOR_FOREIGN, strLoc.toUTF8(), 20);
-		DEBUG_VARIABLE(bSuccess);
-		ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-		uiCounselIndex++;
+		AddCounselEntry(ADVISOR_FOREIGN, strLoc.toUTF8(), 20);
 	}
 
 	// search for each advisor type. If there isn't an entry of that type, add the default string
@@ -1971,27 +1848,19 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				break;
 			}
 
-			bool bSuccess = SetCounselEntry(uiCounselIndex, eAdvisorTypes, strLoc.toUTF8(), 0);
-			DEBUG_VARIABLE(bSuccess);
-			ASSERT(bSuccess, "Unable to add counsel to list. Too many strategies running at once");
-			uiCounselIndex++;
+			AddCounselEntry(eAdvisorTypes, strLoc.toUTF8(), 0);
 		}
 	}
 
 	// sort the list
-	std::stable_sort(&m_aCounsel[0], &m_aCounsel[0] + m_aCounsel.size(), CounselSort);
+	std::stable_sort(m_aCounsel.begin(), m_aCounsel.end(), CounselSort);
 }
 
-bool CvAdvisorCounsel::SetCounselEntry(uint uiIndex, AdvisorTypes eAdvisor, const char* strAdvisorCounsel, int iValue)
+void CvAdvisorCounsel::AddCounselEntry(AdvisorTypes eAdvisor, const char* strAdvisorCounsel, int iValue)
 {
-	if(uiIndex >= m_aCounsel.size())
-	{
-		return false;
-	}
-
-	m_aCounsel[uiIndex].m_eAdvisor = eAdvisor;
-	strcpy_s(m_aCounsel[uiIndex].m_strTxtKey, strAdvisorCounsel);
-	m_aCounsel[uiIndex].m_iValue = iValue;
-
-	return true;
+	Counsel kCounsel;
+	kCounsel.m_eAdvisor = eAdvisor;
+	strcpy_s(kCounsel.m_strTxtKey, strAdvisorCounsel);
+	kCounsel.m_iValue = iValue;
+	m_aCounsel.push_back(kCounsel);
 }
