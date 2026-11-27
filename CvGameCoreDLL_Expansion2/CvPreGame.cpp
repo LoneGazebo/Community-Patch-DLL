@@ -3179,7 +3179,9 @@ void setMultiplayerOptions(const std::vector<bool>& mpOptions)
 
 void setNumMinorCivs(int n)
 {
-	s_numMinorCivs = n;
+	// The world size defaults and the setup screens can ask for more city-states than there are slots for them
+	// (Huge asks for 24, the 43 Civs version has 20 slots): keep the number the game can place, so the setup shows it.
+	s_numMinorCivs = std::min(n, static_cast<int>(MAX_MINOR_CIVS));
 }
 
 void setNetID(PlayerTypes p, int id)
