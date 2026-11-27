@@ -242,7 +242,7 @@ local function SetFlagParent( flag )
 	-- DebugFlag( flag, "SetFlagParent" ) end
 	if flag.m_IsSelected then
 		flag.Anchor:ChangeParent( g_SelectedFlags )
-	elseif flag.m_TransportUnit or flag.m_IsAirCraft then
+	elseif flag.m_TransportUnitID or flag.m_IsAirCraft then
 		flag.Anchor:ChangeParent( g_AirCraftFlags )
 	elseif flag.m_IsCivilian then
 		flag.Anchor:ChangeParent( g_CivilianFlags )
@@ -473,21 +473,31 @@ end--SetFlagSelected
 --==========================================================
 local function FinishMove( flag )
 	-- DebugFlag( flag, "FinishMove" ) end
+	-- The unit can be gone already: events for it can still arrive before SerialEventUnitDestroyed removes its flag
+	local unit = flag.m_Player:GetUnitByID( flag.m_UnitID )
+	if not unit or unit:IsDead() then
+		return
+	end
 	-- Have we changed carrier ?
-	local unit = flag.m_Unit
+	-- Keep the carrier's IDs, not the carrier: an upgrade moves the cargo to the new unit
+	-- and deletes the old one before SerialEventUnitDestroyed removes its flag
 	local transportUnit = unit:GetTransportUnit()
-	if flag.m_TransportUnit ~= transportUnit then
-		if flag.m_TransportUnit then
-			local oldCarrier = g_UnitFlags[ flag.m_TransportUnit:GetOwner() ][ flag.m_TransportUnit:GetID() ]
-			if oldCarrier then
-				local cargo = oldCarrier.m_Unit:GetCargo()
+	local transportPlayerID = transportUnit and transportUnit:GetOwner()
+	local transportUnitID = transportUnit and transportUnit:GetID()
+	if flag.m_TransportPlayerID ~= transportPlayerID or flag.m_TransportUnitID ~= transportUnitID then
+		if flag.m_TransportUnitID then
+			local oldCarrier = g_UnitFlags[ flag.m_TransportPlayerID ][ flag.m_TransportUnitID ]
+			local oldCarrierUnit = oldCarrier and oldCarrier.m_Player:GetUnitByID( oldCarrier.m_UnitID )
+			if oldCarrierUnit then
+				local cargo = oldCarrierUnit:GetCargo()
 				oldCarrier.CargoBG:SetHide( cargo < 1 )
 				oldCarrier.Cargo:SetText( cargo )
 			end
 		end
-		flag.m_TransportUnit = transportUnit
+		flag.m_TransportPlayerID = transportPlayerID
+		flag.m_TransportUnitID = transportUnitID
 		if transportUnit then
-			local newCarrier = g_UnitFlags[ transportUnit:GetOwner() ][ transportUnit:GetID() ]
+			local newCarrier = g_UnitFlags[ transportPlayerID ][ transportUnitID ]
 			if newCarrier then
 				local cargo = transportUnit:GetCargo()
 				newCarrier.CargoBG:SetHide( cargo < 1 )
@@ -515,7 +525,10 @@ end
 local function UpdateFlagType( flag )
 	-- DebugFlag( flag, "UpdateFlagType" ) end
 
-	local unit = flag.m_Unit
+	local unit = flag.m_Player:GetUnitByID( flag.m_UnitID )
+	if not unit or unit:IsDead() then
+		return
+	end
 	local textureName, maskName
 
 	if unit:IsEmbarked() then
@@ -635,7 +648,8 @@ local function CreateNewFlag( playerID, unitID, isSelected, isHiddenByFog, isInv
 		---------------------------------------------------------
 		-- store the flag and build the table for this player
 		g_UnitFlags[ playerID ][ unitID ] = flag
-		flag.m_TransportUnit = nil
+		flag.m_TransportPlayerID = nil
+		flag.m_TransportUnitID = nil
 		flag.m_IsAirCraft = isAircraft
 		flag.m_IsCivilian = isCivilian
 		flag.m_IsGarrisoned = unit:IsGarrisoned()
@@ -647,7 +661,6 @@ local function CreateNewFlag( playerID, unitID, isSelected, isHiddenByFog, isInv
 		flag.m_MaxHitPoints = unit:GetMaxHitPoints()
 		flag.m_Player = player
 		flag.m_PlayerID = playerID
-		flag.m_Unit = unit
 		flag.m_UnitID = unitID
 
 		---------------------------------------------------------
@@ -904,8 +917,8 @@ function( playerID, unitID, unitPosition )
 			if UnitMoving( playerID, unitID ) then
 				flag.m_Plot = nil
 			end
-			local targetPlot = flag.m_Unit:GetPlot()
-			if targetPlot ~= plot then
+			local unit = flag.m_Player:GetUnitByID( flag.m_UnitID )
+			if unit and not unit:IsDead() and unit:GetPlot() ~= plot then
 				UpdatePlotFlags( plot )
 				-- DebugFlag( flag, "starting to move: setting flag offset to", 0, 0 ) end
 				return flag.Container:SetOffsetVal( 0, 0 )
