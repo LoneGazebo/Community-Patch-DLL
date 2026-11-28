@@ -1,0 +1,61 @@
+{
+ "format": 1,
+ "tag": "Release-5.4.8",
+ "upstream_commit": "7307aefdf985a4f401a7996a896283557b896e2b",
+ "mods": [
+  {
+   "folder": "(1) Community Patch",
+   "guid": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+   "version": 151
+  },
+  {
+   "folder": "(2) Vox Populi",
+   "guid": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+   "version": 17
+  }
+ ],
+ "game_dir": "C:/vp64-example/game/Sid Meier's Civilization V",
+ "stock_x86_dll": "C:/vp64-example/game/Sid Meier's Civilization V/Assets/DLC/VP_MODPACK_5_4_8/Mods/(1) Community Patch/CvGameCore_Expansion2.dll",
+ "stock_x86_dll_sha256": "4e91c58abd282190b21e8f6bcc68dc0b8d6c845e9435bf6d3e3236e6242c3f82",
+ "player_dll_sha256": "262aee88c5312c4bd4e899da1d8b413c000bc996fa57abfe8d04b87fd37df16e",
+ "player_dll_43_sha256": "01451bd73d0baf8eb2a25112f6381831db8966a85f9b984ef4a452198d635808",
+ "test_db": "C:/vp64-example/data/Civ5DebugDatabase.db",
+ "test_db_sha256": "bd9b8aa1c2a83cff0a935dafc6239a509d3c331a4ba871d20682b6aaddfadd6f",
+ "test_db_source": "example: a snapshot of the game's own database on the Vox Populi modpack",
+ "loc_db": "C:/vp64-example/data/Localization-Merged.db",
+ "loc_db_sha256": "ff9a0997d643da690f3d548ff4a46d11907869483a4277250449fa352f156be0",
+ "reference_saves": {
+  "huge": {
+   "path": "C:/vp64-example/reference-saves/Release-5.4.8-HUGE_0350.Civ5Save",
+   "sha256": "c499d3c6cf83b8baacb57eb950302b68e0aff80510acd5cdbdbdfdd0535188c3",
+   "turn": 350
+  }
+ },
+ "reference_counts": {
+  "tiny": 30569,
+  "standard": 359261,
+  "huge": 685488
+ },
+ "reference_counts_pins": "example: the statistics rows of the save test on the pinned DLL builds",
+ "economic_strategies": 37,
+ "shell_config": "i3",
+ "options": {
+  "Renderer": {
+   "ServerUnits": 1,
+   "ServerCombat": 1,
+   "ServerCities": 1,
+   "ServerLandmarks": 1,
+   "ServerFarmFields": 1,
+   "ServerArc": 0,
+   "ServerPath": 0
+  },
+  "Performance": {
+   "AiUpdateTickMs": 0,
+   "AiSkipVisualDrain": 1,
+   "AiDrainUnordered": 1,
+   "HiddenEmbarks": 1,
+   "GameEventsOneCrossing": 0
+  }
+ },
+ "notes": "An example descriptor for the tests of the exported folder: the fields of Release-5.4.8.json (the maintainers' descriptor, which names their machine folders and is not exported) with example paths. The tests read it only where the real file is absent."
+}

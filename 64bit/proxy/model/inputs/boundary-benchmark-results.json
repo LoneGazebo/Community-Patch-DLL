@@ -1,0 +1,9316 @@
+{
+ "a_idle": {
+  "seconds": 30.42,
+  "turn": [
+   350,
+   350
+  ],
+  "fps": 155.8,
+  "lua_main": {
+   "total": 1163,
+   "per_s": 38.2,
+   "distinct": 56,
+   "returning_share": 1.0,
+   "top": [
+    [
+     "Map.GetPlot",
+     553,
+     553
+    ],
+    [
+     "Plot.CalculateYield",
+     136,
+     136
+    ],
+    [
+     "Plot.GetYieldWithBuild",
+     119,
+     119
+    ],
+    [
+     "Plot.GetBuildTime",
+     90,
+     90
+    ],
+    [
+     "TeamTech.HasTech",
+     82,
+     82
+    ],
+    [
+     "Plot.CanBuild",
+     54,
+     54
+    ],
+    [
+     "Plot.GetBuildProgress",
+     36,
+     36
+    ],
+    [
+     "City.IsHasBuilding",
+     12,
+     12
+    ],
+    [
+     "Player.HasPolicy",
+     7,
+     7
+    ],
+    [
+     "Unit.CanBuild",
+     7,
+     7
+    ],
+    [
+     "City.Plot",
+     5,
+     5
+    ],
+    [
+     "Plot.IsFreshWater",
+     5,
+     5
+    ],
+    [
+     "Player.IsProductionMaxedBuildingClass",
+     4,
+     4
+    ],
+    [
+     "City.IsBuildingsMaxed",
+     4,
+     4
+    ],
+    [
+     "Game.GetBeliefsInReligion",
+     2,
+     2
+    ],
+    [
+     "Team.GetTeamTechs",
+     2,
+     2
+    ],
+    [
+     "Plot.GetTerrainType",
+     2,
+     2
+    ],
+    [
+     "Plot.IsRiver",
+     2,
+     2
+    ],
+    [
+     "Plot.IsLake",
+     2,
+     2
+    ],
+    [
+     "Plot.IsCityConnection",
+     2,
+     2
+    ],
+    [
+     "Plot.IsRevealed",
+     2,
+     2
+    ],
+    [
+     "Game.GetActiveTeam",
+     1,
+     1
+    ],
+    [
+     "Game.IsDebugMode",
+     1,
+     1
+    ],
+    [
+     "Game.GetActivePlayer",
+     1,
+     1
+    ],
+    [
+     "Player.GetCivilizationAdjectiveKey",
+     1,
+     1
+    ]
+   ]
+  },
+  "lua_core_total": 0,
+  "push_main": {
+   "total": 563,
+   "per_s": 18.5,
+   "new_objects": 1,
+   "by_type": {
+    "Plot": 559,
+    "City": 1,
+    "TeamTech": 2,
+    "Unit": 1
+   }
+  },
+  "in_main": {
+   "total": 4589211,
+   "per_s": 150878.2,
+   "distinct": 57,
+   "classes": {
+    "lifetime": 2516335,
+    "static_handle": 1104419,
+    "getter": 958977,
+    "command": 4740,
+    "handle_lookup": 4740
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     745315,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     671568,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::Destroy",
+     410062,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     410052,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     340651,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::QueryInterface",
+     330906,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::IsHuman",
+     326167,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     301080,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     301053,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::slotStatus",
+     296062,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     44881,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlayer::HasTurnTimerExpired",
+     30108,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetActivePlayer",
+     24530,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRevealed",
+     23994,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     23467,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     23467,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetActiveFogOfWarMode",
+     23467,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     23467,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetImprovementType",
+     23467,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     23281,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     23281,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     23281,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetWorldSoundscapeScriptId",
+     23281,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRiver",
+     11749,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::IsGraphicsInitialized",
+     10034,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_core": {
+   "total": 5282,
+   "per_s": 173.7,
+   "distinct": 9,
+   "classes": {
+    "lifetime": 3058,
+    "static_handle": 1390,
+    "getter": 556,
+    "command": 278
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     1390,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     834,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     834,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     556,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     556,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     278,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::Update",
+     278,
+     0,
+     "command"
+    ],
+    [
+     "CvDllPreGame::QueryInterface",
+     278,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::autorun",
+     278,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "out_main": {
+   "total": 1506252,
+   "per_s": 49520.6,
+   "distinct": 3,
+   "classes": {
+    "plumbing": 1501512,
+    "getter": 4740
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     750756,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     750756,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvUserInterface2::IsSPAutoEndTurnEnabled",
+     4740,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_core": {
+   "total": 7784,
+   "per_s": 255.9,
+   "distinct": 11,
+   "classes": {
+    "plumbing": 5004,
+    "getter": 834,
+    "notify": 278,
+    "script": 1668
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     1668,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     1390,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     1390,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     556,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     556,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     556,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     556,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::HasReceivedTurnComplete",
+     278,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetAutorun",
+     278,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::FlushTurnReminders",
+     278,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::allAICivsProcessedThisTurn",
+     278,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "slot": {
+   "lua_main": {
+    "median": 0.0,
+    "p95": 3,
+    "p99": 3,
+    "max": 393,
+    "mean": 0.6
+   },
+   "push_main": {
+    "median": 0.0,
+    "p95": 3,
+    "p99": 3,
+    "max": 12,
+    "mean": 0.3
+   },
+   "in_main": {
+    "median": 2586.0,
+    "p95": 2586,
+    "p99": 11354,
+    "max": 11387,
+    "mean": 2510.0
+   },
+   "in_other": {
+    "median": 0.0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "out_main": {
+    "median": 903.0,
+    "p95": 903,
+    "p99": 903,
+    "max": 1204,
+    "mean": 825.3
+   },
+   "client_all": {
+    "median": 3489.0,
+    "p95": 3492,
+    "p99": 12242,
+    "max": 12293,
+    "mean": 3335.9
+   },
+   "in_core": {
+    "median": 0.0,
+    "p95": 19,
+    "p99": 19,
+    "max": 19,
+    "mean": 2.9
+   },
+   "out_core": {
+    "median": 0.0,
+    "p95": 28,
+    "p99": 28,
+    "max": 28,
+    "mean": 4.3
+   }
+  },
+  "core_busy_s": 0.04,
+  "core_updates": 278,
+  "stalled_s": 0.0,
+  "profile_per_s": [
+   [
+    0,
+    165,
+    165,
+    150742,
+    171,
+    49530,
+    252,
+    1136,
+    9
+   ],
+   [
+    1,
+    165,
+    165,
+    150742,
+    171,
+    49530,
+    252,
+    1344,
+    9
+   ],
+   [
+    2,
+    165,
+    165,
+    150742,
+    171,
+    49530,
+    252,
+    1313,
+    9
+   ],
+   [
+    3,
+    667,
+    67,
+    150722,
+    190,
+    49519,
+    280,
+    1294,
+    10
+   ],
+   [
+    4,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1255,
+    9
+   ],
+   [
+    5,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1267,
+    9
+   ],
+   [
+    6,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1362,
+    9
+   ],
+   [
+    7,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1219,
+    9
+   ],
+   [
+    8,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1149,
+    9
+   ],
+   [
+    9,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1361,
+    9
+   ],
+   [
+    10,
+    0,
+    0,
+    150709,
+    190,
+    49515,
+    280,
+    1244,
+    10
+   ],
+   [
+    11,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1183,
+    9
+   ],
+   [
+    12,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1182,
+    9
+   ],
+   [
+    13,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1311,
+    9
+   ],
+   [
+    14,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1352,
+    9
+   ],
+   [
+    15,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1192,
+    9
+   ],
+   [
+    16,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1270,
+    9
+   ],
+   [
+    17,
+    0,
+    0,
+    150709,
+    190,
+    49515,
+    280,
+    1338,
+    10
+   ],
+   [
+    18,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1227,
+    9
+   ],
+   [
+    19,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1152,
+    9
+   ],
+   [
+    20,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1282,
+    9
+   ],
+   [
+    21,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1275,
+    9
+   ],
+   [
+    22,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1161,
+    9
+   ],
+   [
+    23,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1154,
+    9
+   ],
+   [
+    24,
+    0,
+    0,
+    150709,
+    190,
+    49515,
+    280,
+    1368,
+    10
+   ],
+   [
+    25,
+    0,
+    0,
+    150741,
+    171,
+    49530,
+    252,
+    1189,
+    9
+   ],
+   [
+    26,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1327,
+    9
+   ],
+   [
+    27,
+    0,
+    0,
+    150732,
+    171,
+    49525,
+    252,
+    1318,
+    9
+   ],
+   [
+    28,
+    0,
+    0,
+    149891,
+    171,
+    49234,
+    252,
+    1208,
+    9
+   ],
+   [
+    29,
+    0,
+    0,
+    150742,
+    171,
+    49530,
+    252,
+    1302,
+    9
+   ],
+   [
+    30,
+    0,
+    0,
+    56882,
+    76,
+    19852,
+    112,
+    679,
+    4
+   ]
+  ],
+  "fps_est": 155.8
+ },
+ "b_panzoom": {
+  "seconds": 30.42,
+  "turn": [
+   350,
+   350
+  ],
+  "fps": 153.6,
+  "lua_main": {
+   "total": 27682,
+   "per_s": 910.1,
+   "distinct": 177,
+   "returning_share": 1.0,
+   "top": [
+    [
+     "Unit.IsHasPromotion",
+     17179,
+     17179
+    ],
+    [
+     "Plot.GetBestDefender",
+     347,
+     347
+    ],
+    [
+     "Unit.IsEmbarked",
+     321,
+     321
+    ],
+    [
+     "Unit.GetDomainType",
+     320,
+     320
+    ],
+    [
+     "Plot.GetX",
+     289,
+     289
+    ],
+    [
+     "Plot.GetY",
+     289,
+     289
+    ],
+    [
+     "Map.GetPlot",
+     275,
+     275
+    ],
+    [
+     "Unit.GetBaseCombatStrength",
+     252,
+     252
+    ],
+    [
+     "Plot.IsHills",
+     231,
+     231
+    ],
+    [
+     "Unit.CanEverRangeStrikeAt",
+     211,
+     211
+    ],
+    [
+     "Unit.IsRanged",
+     211,
+     211
+    ],
+    [
+     "Unit.IsPromotionReady",
+     211,
+     211
+    ],
+    [
+     "Game.GetActiveTeam",
+     205,
+     205
+    ],
+    [
+     "Plot.IsRevealed",
+     205,
+     205
+    ],
+    [
+     "Plot.IsCity",
+     203,
+     203
+    ],
+    [
+     "Game.GetActivePlayer",
+     195,
+     195
+    ],
+    [
+     "Plot.IsVisible",
+     194,
+     194
+    ],
+    [
+     "Unit.IsCityAttackOnly",
+     193,
+     193
+    ],
+    [
+     "Player.GetTotalPopulation",
+     156,
+     156
+    ],
+    [
+     "Player.IsEmpireUnhappy",
+     156,
+     156
+    ],
+    [
+     "Unit.GetDamage",
+     156,
+     156
+    ],
+    [
+     "Unit.GetOwner",
+     119,
+     119
+    ],
+    [
+     "Plot.GetTerrainType",
+     118,
+     118
+    ],
+    [
+     "Plot.IsFriendlyTerritory",
+     117,
+     117
+    ],
+    [
+     "Plot.IsRoughGround",
+     117,
+     117
+    ]
+   ]
+  },
+  "lua_core_total": 0,
+  "push_main": {
+   "total": 659,
+   "per_s": 21.7,
+   "new_objects": 143,
+   "by_type": {
+    "Plot": 393,
+    "City": 11,
+    "TeamTech": 2,
+    "Unit": 253
+   }
+  },
+  "in_main": {
+   "total": 7510501,
+   "per_s": 246920.6,
+   "distinct": 75,
+   "classes": {
+    "lifetime": 3303412,
+    "static_handle": 1628134,
+    "getter": 2568895,
+    "command": 5095,
+    "handle_lookup": 4965
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     1017550,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     662759,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     404803,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     404803,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     336337,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::QueryInterface",
+     326422,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::IsHuman",
+     321750,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     297001,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     297001,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::slotStatus",
+     292050,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRevealed",
+     280651,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     279196,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     279196,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetActiveFogOfWarMode",
+     269788,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     269788,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetImprovementType",
+     269788,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     262476,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     262476,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     262476,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetWorldSoundscapeScriptId",
+     262476,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRiver",
+     134760,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     44272,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlayer::HasTurnTimerExpired",
+     29700,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetActivePlayer",
+     24194,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetGameAsynch",
+     19026,
+     1,
+     "static_handle"
+    ]
+   ]
+  },
+  "in_core": {
+   "total": 5282,
+   "per_s": 173.7,
+   "distinct": 9,
+   "classes": {
+    "lifetime": 3058,
+    "static_handle": 1390,
+    "getter": 556,
+    "command": 278
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     1390,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     834,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     834,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     556,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     556,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     278,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::Update",
+     278,
+     0,
+     "command"
+    ],
+    [
+     "CvDllPreGame::QueryInterface",
+     278,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::autorun",
+     278,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_other": {
+   "total": 214,
+   "per_s": 7.0,
+   "distinct": 13,
+   "classes": {
+    "lifetime": 100,
+    "static_handle": 60,
+    "getter": 54
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     40,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetMap",
+     20,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllMap::Destroy",
+     20,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     20,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     20,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     20,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     14,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     14,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     14,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetEffectTypeTag",
+     14,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetFeatureInfo",
+     6,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllFeatureInfo::Destroy",
+     6,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllFeatureInfo::GetEffectTypeTag",
+     6,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_main": {
+   "total": 1486952,
+   "per_s": 48886.1,
+   "distinct": 3,
+   "classes": {
+    "plumbing": 1482280,
+    "getter": 4672
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     741140,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     741140,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvUserInterface2::IsSPAutoEndTurnEnabled",
+     4672,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_core": {
+   "total": 7784,
+   "per_s": 255.9,
+   "distinct": 11,
+   "classes": {
+    "plumbing": 5004,
+    "getter": 834,
+    "notify": 278,
+    "script": 1668
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     1668,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     1390,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     1390,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     556,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     556,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     556,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     556,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::HasReceivedTurnComplete",
+     278,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetAutorun",
+     278,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::FlushTurnReminders",
+     278,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::allAICivsProcessedThisTurn",
+     278,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "slot": {
+   "lua_main": {
+    "median": 0.0,
+    "p95": 16,
+    "p99": 613,
+    "max": 619,
+    "mean": 15.2
+   },
+   "push_main": {
+    "median": 0.0,
+    "p95": 2,
+    "p99": 6,
+    "max": 6,
+    "mean": 0.4
+   },
+   "in_main": {
+    "median": 2586.0,
+    "p95": 11620,
+    "p99": 13808,
+    "max": 22835,
+    "mean": 4116.2
+   },
+   "in_other": {
+    "median": 0.0,
+    "p95": 0,
+    "p99": 0,
+    "max": 154,
+    "mean": 0.1
+   },
+   "out_main": {
+    "median": 903.0,
+    "p95": 907,
+    "p99": 1204,
+    "max": 1208,
+    "mean": 814.7
+   },
+   "client_all": {
+    "median": 3489.0,
+    "p95": 12288,
+    "p99": 14864,
+    "max": 23738,
+    "mean": 4946.2
+   },
+   "in_core": {
+    "median": 0.0,
+    "p95": 19,
+    "p99": 19,
+    "max": 19,
+    "mean": 2.9
+   },
+   "out_core": {
+    "median": 0.0,
+    "p95": 28,
+    "p99": 28,
+    "max": 28,
+    "mean": 4.3
+   }
+  },
+  "core_busy_s": 0.04,
+  "core_updates": 278,
+  "stalled_s": 0.0,
+  "profile_per_s": [
+   [
+    0,
+    80,
+    10,
+    258239,
+    171,
+    47744,
+    252,
+    1223,
+    9
+   ],
+   [
+    1,
+    32,
+    4,
+    168898,
+    171,
+    49237,
+    252,
+    1590,
+    9
+   ],
+   [
+    2,
+    96,
+    12,
+    214306,
+    171,
+    49554,
+    252,
+    1193,
+    9
+   ],
+   [
+    3,
+    2617,
+    44,
+    335881,
+    171,
+    48113,
+    252,
+    1329,
+    9
+   ],
+   [
+    4,
+    1291,
+    22,
+    271403,
+    171,
+    49570,
+    252,
+    1226,
+    9
+   ],
+   [
+    5,
+    143,
+    19,
+    290525,
+    190,
+    49803,
+    280,
+    1376,
+    10
+   ],
+   [
+    6,
+    1932,
+    30,
+    237332,
+    171,
+    48435,
+    252,
+    1226,
+    9
+   ],
+   [
+    7,
+    3760,
+    42,
+    241006,
+    171,
+    49915,
+    252,
+    1281,
+    9
+   ],
+   [
+    8,
+    1302,
+    20,
+    259864,
+    171,
+    47463,
+    252,
+    1186,
+    9
+   ],
+   [
+    9,
+    96,
+    12,
+    220034,
+    171,
+    49855,
+    252,
+    1307,
+    9
+   ],
+   [
+    10,
+    48,
+    6,
+    177897,
+    171,
+    48639,
+    252,
+    1206,
+    9
+   ],
+   [
+    11,
+    90,
+    33,
+    146827,
+    171,
+    49233,
+    252,
+    1365,
+    9
+   ],
+   [
+    12,
+    1856,
+    69,
+    272229,
+    190,
+    48684,
+    280,
+    1591,
+    10
+   ],
+   [
+    13,
+    2516,
+    30,
+    237285,
+    171,
+    49590,
+    252,
+    1262,
+    9
+   ],
+   [
+    14,
+    111,
+    15,
+    289629,
+    171,
+    48956,
+    252,
+    1212,
+    9
+   ],
+   [
+    15,
+    112,
+    14,
+    215951,
+    171,
+    48956,
+    252,
+    1295,
+    9
+   ],
+   [
+    16,
+    1929,
+    28,
+    258692,
+    171,
+    48984,
+    252,
+    1197,
+    9
+   ],
+   [
+    17,
+    674,
+    15,
+    255898,
+    171,
+    47451,
+    252,
+    1353,
+    9
+   ],
+   [
+    18,
+    127,
+    17,
+    265341,
+    171,
+    49863,
+    252,
+    1533,
+    9
+   ],
+   [
+    19,
+    527,
+    13,
+    231289,
+    190,
+    48640,
+    280,
+    1516,
+    10
+   ],
+   [
+    20,
+    1294,
+    22,
+    256281,
+    171,
+    48972,
+    252,
+    1271,
+    9
+   ],
+   [
+    21,
+    1343,
+    26,
+    250719,
+    171,
+    48378,
+    252,
+    1347,
+    9
+   ],
+   [
+    22,
+    128,
+    16,
+    216188,
+    171,
+    49863,
+    252,
+    1206,
+    9
+   ],
+   [
+    23,
+    1288,
+    20,
+    316984,
+    171,
+    47764,
+    252,
+    1312,
+    9
+   ],
+   [
+    24,
+    1903,
+    25,
+    224876,
+    171,
+    49879,
+    252,
+    1199,
+    9
+   ],
+   [
+    25,
+    127,
+    17,
+    346892,
+    171,
+    48358,
+    252,
+    1326,
+    9
+   ],
+   [
+    26,
+    95,
+    13,
+    217764,
+    190,
+    48034,
+    280,
+    1446,
+    10
+   ],
+   [
+    27,
+    679,
+    20,
+    270396,
+    171,
+    48968,
+    252,
+    1232,
+    9
+   ],
+   [
+    28,
+    1327,
+    24,
+    247005,
+    171,
+    48374,
+    252,
+    1147,
+    9
+   ],
+   [
+    29,
+    111,
+    15,
+    220539,
+    171,
+    49257,
+    252,
+    1338,
+    9
+   ],
+   [
+    30,
+    48,
+    6,
+    91746,
+    76,
+    19517,
+    112,
+    609,
+    4
+   ]
+  ],
+  "fps_est": 153.7
+ },
+ "c_cityview": {
+  "seconds": 15.33,
+  "turn": [
+   350,
+   350
+  ],
+  "fps": 0.0,
+  "lua_main": {
+   "total": 1221,
+   "per_s": 79.6,
+   "distinct": 61,
+   "returning_share": 1.0,
+   "top": [
+    [
+     "Map.GetPlot",
+     571,
+     571
+    ],
+    [
+     "Plot.GetBuildTime",
+     89,
+     89
+    ],
+    [
+     "Plot.CalculateYield",
+     85,
+     85
+    ],
+    [
+     "Player.IsAlive",
+     84,
+     84
+    ],
+    [
+     "Plot.GetYieldWithBuild",
+     68,
+     68
+    ],
+    [
+     "Plot.CanBuild",
+     54,
+     54
+    ],
+    [
+     "TeamTech.HasTech",
+     47,
+     47
+    ],
+    [
+     "Plot.GetBuildProgress",
+     35,
+     35
+    ],
+    [
+     "Player.IsMinorCiv",
+     30,
+     30
+    ],
+    [
+     "Player.GetTeam",
+     21,
+     21
+    ],
+    [
+     "Team.IsHasMet",
+     21,
+     21
+    ],
+    [
+     "Player.IsMinorCivActiveQuestForPlayer",
+     20,
+     20
+    ],
+    [
+     "City.IsHasBuilding",
+     9,
+     9
+    ],
+    [
+     "Plot.GetTerrainType",
+     8,
+     8
+    ],
+    [
+     "City.GetCityIndexPlot",
+     7,
+     7
+    ],
+    [
+     "Player.HasPolicy",
+     6,
+     6
+    ],
+    [
+     "City.Plot",
+     5,
+     5
+    ],
+    [
+     "City.IsBuildingsMaxed",
+     4,
+     4
+    ],
+    [
+     "Plot.IsFreshWater",
+     4,
+     4
+    ],
+    [
+     "Player.IsProductionMaxedBuildingClass",
+     3,
+     3
+    ],
+    [
+     "Game.GetBeliefsInReligion",
+     2,
+     2
+    ],
+    [
+     "Player.IsPolicyBlocked",
+     2,
+     2
+    ],
+    [
+     "Player.GetQuestData1",
+     2,
+     2
+    ],
+    [
+     "Team.GetTeamTechs",
+     2,
+     2
+    ],
+    [
+     "Plot.IsRiver",
+     2,
+     2
+    ]
+   ]
+  },
+  "lua_core_total": 0,
+  "push_main": {
+   "total": 586,
+   "per_s": 38.2,
+   "new_objects": 5,
+   "by_type": {
+    "Plot": 583,
+    "City": 1,
+    "TeamTech": 2
+   }
+  },
+  "in_main": {
+   "total": 2244644,
+   "per_s": 146389.8,
+   "distinct": 49,
+   "classes": {
+    "lifetime": 1243152,
+    "static_handle": 543102,
+    "getter": 458390
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     367690,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     334880,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     201180,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     201180,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     168700,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::QueryInterface",
+     166180,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::IsHuman",
+     163800,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     151200,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     151200,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::slotStatus",
+     148680,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     22540,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlayer::HasTurnTimerExpired",
+     15120,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRevealed",
+     9968,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetActivePlayer",
+     9940,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     9232,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     9232,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetActiveFogOfWarMode",
+     9232,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     9232,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetImprovementType",
+     9232,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     8528,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     8528,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     8528,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetWorldSoundscapeScriptId",
+     8528,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::IsGraphicsInitialized",
+     5040,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetGameState",
+     4900,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_core": {
+   "total": 2660,
+   "per_s": 173.5,
+   "distinct": 9,
+   "classes": {
+    "lifetime": 1540,
+    "static_handle": 700,
+    "getter": 280,
+    "command": 140
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     700,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     420,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     420,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     280,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     280,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     140,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::Update",
+     140,
+     0,
+     "command"
+    ],
+    [
+     "CvDllPreGame::QueryInterface",
+     140,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::autorun",
+     140,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "out_main": {
+   "total": 739760,
+   "per_s": 48245.2,
+   "distinct": 2,
+   "classes": {
+    "plumbing": 739760
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     369880,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     369880,
+     0,
+     "plumbing"
+    ]
+   ]
+  },
+  "out_core": {
+   "total": 3920,
+   "per_s": 255.7,
+   "distinct": 11,
+   "classes": {
+    "plumbing": 2520,
+    "getter": 420,
+    "notify": 140,
+    "script": 840
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     840,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     700,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     700,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     280,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     280,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     280,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     280,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::HasReceivedTurnComplete",
+     140,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetAutorun",
+     140,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::FlushTurnReminders",
+     140,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::allAICivsProcessedThisTurn",
+     140,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "slot": {
+   "lua_main": {
+    "median": 0,
+    "p95": 3,
+    "p99": 3,
+    "max": 651,
+    "mean": 1.3
+   },
+   "push_main": {
+    "median": 0,
+    "p95": 3,
+    "p99": 3,
+    "max": 16,
+    "mean": 0.6
+   },
+   "in_main": {
+    "median": 2544,
+    "p95": 2544,
+    "p99": 8585,
+    "max": 9433,
+    "mean": 2439.7
+   },
+   "in_other": {
+    "median": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "out_main": {
+    "median": 882,
+    "p95": 882,
+    "p99": 1176,
+    "max": 1176,
+    "mean": 804.0
+   },
+   "client_all": {
+    "median": 3426,
+    "p95": 3429,
+    "p99": 9175,
+    "max": 10318,
+    "mean": 3245.0
+   },
+   "in_core": {
+    "median": 0,
+    "p95": 19,
+    "p99": 19,
+    "max": 19,
+    "mean": 2.9
+   },
+   "out_core": {
+    "median": 0,
+    "p95": 28,
+    "p99": 28,
+    "max": 28,
+    "mean": 4.3
+   }
+  },
+  "core_busy_s": 0.02,
+  "core_updates": 140,
+  "stalled_s": 0.0,
+  "profile_per_s": [
+   [
+    0,
+    163,
+    163,
+    144950,
+    171,
+    47850,
+    252,
+    1121,
+    9
+   ],
+   [
+    1,
+    167,
+    167,
+    148342,
+    171,
+    49026,
+    252,
+    1358,
+    9
+   ],
+   [
+    2,
+    163,
+    163,
+    144950,
+    171,
+    47850,
+    252,
+    1157,
+    9
+   ],
+   [
+    3,
+    726,
+    91,
+    144083,
+    190,
+    47548,
+    280,
+    1392,
+    10
+   ],
+   [
+    4,
+    0,
+    0,
+    143254,
+    171,
+    47262,
+    252,
+    1412,
+    9
+   ],
+   [
+    5,
+    0,
+    0,
+    147494,
+    171,
+    48732,
+    252,
+    1189,
+    9
+   ],
+   [
+    6,
+    0,
+    0,
+    147494,
+    171,
+    48732,
+    252,
+    1390,
+    9
+   ],
+   [
+    7,
+    0,
+    0,
+    145798,
+    171,
+    48144,
+    252,
+    1271,
+    9
+   ],
+   [
+    8,
+    0,
+    0,
+    147494,
+    171,
+    48732,
+    252,
+    1212,
+    9
+   ],
+   [
+    9,
+    0,
+    0,
+    145798,
+    171,
+    48144,
+    252,
+    1306,
+    9
+   ],
+   [
+    10,
+    0,
+    0,
+    145779,
+    190,
+    48136,
+    280,
+    1369,
+    10
+   ],
+   [
+    11,
+    0,
+    0,
+    147494,
+    171,
+    48732,
+    252,
+    1262,
+    9
+   ],
+   [
+    12,
+    0,
+    0,
+    145798,
+    171,
+    48144,
+    252,
+    1242,
+    9
+   ],
+   [
+    13,
+    0,
+    0,
+    146646,
+    171,
+    48438,
+    252,
+    1325,
+    9
+   ],
+   [
+    14,
+    0,
+    0,
+    144950,
+    171,
+    47850,
+    252,
+    1268,
+    9
+   ],
+   [
+    15,
+    0,
+    0,
+    51776,
+    57,
+    15558,
+    84,
+    381,
+    3
+   ]
+  ],
+  "fps_est": 155.3
+ },
+ "d_techtree": {
+  "seconds": 15.35,
+  "turn": [
+   350,
+   350
+  ],
+  "fps": 0.0,
+  "lua_main": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "returning_share": null,
+   "top": []
+  },
+  "lua_core_total": 0,
+  "push_main": {
+   "total": 0,
+   "per_s": 0.0,
+   "new_objects": 0,
+   "by_type": {}
+  },
+  "in_main": {
+   "total": 2115555,
+   "per_s": 137821.2,
+   "distinct": 53,
+   "classes": {
+    "lifetime": 1153733,
+    "static_handle": 507954,
+    "getter": 451722,
+    "handle_lookup": 2146
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     342031,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     306035,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     186829,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     186829,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     155234,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::QueryInterface",
+     150801,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::IsHuman",
+     148655,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     137220,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     137220,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::slotStatus",
+     134933,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     20442,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlayer::HasTurnTimerExpired",
+     13722,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRevealed",
+     13168,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     12976,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     12976,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetActiveFogOfWarMode",
+     12976,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     12976,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetImprovementType",
+     12976,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     12784,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     12784,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     12784,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetWorldSoundscapeScriptId",
+     12784,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetActivePlayer",
+     11153,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRiver",
+     6496,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::IsGraphicsInitialized",
+     4574,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_core": {
+   "total": 2679,
+   "per_s": 174.5,
+   "distinct": 9,
+   "classes": {
+    "lifetime": 1551,
+    "static_handle": 705,
+    "getter": 282,
+    "command": 141
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     705,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     423,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     423,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     282,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     282,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     141,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::Update",
+     141,
+     0,
+     "command"
+    ],
+    [
+     "CvDllPreGame::QueryInterface",
+     141,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::autorun",
+     141,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "out_main": {
+   "total": 684126,
+   "per_s": 44568.5,
+   "distinct": 2,
+   "classes": {
+    "plumbing": 684126
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     342063,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     342063,
+     0,
+     "plumbing"
+    ]
+   ]
+  },
+  "out_core": {
+   "total": 3948,
+   "per_s": 257.2,
+   "distinct": 11,
+   "classes": {
+    "plumbing": 2538,
+    "getter": 423,
+    "notify": 141,
+    "script": 846
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     846,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     705,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     705,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     282,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     282,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     282,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     282,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::HasReceivedTurnComplete",
+     141,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetAutorun",
+     141,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::FlushTurnReminders",
+     141,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::allAICivsProcessedThisTurn",
+     141,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "slot": {
+   "lua_main": {
+    "median": 0.0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "push_main": {
+    "median": 0.0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "in_main": {
+    "median": 1825.5,
+    "p95": 2584,
+    "p99": 11149,
+    "max": 12870,
+    "mean": 2299.2
+   },
+   "in_other": {
+    "median": 0.0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "out_main": {
+    "median": 600.0,
+    "p95": 900,
+    "p99": 1200,
+    "max": 1200,
+    "mean": 743.5
+   },
+   "client_all": {
+    "median": 2462.5,
+    "p95": 3484,
+    "p99": 11749,
+    "max": 14070,
+    "mean": 3042.8
+   },
+   "in_core": {
+    "median": 0.0,
+    "p95": 19,
+    "p99": 19,
+    "max": 19,
+    "mean": 2.9
+   },
+   "out_core": {
+    "median": 0.0,
+    "p95": 28,
+    "p99": 28,
+    "max": 28,
+    "mean": 4.3
+   }
+  },
+  "core_busy_s": 0.02,
+  "core_updates": 140,
+  "stalled_s": 0.0,
+  "profile_per_s": [
+   [
+    0,
+    0,
+    0,
+    134853,
+    171,
+    43674,
+    252,
+    1569,
+    9
+   ],
+   [
+    1,
+    0,
+    0,
+    139008,
+    190,
+    45119,
+    280,
+    1438,
+    10
+   ],
+   [
+    2,
+    0,
+    0,
+    138415,
+    171,
+    44915,
+    252,
+    1203,
+    9
+   ],
+   [
+    3,
+    0,
+    0,
+    132270,
+    171,
+    42774,
+    252,
+    1312,
+    9
+   ],
+   [
+    4,
+    0,
+    0,
+    121938,
+    171,
+    39174,
+    252,
+    1356,
+    9
+   ],
+   [
+    5,
+    0,
+    0,
+    142602,
+    171,
+    46374,
+    252,
+    1472,
+    9
+   ],
+   [
+    6,
+    0,
+    0,
+    138297,
+    171,
+    44874,
+    252,
+    1263,
+    9
+   ],
+   [
+    7,
+    0,
+    0,
+    140969,
+    171,
+    45807,
+    252,
+    1350,
+    9
+   ],
+   [
+    8,
+    0,
+    0,
+    140759,
+    190,
+    45727,
+    280,
+    1512,
+    10
+   ],
+   [
+    9,
+    0,
+    0,
+    133992,
+    171,
+    43374,
+    252,
+    1317,
+    9
+   ],
+   [
+    10,
+    0,
+    0,
+    142602,
+    171,
+    46374,
+    252,
+    1340,
+    9
+   ],
+   [
+    11,
+    0,
+    0,
+    135714,
+    171,
+    43974,
+    252,
+    1221,
+    9
+   ],
+   [
+    12,
+    0,
+    0,
+    140019,
+    171,
+    45474,
+    252,
+    1191,
+    9
+   ],
+   [
+    13,
+    0,
+    0,
+    134853,
+    171,
+    43674,
+    252,
+    1232,
+    9
+   ],
+   [
+    14,
+    0,
+    0,
+    143463,
+    171,
+    46674,
+    252,
+    1278,
+    9
+   ],
+   [
+    15,
+    0,
+    0,
+    55536,
+    57,
+    16058,
+    84,
+    444,
+    3
+   ]
+  ],
+  "fps_est": 140.6
+ },
+ "e1_tooltips": {
+  "seconds": 20.37,
+  "turn": [
+   350,
+   350
+  ],
+  "fps": 155.8,
+  "lua_main": {
+   "total": 3496,
+   "per_s": 171.7,
+   "distinct": 290,
+   "returning_share": 0.9808,
+   "top": [
+    [
+     "Unit.IsHasPromotion",
+     1257,
+     1257
+    ],
+    [
+     "Map.GetPlot",
+     524,
+     524
+    ],
+    [
+     "Player.GetTeam",
+     167,
+     167
+    ],
+    [
+     "Player.IsAlive",
+     147,
+     147
+    ],
+    [
+     "Team.IsHasMet",
+     88,
+     88
+    ],
+    [
+     "Player.CountNumBuildings",
+     76,
+     76
+    ],
+    [
+     "Deal.GetNextItem",
+     64,
+     42
+    ],
+    [
+     "Plot.CalculateYield",
+     51,
+     51
+    ],
+    [
+     "Game.GetActiveTeam",
+     44,
+     44
+    ],
+    [
+     "Player.IsMinorCiv",
+     44,
+     44
+    ],
+    [
+     "Team.IsAtWar",
+     32,
+     32
+    ],
+    [
+     "Player.GetName",
+     28,
+     28
+    ],
+    [
+     "Player.GetCivilizationShortDescription",
+     28,
+     28
+    ],
+    [
+     "Player.IsAllies",
+     24,
+     24
+    ],
+    [
+     "Deal.ResetIterator",
+     24,
+     0
+    ],
+    [
+     "Player.IsFriends",
+     20,
+     20
+    ],
+    [
+     "Player.IsMarried",
+     20,
+     20
+    ],
+    [
+     "Player.IsProtectingMinor",
+     20,
+     20
+    ],
+    [
+     "Unit.GetBaseCombatStrength",
+     18,
+     18
+    ],
+    [
+     "Plot.GetBestDefender",
+     17,
+     17
+    ],
+    [
+     "Plot.IsRevealed",
+     17,
+     17
+    ],
+    [
+     "Plot.GetX",
+     16,
+     16
+    ],
+    [
+     "Plot.GetY",
+     16,
+     16
+    ],
+    [
+     "Game.GetActivePlayer",
+     15,
+     15
+    ],
+    [
+     "Player.CalculateGoldRate",
+     15,
+     15
+    ]
+   ]
+  },
+  "lua_core_total": 0,
+  "push_main": {
+   "total": 563,
+   "per_s": 27.6,
+   "new_objects": 18,
+   "by_type": {
+    "Plot": 530,
+    "City": 5,
+    "TeamTech": 7,
+    "Unit": 21
+   }
+  },
+  "in_main": {
+   "total": 3078677,
+   "per_s": 151162.5,
+   "distinct": 76,
+   "classes": {
+    "lifetime": 1686456,
+    "static_handle": 740578,
+    "getter": 645180,
+    "command": 3225,
+    "handle_lookup": 3238
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     499630,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     449571,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     274555,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     274555,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     228063,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::QueryInterface",
+     221508,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::IsHuman",
+     218335,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     201542,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     201542,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::slotStatus",
+     198181,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     30045,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlayer::HasTurnTimerExpired",
+     20154,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRevealed",
+     16460,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetActivePlayer",
+     16423,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     16220,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     16220,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetActiveFogOfWarMode",
+     16220,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     16220,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetImprovementType",
+     16220,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     15980,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     15980,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     15980,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetWorldSoundscapeScriptId",
+     15980,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRiver",
+     8120,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::IsGraphicsInitialized",
+     6718,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_core": {
+   "total": 3534,
+   "per_s": 173.5,
+   "distinct": 9,
+   "classes": {
+    "lifetime": 2046,
+    "static_handle": 930,
+    "getter": 372,
+    "command": 186
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     930,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     558,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     558,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     372,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     372,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     186,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::Update",
+     186,
+     0,
+     "command"
+    ],
+    [
+     "CvDllPreGame::QueryInterface",
+     186,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::autorun",
+     186,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "out_main": {
+   "total": 1008430,
+   "per_s": 49513.7,
+   "distinct": 8,
+   "classes": {
+    "plumbing": 1005248,
+    "getter": 3173,
+    "script": 9
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     502618,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     502618,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvUserInterface2::IsSPAutoEndTurnEnabled",
+     3173,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     9,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     3,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     3,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     3,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallAccumulator",
+     3,
+     1,
+     "script"
+    ]
+   ]
+  },
+  "out_core": {
+   "total": 5208,
+   "per_s": 255.7,
+   "distinct": 11,
+   "classes": {
+    "plumbing": 3348,
+    "getter": 558,
+    "notify": 186,
+    "script": 1116
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     1116,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     930,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     930,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     372,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     372,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     372,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     372,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::HasReceivedTurnComplete",
+     186,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetAutorun",
+     186,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::FlushTurnReminders",
+     186,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::allAICivsProcessedThisTurn",
+     186,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "slot": {
+   "lua_main": {
+    "median": 0,
+    "p95": 3,
+    "p99": 28,
+    "max": 656,
+    "mean": 2.9
+   },
+   "push_main": {
+    "median": 0,
+    "p95": 3,
+    "p99": 3,
+    "max": 10,
+    "mean": 0.5
+   },
+   "in_main": {
+    "median": 2586,
+    "p95": 2586,
+    "p99": 12013,
+    "max": 12013,
+    "mean": 2519.3
+   },
+   "in_other": {
+    "median": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "out_main": {
+    "median": 903,
+    "p95": 903,
+    "p99": 903,
+    "max": 1203,
+    "mean": 825.2
+   },
+   "client_all": {
+    "median": 3489,
+    "p95": 3492,
+    "p99": 12916,
+    "max": 12919,
+    "mean": 3347.3
+   },
+   "in_core": {
+    "median": 0,
+    "p95": 19,
+    "p99": 19,
+    "max": 19,
+    "mean": 2.9
+   },
+   "out_core": {
+    "median": 0,
+    "p95": 28,
+    "p99": 28,
+    "max": 28,
+    "mean": 4.3
+   }
+  },
+  "core_busy_s": 0.03,
+  "core_updates": 186,
+  "stalled_s": 0.0,
+  "profile_per_s": [
+   [
+    0,
+    0,
+    0,
+    151368,
+    171,
+    49530,
+    252,
+    1247,
+    9
+   ],
+   [
+    1,
+    152,
+    2,
+    150599,
+    171,
+    49249,
+    252,
+    1247,
+    9
+   ],
+   [
+    2,
+    94,
+    2,
+    151352,
+    190,
+    49519,
+    280,
+    1377,
+    10
+   ],
+   [
+    3,
+    444,
+    3,
+    151433,
+    171,
+    49542,
+    252,
+    1283,
+    9
+   ],
+   [
+    4,
+    40,
+    0,
+    151368,
+    171,
+    49530,
+    252,
+    1134,
+    9
+   ],
+   [
+    5,
+    0,
+    0,
+    151368,
+    171,
+    49530,
+    252,
+    1203,
+    9
+   ],
+   [
+    6,
+    0,
+    0,
+    151368,
+    171,
+    49530,
+    252,
+    1456,
+    9
+   ],
+   [
+    7,
+    7,
+    2,
+    151385,
+    171,
+    49534,
+    252,
+    1128,
+    9
+   ],
+   [
+    8,
+    0,
+    0,
+    151368,
+    171,
+    49530,
+    252,
+    1240,
+    9
+   ],
+   [
+    9,
+    0,
+    0,
+    151335,
+    190,
+    49515,
+    280,
+    1461,
+    10
+   ],
+   [
+    10,
+    7,
+    2,
+    151385,
+    171,
+    49534,
+    252,
+    1175,
+    9
+   ],
+   [
+    11,
+    656,
+    3,
+    151465,
+    171,
+    49571,
+    252,
+    1293,
+    9
+   ],
+   [
+    12,
+    15,
+    3,
+    151385,
+    171,
+    49534,
+    252,
+    1245,
+    9
+   ],
+   [
+    13,
+    627,
+    8,
+    150587,
+    171,
+    49245,
+    252,
+    1277,
+    9
+   ],
+   [
+    14,
+    16,
+    2,
+    152248,
+    171,
+    49835,
+    252,
+    1192,
+    9
+   ],
+   [
+    15,
+    15,
+    3,
+    151385,
+    171,
+    49534,
+    252,
+    1324,
+    9
+   ],
+   [
+    16,
+    152,
+    2,
+    151428,
+    190,
+    49535,
+    280,
+    1333,
+    10
+   ],
+   [
+    17,
+    264,
+    132,
+    151411,
+    171,
+    49542,
+    252,
+    1219,
+    9
+   ],
+   [
+    18,
+    243,
+    165,
+    151368,
+    171,
+    49530,
+    252,
+    1325,
+    9
+   ],
+   [
+    19,
+    704,
+    174,
+    151450,
+    171,
+    49546,
+    252,
+    1261,
+    9
+   ],
+   [
+    20,
+    57,
+    57,
+    49035,
+    57,
+    17112,
+    84,
+    447,
+    3
+   ]
+  ],
+  "fps_est": 155.8
+ },
+ "e2_diplo_overview": {
+  "seconds": 15.33,
+  "turn": [
+   350,
+   350
+  ],
+  "fps": 0.0,
+  "lua_main": {
+   "total": 653,
+   "per_s": 42.6,
+   "distinct": 52,
+   "returning_share": 1.0,
+   "top": [
+    [
+     "Map.GetPlot",
+     350,
+     350
+    ],
+    [
+     "Plot.GetBuildTime",
+     89,
+     89
+    ],
+    [
+     "Plot.CanBuild",
+     54,
+     54
+    ],
+    [
+     "TeamTech.HasTech",
+     39,
+     39
+    ],
+    [
+     "Plot.GetBuildProgress",
+     35,
+     35
+    ],
+    [
+     "Plot.CalculateYield",
+     17,
+     17
+    ],
+    [
+     "City.IsHasBuilding",
+     7,
+     7
+    ],
+    [
+     "City.Plot",
+     5,
+     5
+    ],
+    [
+     "Player.IsProductionMaxedBuildingClass",
+     4,
+     4
+    ],
+    [
+     "City.IsBuildingsMaxed",
+     4,
+     4
+    ],
+    [
+     "Game.GetBeliefsInReligion",
+     2,
+     2
+    ],
+    [
+     "Team.GetTeamTechs",
+     2,
+     2
+    ],
+    [
+     "City.IsCoastal",
+     2,
+     2
+    ],
+    [
+     "Plot.IsRiver",
+     2,
+     2
+    ],
+    [
+     "Plot.IsLake",
+     2,
+     2
+    ],
+    [
+     "Plot.IsCityConnection",
+     2,
+     2
+    ],
+    [
+     "Plot.IsRevealed",
+     2,
+     2
+    ],
+    [
+     "Game.GetActiveTeam",
+     1,
+     1
+    ],
+    [
+     "Game.IsDebugMode",
+     1,
+     1
+    ],
+    [
+     "Game.GetActivePlayer",
+     1,
+     1
+    ],
+    [
+     "Player.GetCivilizationAdjectiveKey",
+     1,
+     1
+    ],
+    [
+     "Player.HasCreatedReligion",
+     1,
+     1
+    ],
+    [
+     "Player.GetOwnedReligion",
+     1,
+     1
+    ],
+    [
+     "Player.GetLateGamePolicyTree",
+     1,
+     1
+    ],
+    [
+     "Player.GetWorkerSpeedModifier",
+     1,
+     1
+    ]
+   ]
+  },
+  "lua_core_total": 0,
+  "push_main": {
+   "total": 359,
+   "per_s": 23.4,
+   "new_objects": 1,
+   "by_type": {
+    "Plot": 355,
+    "City": 1,
+    "TeamTech": 2,
+    "Unit": 1
+   }
+  },
+  "in_main": {
+   "total": 2315388,
+   "per_s": 151003.6,
+   "distinct": 56,
+   "classes": {
+    "lifetime": 1269851,
+    "static_handle": 557588,
+    "getter": 485557,
+    "handle_lookup": 2391,
+    "command": 1
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     376192,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     338601,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     206761,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     206761,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     171761,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::QueryInterface",
+     166840,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::IsHuman",
+     164450,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     151800,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     151800,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::slotStatus",
+     149270,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     22630,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlayer::HasTurnTimerExpired",
+     15180,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetActivePlayer",
+     12370,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRevealed",
+     12345,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     12165,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     12165,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetActiveFogOfWarMode",
+     12165,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     12165,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetImprovementType",
+     12165,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     11985,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     11985,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     11985,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetWorldSoundscapeScriptId",
+     11985,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRiver",
+     6090,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::IsGraphicsInitialized",
+     5060,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_core": {
+   "total": 2660,
+   "per_s": 173.5,
+   "distinct": 9,
+   "classes": {
+    "lifetime": 1540,
+    "static_handle": 700,
+    "getter": 280,
+    "command": 140
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     700,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     420,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     420,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     280,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     280,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     140,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::Update",
+     140,
+     0,
+     "command"
+    ],
+    [
+     "CvDllPreGame::QueryInterface",
+     140,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::autorun",
+     140,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "out_main": {
+   "total": 757044,
+   "per_s": 49372.4,
+   "distinct": 2,
+   "classes": {
+    "plumbing": 757044
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     378522,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     378522,
+     0,
+     "plumbing"
+    ]
+   ]
+  },
+  "out_core": {
+   "total": 3920,
+   "per_s": 255.7,
+   "distinct": 11,
+   "classes": {
+    "plumbing": 2520,
+    "getter": 420,
+    "notify": 140,
+    "script": 840
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     840,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     700,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     700,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     280,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     280,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     280,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     280,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::HasReceivedTurnComplete",
+     140,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetAutorun",
+     140,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::FlushTurnReminders",
+     140,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::allAICivsProcessedThisTurn",
+     140,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "slot": {
+   "lua_main": {
+    "median": 0,
+    "p95": 3,
+    "p99": 3,
+    "max": 305,
+    "mean": 0.7
+   },
+   "push_main": {
+    "median": 0,
+    "p95": 3,
+    "p99": 3,
+    "max": 11,
+    "mean": 0.4
+   },
+   "in_main": {
+    "median": 2583,
+    "p95": 2583,
+    "p99": 11158,
+    "max": 12010,
+    "mean": 2515.7
+   },
+   "in_other": {
+    "median": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "out_main": {
+    "median": 900,
+    "p95": 900,
+    "p99": 900,
+    "max": 1200,
+    "mean": 822.5
+   },
+   "client_all": {
+    "median": 3483,
+    "p95": 3486,
+    "p99": 11758,
+    "max": 12910,
+    "mean": 3338.9
+   },
+   "in_core": {
+    "median": 0,
+    "p95": 19,
+    "p99": 19,
+    "max": 19,
+    "mean": 2.9
+   },
+   "out_core": {
+    "median": 0,
+    "p95": 28,
+    "p99": 28,
+    "max": 28,
+    "mean": 4.3
+   }
+  },
+  "core_busy_s": 0.02,
+  "core_updates": 140,
+  "stalled_s": 0.0,
+  "profile_per_s": [
+   [
+    0,
+    165,
+    165,
+    151212,
+    171,
+    49374,
+    252,
+    1319,
+    9
+   ],
+   [
+    1,
+    165,
+    165,
+    151212,
+    171,
+    49374,
+    252,
+    1121,
+    9
+   ],
+   [
+    2,
+    321,
+    27,
+    151225,
+    171,
+    49378,
+    252,
+    1115,
+    9
+   ],
+   [
+    3,
+    0,
+    0,
+    148597,
+    190,
+    48460,
+    280,
+    1335,
+    10
+   ],
+   [
+    4,
+    0,
+    0,
+    152934,
+    171,
+    49974,
+    252,
+    1210,
+    9
+   ],
+   [
+    5,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1207,
+    9
+   ],
+   [
+    6,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1238,
+    9
+   ],
+   [
+    7,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1137,
+    9
+   ],
+   [
+    8,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1284,
+    9
+   ],
+   [
+    9,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1235,
+    9
+   ],
+   [
+    10,
+    0,
+    0,
+    151180,
+    190,
+    49360,
+    280,
+    1438,
+    10
+   ],
+   [
+    11,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1421,
+    9
+   ],
+   [
+    12,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1238,
+    9
+   ],
+   [
+    13,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1169,
+    9
+   ],
+   [
+    14,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1453,
+    9
+   ],
+   [
+    15,
+    0,
+    0,
+    44676,
+    57,
+    15558,
+    84,
+    437,
+    3
+   ]
+  ],
+  "fps_est": 155.9
+ },
+ "e3_econ_overview": {
+  "seconds": 15.33,
+  "turn": [
+   350,
+   350
+  ],
+  "fps": 0.0,
+  "lua_main": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "returning_share": null,
+   "top": []
+  },
+  "lua_core_total": 0,
+  "push_main": {
+   "total": 0,
+   "per_s": 0.0,
+   "new_objects": 0,
+   "by_type": {}
+  },
+  "in_main": {
+   "total": 2305907,
+   "per_s": 150385.2,
+   "distinct": 53,
+   "classes": {
+    "lifetime": 1264479,
+    "static_handle": 555265,
+    "getter": 483784,
+    "handle_lookup": 2379
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     374607,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     337126,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     205858,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     205858,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     171012,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::QueryInterface",
+     166114,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::IsHuman",
+     163735,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     151140,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     151140,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::slotStatus",
+     148621,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     22531,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlayer::HasTurnTimerExpired",
+     15114,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRevealed",
+     12345,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetActivePlayer",
+     12315,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     12165,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     12165,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetActiveFogOfWarMode",
+     12165,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     12165,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetImprovementType",
+     12165,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     11985,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     11985,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     11985,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetWorldSoundscapeScriptId",
+     11985,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRiver",
+     6090,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::IsGraphicsInitialized",
+     5038,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_core": {
+   "total": 2660,
+   "per_s": 173.5,
+   "distinct": 9,
+   "classes": {
+    "lifetime": 1540,
+    "static_handle": 700,
+    "getter": 280,
+    "command": 140
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     700,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     420,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     420,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     280,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     280,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetGameTurn",
+     140,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::Update",
+     140,
+     0,
+     "command"
+    ],
+    [
+     "CvDllPreGame::QueryInterface",
+     140,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::autorun",
+     140,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "out_main": {
+   "total": 753740,
+   "per_s": 49157.0,
+   "distinct": 2,
+   "classes": {
+    "plumbing": 753740
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     376870,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     376870,
+     0,
+     "plumbing"
+    ]
+   ]
+  },
+  "out_core": {
+   "total": 3920,
+   "per_s": 255.7,
+   "distinct": 11,
+   "classes": {
+    "plumbing": 2520,
+    "getter": 420,
+    "notify": 140,
+    "script": 840
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     840,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     700,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     700,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     280,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     280,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     280,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     280,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::HasReceivedTurnComplete",
+     140,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetAutorun",
+     140,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::FlushTurnReminders",
+     140,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::allAICivsProcessedThisTurn",
+     140,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "slot": {
+   "lua_main": {
+    "median": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "push_main": {
+    "median": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "in_main": {
+    "median": 2582,
+    "p95": 2583,
+    "p99": 11745,
+    "max": 12871,
+    "mean": 2506.3
+   },
+   "in_other": {
+    "median": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "out_main": {
+    "median": 900,
+    "p95": 900,
+    "p99": 1186,
+    "max": 1200,
+    "mean": 819.2
+   },
+   "client_all": {
+    "median": 3482,
+    "p95": 3483,
+    "p99": 12554,
+    "max": 14071,
+    "mean": 3325.5
+   },
+   "in_core": {
+    "median": 0,
+    "p95": 19,
+    "p99": 19,
+    "max": 19,
+    "mean": 2.9
+   },
+   "out_core": {
+    "median": 0,
+    "p95": 28,
+    "p99": 28,
+    "max": 28,
+    "mean": 4.3
+   }
+  },
+  "core_busy_s": 0.02,
+  "core_updates": 140,
+  "stalled_s": 0.0,
+  "profile_per_s": [
+   [
+    0,
+    0,
+    0,
+    152073,
+    171,
+    49674,
+    252,
+    1320,
+    9
+   ],
+   [
+    1,
+    0,
+    0,
+    150319,
+    190,
+    49060,
+    280,
+    1353,
+    10
+   ],
+   [
+    2,
+    0,
+    0,
+    151211,
+    171,
+    49374,
+    252,
+    1498,
+    9
+   ],
+   [
+    3,
+    0,
+    0,
+    147769,
+    171,
+    48174,
+    252,
+    1417,
+    9
+   ],
+   [
+    4,
+    0,
+    0,
+    145188,
+    171,
+    47274,
+    252,
+    1313,
+    9
+   ],
+   [
+    5,
+    0,
+    0,
+    149490,
+    171,
+    48774,
+    252,
+    1257,
+    9
+   ],
+   [
+    6,
+    0,
+    0,
+    152934,
+    171,
+    49974,
+    252,
+    1290,
+    9
+   ],
+   [
+    7,
+    0,
+    0,
+    151204,
+    171,
+    49374,
+    252,
+    1524,
+    9
+   ],
+   [
+    8,
+    0,
+    0,
+    151180,
+    190,
+    49360,
+    280,
+    1601,
+    10
+   ],
+   [
+    9,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1330,
+    9
+   ],
+   [
+    10,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1280,
+    9
+   ],
+   [
+    11,
+    0,
+    0,
+    151212,
+    171,
+    49374,
+    252,
+    1272,
+    9
+   ],
+   [
+    12,
+    0,
+    0,
+    152072,
+    171,
+    49674,
+    252,
+    1337,
+    9
+   ],
+   [
+    13,
+    0,
+    0,
+    149491,
+    171,
+    48774,
+    252,
+    1283,
+    9
+   ],
+   [
+    14,
+    0,
+    0,
+    151821,
+    171,
+    49587,
+    252,
+    1235,
+    9
+   ],
+   [
+    15,
+    0,
+    0,
+    44936,
+    57,
+    15645,
+    84,
+    417,
+    3
+   ]
+  ],
+  "fps_est": 155.2
+ },
+ "f1_aiturn_350": {
+  "seconds": 127.12,
+  "turn": [
+   350,
+   351
+  ],
+  "fps": 0.6,
+  "lua_main": {
+   "total": 1210012,
+   "per_s": 9518.9,
+   "distinct": 408,
+   "returning_share": 0.9966,
+   "top": [
+    [
+     "Unit.IsHasPromotion",
+     439865,
+     439865
+    ],
+    [
+     "Player.IsMinorCivDisplayedQuestForPlayer",
+     91922,
+     91922
+    ],
+    [
+     "City.IsHasBuilding",
+     68094,
+     68094
+    ],
+    [
+     "Game.GetCorporationFounder",
+     40484,
+     40484
+    ],
+    [
+     "Map.GetPlot",
+     27180,
+     24672
+    ],
+    [
+     "Plot.GetPlotCity",
+     26895,
+     26895
+    ],
+    [
+     "City.GetOwner",
+     25300,
+     25300
+    ],
+    [
+     "Game.CanHandleAction",
+     16306,
+     16306
+    ],
+    [
+     "City.IsFranchised",
+     15367,
+     15367
+    ],
+    [
+     "Player.GetTeam",
+     12593,
+     12593
+    ],
+    [
+     "Player.IsMinorCiv",
+     12179,
+     12179
+    ],
+    [
+     "Deal.IsPossibleToTradeItem",
+     11838,
+     11838
+    ],
+    [
+     "Game.GetResourceUsageType",
+     11214,
+     11214
+    ],
+    [
+     "Player.GetUnitByID",
+     9016,
+     9016
+    ],
+    [
+     "Player.GetNumResourceAvailable",
+     8434,
+     8434
+    ],
+    [
+     "City.IsCapital",
+     8337,
+     8337
+    ],
+    [
+     "City.GetMaxHitPoints",
+     7595,
+     7595
+    ],
+    [
+     "Plot.GetPlotIndex",
+     7236,
+     7236
+    ],
+    [
+     "City.GetX",
+     7198,
+     7198
+    ],
+    [
+     "City.GetY",
+     7198,
+     7198
+    ],
+    [
+     "City.GetOriginalOwner",
+     7188,
+     7188
+    ],
+    [
+     "City.GetTeam",
+     6997,
+     6997
+    ],
+    [
+     "Player.IsObserver",
+     6968,
+     6968
+    ],
+    [
+     "Plot.IsVisible",
+     6838,
+     6838
+    ],
+    [
+     "Team.IsAtWar",
+     6649,
+     6649
+    ]
+   ]
+  },
+  "lua_core_total": 1381,
+  "push_main": {
+   "total": 82525,
+   "per_s": 649.2,
+   "new_objects": 2525,
+   "by_type": {
+    "Plot": 35800,
+    "City": 29787,
+    "TeamTech": 89,
+    "League": 4952,
+    "Unit": 11897
+   }
+  },
+  "in_main": {
+   "total": 1551964,
+   "per_s": 12209.0,
+   "distinct": 199,
+   "classes": {
+    "lifetime": 734291,
+    "getter": 381556,
+    "static_handle": 409442,
+    "command": 3585,
+    "handle_lookup": 23090
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     229474,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     173004,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     136617,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     136617,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     121238,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::QueryInterface",
+     51766,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::IsHuman",
+     51078,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     47310,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     47310,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::slotStatus",
+     46315,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlayer::GetTeam",
+     31485,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     31398,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     31055,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::IsRevealed",
+     29628,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetActiveFogOfWarMode",
+     29270,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     29235,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetImprovementType",
+     29196,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     28764,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     28764,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     28764,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetWorldSoundscapeScriptId",
+     28764,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllUnit::Destroy",
+     23016,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::GetUnit",
+     22912,
+     1,
+     "handle_lookup"
+    ],
+    [
+     "CvDllUnit::IsDelayedDeathExported",
+     19689,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRiver",
+     14616,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_core": {
+   "total": 168851,
+   "per_s": 1328.3,
+   "distinct": 159,
+   "classes": {
+    "lifetime": 67149,
+    "getter": 58198,
+    "command": 4900,
+    "handle_lookup": 5101,
+    "static_handle": 33503
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     18803,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     13759,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     13759,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllUnit::GetOwner",
+     12362,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllUnit::GetID",
+     12296,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllUnit::Destroy",
+     10989,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     7039,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetPlotIndex",
+     6995,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::IsFinalInitialized",
+     6425,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     5679,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     5679,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllCity::Destroy",
+     5628,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllUnit::GetPlot",
+     4956,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::GetUnit",
+     4929,
+     1,
+     "handle_lookup"
+    ],
+    [
+     "CvDllUnit::IsDelayedDeathExported",
+     4929,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetMap",
+     3965,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllMap::Destroy",
+     3965,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllCity::GetIDInfo",
+     3604,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllMap::UpdateDeferredFog",
+     2462,
+     0,
+     "command"
+    ],
+    [
+     "CvDllPlot::GetPosition",
+     2123,
+     0,
+     "command"
+    ],
+    [
+     "CvDllCity::GetID",
+     2034,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllCity::GetOwner",
+     2022,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllUnit::IsHoveringUnit",
+     1652,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllUnit::CanMoveImpassable",
+     1652,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllMap::PlotNum",
+     1585,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_other": {
+   "total": 132,
+   "per_s": 1.0,
+   "distinct": 10,
+   "classes": {
+    "lifetime": 60,
+    "static_handle": 36,
+    "getter": 36
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     24,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetMap",
+     12,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     12,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllMap::Destroy",
+     12,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     12,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     12,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     12,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     12,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     12,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetEffectTypeTag",
+     12,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_main": {
+   "total": 568215,
+   "per_s": 4470.0,
+   "distinct": 24,
+   "classes": {
+    "plumbing": 516764,
+    "getter": 50248,
+    "notify": 435,
+    "script": 768
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     257865,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     257865,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvUserInterface2::GetHeadSelectedUnit",
+     16388,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::shiftKey",
+     16306,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::isCitySelection",
+     16306,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::CanDoInterfaceMode",
+     1080,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     768,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GameplayPlotStateChange",
+     343,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     266,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     256,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     256,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallTestAll",
+     237,
+     1,
+     "script"
+    ],
+    [
+     "ICvUserInterface2::IsUnitSelected",
+     82,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::setCanEndTurn",
+     82,
+     0,
+     "notify"
+    ],
+    [
+     "ICvUserInterface2::IsSPAutoEndTurnEnabled",
+     82,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallAccumulator",
+     18,
+     1,
+     "script"
+    ],
+    [
+     "ICvUserInterface2::setDirty",
+     6,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::HasReceivedTurnComplete",
+     3,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::sendFromUIDiploEvent",
+     1,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GetCacheFolderPath",
+     1,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GameplayDiplomacyAILeaderMessage",
+     1,
+     0,
+     "notify"
+    ],
+    [
+     "ICvUserInterface2::SetAIRequestingConcessions",
+     1,
+     0,
+     "notify"
+    ],
+    [
+     "ICvUserInterface2::SetHumanMakingDemand",
+     1,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     1,
+     1,
+     "script"
+    ]
+   ]
+  },
+  "out_core": {
+   "total": 1319939,
+   "per_s": 10383.7,
+   "distinct": 86,
+   "classes": {
+    "plumbing": 1164917,
+    "notify": 25175,
+    "getter": 16576,
+    "script": 113271
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::IsGameCoreThread",
+     696103,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     235802,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     118512,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     57250,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     57250,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     37757,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     37757,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallTestAll",
+     35440,
+     1,
+     "script"
+    ],
+    [
+     "ICvUserInterface2::setDirty",
+     13620,
+     0,
+     "notify"
+    ],
+    [
+     "ICvUserInterface2::IsUnitSelected",
+     4927,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::getSelectionPlot",
+     4843,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::isCitySelected",
+     3604,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitShouldDimFlag",
+     2972,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     2172,
+     1,
+     "script"
+    ],
+    [
+     "ICvUserInterface2::SetSpecificCityInfoDirty",
+     1982,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitTeleported",
+     1652,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GetAdvisorBadAttackInterrupt",
+     1424,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetAdvisorCityAttackInterrupt",
+     1424,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GameplayFOWChanged",
+     1412,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::netMessageDebugLog",
+     973,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitVisibility",
+     687,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayYieldMightHaveChanged",
+     445,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitFortify",
+     211,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitWork",
+     185,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitSetDamage",
+     133,
+     0,
+     "notify"
+    ],
+    [
+     "ICvUserInterface2::GetHeadSelectedUnit",
+     86,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::SetSelectedUnitRevealingNewPlots",
+     85,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallTestAny",
+     81,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::GameplayMinimapNotification",
+     75,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::TradeVisuals_UpdateRouteDirection",
+     65,
+     0,
+     "notify"
+    ]
+   ]
+  },
+  "out_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "slot": {
+   "lua_main": {
+    "median": 0.0,
+    "p95": 31,
+    "p99": 4303,
+    "max": 53062,
+    "mean": 158.3
+   },
+   "push_main": {
+    "median": 0.0,
+    "p95": 2,
+    "p99": 379,
+    "max": 1082,
+    "mean": 10.8
+   },
+   "in_main": {
+    "median": 0.0,
+    "p95": 1139,
+    "p99": 4368,
+    "max": 44456,
+    "mean": 203.1
+   },
+   "in_other": {
+    "median": 0.0,
+    "p95": 0,
+    "p99": 0,
+    "max": 33,
+    "mean": 0.0
+   },
+   "out_main": {
+    "median": 0.0,
+    "p95": 392,
+    "p99": 1340,
+    "max": 29600,
+    "mean": 74.3
+   },
+   "client_all": {
+    "median": 0.0,
+    "p95": 3406,
+    "p99": 9442,
+    "max": 74056,
+    "mean": 435.7
+   },
+   "in_core": {
+    "median": 0.0,
+    "p95": 39,
+    "p99": 658,
+    "max": 3825,
+    "mean": 22.1
+   },
+   "out_core": {
+    "median": 0.0,
+    "p95": 376,
+    "p99": 4712,
+    "max": 74653,
+    "mean": 173.1
+   }
+  },
+  "core_busy_s": 25.15,
+  "core_updates": 39,
+  "stalled_s": 89.1,
+  "profile_per_s": [
+   [
+    0,
+    3,
+    0,
+    82803,
+    187,
+    25698,
+    261,
+    9145,
+    4
+   ],
+   [
+    1,
+    0,
+    0,
+    10590,
+    447,
+    0,
+    127,
+    0,
+    0
+   ],
+   [
+    2,
+    9027,
+    893,
+    11774,
+    2437,
+    677,
+    3813,
+    2297840,
+    1
+   ],
+   [
+    3,
+    0,
+    0,
+    52,
+    0,
+    18,
+    0,
+    0,
+    0
+   ],
+   [
+    4,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    5,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    6,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    7,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    8,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    9,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    10,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    11,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    12,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    13,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    14,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    15,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    16,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    17,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    18,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    19,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    20,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    21,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    23,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    24,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    25,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    26,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    28,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    29,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    30,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    31,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    32,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    33,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    34,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    36,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    37,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    41,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    42,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    43,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    44,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    45,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    46,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    47,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    48,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    49,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    50,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    51,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    52,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    53,
+    17679,
+    1450,
+    3630,
+    0,
+    1274,
+    0,
+    0,
+    0
+   ],
+   [
+    54,
+    16,
+    2,
+    14873,
+    7143,
+    1512,
+    40092,
+    0,
+    0
+   ],
+   [
+    55,
+    0,
+    0,
+    10589,
+    7749,
+    0,
+    82612,
+    0,
+    0
+   ],
+   [
+    56,
+    35515,
+    4578,
+    68096,
+    5356,
+    23224,
+    41951,
+    2450221,
+    1
+   ],
+   [
+    57,
+    0,
+    0,
+    10590,
+    6982,
+    0,
+    6147,
+    0,
+    0
+   ],
+   [
+    58,
+    15,
+    0,
+    10602,
+    6187,
+    0,
+    59185,
+    0,
+    0
+   ],
+   [
+    59,
+    34995,
+    4361,
+    49174,
+    11717,
+    15991,
+    25631,
+    2182582,
+    1
+   ],
+   [
+    60,
+    0,
+    0,
+    10590,
+    33,
+    0,
+    72127,
+    0,
+    0
+   ],
+   [
+    61,
+    0,
+    0,
+    10590,
+    1724,
+    0,
+    35713,
+    0,
+    0
+   ],
+   [
+    62,
+    17348,
+    2299,
+    38135,
+    3279,
+    12355,
+    33649,
+    3280549,
+    1
+   ],
+   [
+    63,
+    19851,
+    1910,
+    31977,
+    12932,
+    7710,
+    9788,
+    0,
+    0
+   ],
+   [
+    64,
+    24090,
+    2824,
+    83867,
+    5316,
+    28461,
+    53723,
+    1193831,
+    1
+   ],
+   [
+    65,
+    5731,
+    732,
+    1994,
+    0,
+    726,
+    0,
+    0,
+    0
+   ],
+   [
+    66,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    67,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    68,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    69,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    70,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    71,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    72,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    73,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    74,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    75,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    76,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    77,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    78,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    79,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    80,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    81,
+    833,
+    1,
+    155,
+    0,
+    87,
+    0,
+    0,
+    0
+   ],
+   [
+    82,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    83,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    84,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    85,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    86,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    87,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    88,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    89,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    90,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    91,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    92,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    93,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    94,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    95,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    96,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    97,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    98,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    99,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    100,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    101,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    102,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    103,
+    19443,
+    1539,
+    6171,
+    0,
+    4506,
+    0,
+    0,
+    0
+   ],
+   [
+    104,
+    0,
+    0,
+    16770,
+    1970,
+    2228,
+    79985,
+    0,
+    0
+   ],
+   [
+    105,
+    0,
+    0,
+    10590,
+    10385,
+    0,
+    25575,
+    0,
+    0
+   ],
+   [
+    106,
+    15,
+    0,
+    10594,
+    12921,
+    0,
+    40144,
+    0,
+    0
+   ],
+   [
+    107,
+    0,
+    0,
+    10582,
+    1309,
+    0,
+    12501,
+    0,
+    0
+   ],
+   [
+    108,
+    0,
+    0,
+    10589,
+    1013,
+    0,
+    14329,
+    0,
+    0
+   ],
+   [
+    109,
+    35961,
+    4818,
+    74051,
+    1232,
+    25765,
+    11267,
+    5345719,
+    1
+   ],
+   [
+    110,
+    0,
+    0,
+    10590,
+    9667,
+    0,
+    8826,
+    0,
+    0
+   ],
+   [
+    111,
+    15,
+    0,
+    10594,
+    8496,
+    0,
+    70199,
+    0,
+    0
+   ],
+   [
+    112,
+    0,
+    0,
+    10590,
+    2529,
+    0,
+    45855,
+    0,
+    0
+   ],
+   [
+    113,
+    30394,
+    3784,
+    93261,
+    1963,
+    34981,
+    25776,
+    3446093,
+    1
+   ],
+   [
+    114,
+    16043,
+    1120,
+    14249,
+    8612,
+    1243,
+    8069,
+    0,
+    0
+   ],
+   [
+    115,
+    14538,
+    1936,
+    26795,
+    4115,
+    8321,
+    55311,
+    1520046,
+    1
+   ],
+   [
+    116,
+    64242,
+    5358,
+    92332,
+    2373,
+    36572,
+    13547,
+    149098,
+    2
+   ],
+   [
+    117,
+    82710,
+    7279,
+    65700,
+    1964,
+    30332,
+    13434,
+    568427,
+    4
+   ],
+   [
+    118,
+    91467,
+    7463,
+    84089,
+    6496,
+    35770,
+    14450,
+    340849,
+    4
+   ],
+   [
+    119,
+    105935,
+    8851,
+    100932,
+    3549,
+    44964,
+    14312,
+    212120,
+    3
+   ],
+   [
+    120,
+    102038,
+    8385,
+    94711,
+    3077,
+    42794,
+    11195,
+    261644,
+    4
+   ],
+   [
+    121,
+    82521,
+    7206,
+    86196,
+    5091,
+    37544,
+    10606,
+    261111,
+    4
+   ],
+   [
+    122,
+    0,
+    0,
+    286,
+    0,
+    19,
+    0,
+    0,
+    0
+   ],
+   [
+    123,
+    0,
+    0,
+    234,
+    0,
+    156,
+    0,
+    0,
+    0
+   ],
+   [
+    124,
+    2762,
+    132,
+    36951,
+    947,
+    9756,
+    9294,
+    0,
+    0
+   ],
+   [
+    125,
+    11,
+    0,
+    10234,
+    7240,
+    1,
+    350189,
+    0,
+    0
+   ],
+   [
+    126,
+    388340,
+    4866,
+    215348,
+    2394,
+    132331,
+    20170,
+    1621979,
+    5
+   ],
+   [
+    127,
+    5390,
+    539,
+    4119,
+    19,
+    1456,
+    86,
+    8407,
+    1
+   ]
+  ],
+  "fps_est": 5.2
+ },
+ "f2_aiturn_351": {
+  "seconds": 58.3,
+  "turn": [
+   351,
+   352
+  ],
+  "fps": 0.0,
+  "lua_main": {
+   "total": 1071399,
+   "per_s": 18377.3,
+   "distinct": 383,
+   "returning_share": 0.9961,
+   "top": [
+    [
+     "Unit.IsHasPromotion",
+     303770,
+     303770
+    ],
+    [
+     "Player.IsMinorCivDisplayedQuestForPlayer",
+     93100,
+     93100
+    ],
+    [
+     "City.IsHasBuilding",
+     69375,
+     69375
+    ],
+    [
+     "Game.GetCorporationFounder",
+     40288,
+     40288
+    ],
+    [
+     "Map.GetPlot",
+     27222,
+     24661
+    ],
+    [
+     "Plot.GetPlotCity",
+     26870,
+     26870
+    ],
+    [
+     "City.GetOwner",
+     25403,
+     25403
+    ],
+    [
+     "City.IsFranchised",
+     15282,
+     15282
+    ],
+    [
+     "Game.CanHandleAction",
+     15204,
+     15204
+    ],
+    [
+     "Player.IsMinorCiv",
+     12128,
+     12128
+    ],
+    [
+     "Deal.IsPossibleToTradeItem",
+     11531,
+     11531
+    ],
+    [
+     "Game.GetResourceUsageType",
+     11340,
+     11340
+    ],
+    [
+     "Player.GetTeam",
+     11274,
+     11274
+    ],
+    [
+     "Plot.GetPlotIndex",
+     8930,
+     8930
+    ],
+    [
+     "Player.GetNumResourceAvailable",
+     8502,
+     8502
+    ],
+    [
+     "City.IsCapital",
+     8291,
+     8291
+    ],
+    [
+     "Player.GetUnitByID",
+     7873,
+     7873
+    ],
+    [
+     "City.GetMaxHitPoints",
+     7562,
+     7562
+    ],
+    [
+     "City.GetX",
+     7180,
+     7180
+    ],
+    [
+     "City.GetY",
+     7180,
+     7180
+    ],
+    [
+     "City.GetOriginalOwner",
+     7160,
+     7160
+    ],
+    [
+     "Player.IsObserver",
+     6976,
+     6976
+    ],
+    [
+     "City.GetTeam",
+     6962,
+     6962
+    ],
+    [
+     "Plot.IsVisible",
+     6816,
+     6816
+    ],
+    [
+     "Team.IsAtWar",
+     6615,
+     6615
+    ]
+   ]
+  },
+  "lua_core_total": 5341,
+  "push_main": {
+   "total": 84836,
+   "per_s": 1455.2,
+   "new_objects": 2398,
+   "by_type": {
+    "Plot": 37226,
+    "City": 31826,
+    "TeamTech": 85,
+    "League": 5033,
+    "Unit": 10666
+   }
+  },
+  "in_main": {
+   "total": 1290154,
+   "per_s": 22129.6,
+   "distinct": 190,
+   "classes": {
+    "lifetime": 593217,
+    "getter": 376910,
+    "static_handle": 295442,
+    "command": 3222,
+    "handle_lookup": 21363
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     183850,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     127955,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     95441,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     95441,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     81531,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::QueryInterface",
+     46424,
+     1,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::IsHuman",
+     45856,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetPreGame",
+     42438,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPreGame::Destroy",
+     42438,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPreGame::slotStatus",
+     41532,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     33292,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllMap::GetPlot",
+     33249,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::IsRevealed",
+     32097,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetActiveFogOfWarMode",
+     31644,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetFeatureType",
+     31631,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::GetImprovementType",
+     31629,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetTerrainInfo",
+     31161,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::GetTerrainType",
+     31161,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllTerrainInfo::Destroy",
+     31161,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllTerrainInfo::GetWorldSoundscapeScriptId",
+     31161,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllUnit::Destroy",
+     21313,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlayer::GetUnit",
+     21194,
+     1,
+     "handle_lookup"
+    ],
+    [
+     "CvDllUnit::IsDelayedDeathExported",
+     18094,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlot::IsRiver",
+     15834,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllPlayer::IsEverAlive",
+     12416,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_core": {
+   "total": 173868,
+   "per_s": 2982.3,
+   "distinct": 162,
+   "classes": {
+    "lifetime": 69582,
+    "getter": 59095,
+    "command": 4627,
+    "handle_lookup": 4769,
+    "static_handle": 35795
+   },
+   "top": [
+    [
+     "CvDllGameContext::Destroy",
+     17635,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllGameContext::GetGame",
+     13013,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllGame::Destroy",
+     13013,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllUnit::GetOwner",
+     11947,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllUnit::GetID",
+     11881,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllCity::Destroy",
+     11536,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllUnit::Destroy",
+     10516,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllCity::GetIDInfo",
+     7620,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlot::Destroy",
+     6690,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllPlot::GetPlotIndex",
+     6577,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::IsFinalInitialized",
+     6053,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGame::GetPlayer",
+     5357,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::Destroy",
+     5357,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllUnit::GetPlot",
+     4827,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllPlayer::GetUnit",
+     4740,
+     1,
+     "handle_lookup"
+    ],
+    [
+     "CvDllUnit::IsDelayedDeathExported",
+     4740,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllCity::GetID",
+     3926,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllCity::GetOwner",
+     3920,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllGameContext::GetMap",
+     3844,
+     1,
+     "static_handle"
+    ],
+    [
+     "CvDllMap::Destroy",
+     3844,
+     0,
+     "lifetime"
+    ],
+    [
+     "CvDllMap::UpdateDeferredFog",
+     2358,
+     0,
+     "command"
+    ],
+    [
+     "CvDllPlot::GetPosition",
+     1920,
+     0,
+     "command"
+    ],
+    [
+     "CvDllMap::PlotNum",
+     1585,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllUnit::IsHoveringUnit",
+     1576,
+     1,
+     "getter"
+    ],
+    [
+     "CvDllUnit::CanMoveImpassable",
+     1576,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "in_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "out_main": {
+   "total": 399494,
+   "per_s": 6852.4,
+   "distinct": 15,
+   "classes": {
+    "plumbing": 353806,
+    "getter": 45616,
+    "notify": 51,
+    "script": 21
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     176887,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     176887,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::shiftKey",
+     15204,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::GetHeadSelectedUnit",
+     15204,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::isCitySelection",
+     15204,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GameplayPlotStateChange",
+     43,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     21,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     11,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvUserInterface2::setDirty",
+     8,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     7,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     7,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallAccumulator",
+     6,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::HasReceivedTurnComplete",
+     3,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetCacheFolderPath",
+     1,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallTestAll",
+     1,
+     1,
+     "script"
+    ]
+   ]
+  },
+  "out_core": {
+   "total": 1212794,
+   "per_s": 20802.6,
+   "distinct": 85,
+   "classes": {
+    "plumbing": 1063792,
+    "notify": 36775,
+    "getter": 20241,
+    "script": 91986
+   },
+   "top": [
+    [
+     "ICvEngineUtility4::IsGameCoreThread",
+     647881,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::HasGameCoreLock",
+     220528,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetScriptSystem",
+     97199,
+     1,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::GetGameCoreLock",
+     49092,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineUtility4::ReleaseGameCoreLock",
+     49092,
+     0,
+     "plumbing"
+    ],
+    [
+     "ICvEngineScriptSystem1::CreateArgs",
+     30662,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::DestroyArgs",
+     30662,
+     0,
+     "script"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallTestAll",
+     28379,
+     1,
+     "script"
+    ],
+    [
+     "ICvUserInterface2::setDirty",
+     23727,
+     0,
+     "notify"
+    ],
+    [
+     "ICvUserInterface2::isCitySelected",
+     7620,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::IsUnitSelected",
+     4920,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::getSelectionPlot",
+     4678,
+     1,
+     "getter"
+    ],
+    [
+     "ICvUserInterface2::SetSpecificCityInfoDirty",
+     3859,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitShouldDimFlag",
+     2923,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallHook",
+     2108,
+     1,
+     "script"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitTeleported",
+     1576,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayFOWChanged",
+     1369,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GetAdvisorBadAttackInterrupt",
+     1343,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::GetAdvisorCityAttackInterrupt",
+     1343,
+     1,
+     "getter"
+    ],
+    [
+     "ICvEngineUtility4::netMessageDebugLog",
+     986,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitVisibility",
+     623,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayYieldMightHaveChanged",
+     250,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitFortify",
+     207,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitWork",
+     162,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineUtility4::GameplayUnitSetDamage",
+     157,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallTestAny",
+     112,
+     1,
+     "script"
+    ],
+    [
+     "ICvUserInterface2::UpdateCountryBorder",
+     75,
+     0,
+     "notify"
+    ],
+    [
+     "ICvUserInterface2::AddPopupText",
+     71,
+     0,
+     "notify"
+    ],
+    [
+     "ICvEngineScriptSystem1::CallAccumulator",
+     63,
+     1,
+     "script"
+    ],
+    [
+     "ICvUserInterface2::GetHeadSelectedUnit",
+     62,
+     1,
+     "getter"
+    ]
+   ]
+  },
+  "out_other": {
+   "total": 0,
+   "per_s": 0.0,
+   "distinct": 0,
+   "classes": {},
+   "top": []
+  },
+  "slot": {
+   "lua_main": {
+    "median": 0,
+    "p95": 2000,
+    "p99": 6425,
+    "max": 30659,
+    "mean": 303.9
+   },
+   "push_main": {
+    "median": 0,
+    "p95": 169,
+    "p99": 553,
+    "max": 1496,
+    "mean": 24.2
+   },
+   "in_main": {
+    "median": 14,
+    "p95": 2082,
+    "p99": 9434,
+    "max": 12036,
+    "mean": 368.4
+   },
+   "in_other": {
+    "median": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "mean": 0.0
+   },
+   "out_main": {
+    "median": 0,
+    "p95": 722,
+    "p99": 1370,
+    "max": 4637,
+    "mean": 114.1
+   },
+   "client_all": {
+    "median": 14,
+    "p95": 4428,
+    "p99": 12865,
+    "max": 30659,
+    "mean": 786.5
+   },
+   "in_core": {
+    "median": 0,
+    "p95": 220,
+    "p99": 1033,
+    "max": 4498,
+    "mean": 49.7
+   },
+   "out_core": {
+    "median": 0,
+    "p95": 1175,
+    "p99": 6641,
+    "max": 39381,
+    "mean": 346.8
+   }
+  },
+  "core_busy_s": 26.81,
+  "core_updates": 36,
+  "stalled_s": 19.9,
+  "profile_per_s": [
+   [
+    0,
+    3,
+    0,
+    60470,
+    234,
+    17584,
+    284,
+    7994,
+    4
+   ],
+   [
+    1,
+    0,
+    0,
+    10443,
+    399,
+    0,
+    95,
+    0,
+    0
+   ],
+   [
+    2,
+    17,
+    0,
+    10444,
+    2255,
+    1,
+    35919,
+    0,
+    0
+   ],
+   [
+    3,
+    22741,
+    3067,
+    17593,
+    7011,
+    2664,
+    15174,
+    3277247,
+    1
+   ],
+   [
+    4,
+    0,
+    0,
+    10415,
+    8540,
+    0,
+    93031,
+    0,
+    0
+   ],
+   [
+    5,
+    39982,
+    3923,
+    55298,
+    6156,
+    18810,
+    19618,
+    1620198,
+    1
+   ],
+   [
+    6,
+    15,
+    0,
+    10384,
+    10856,
+    0,
+    43908,
+    0,
+    0
+   ],
+   [
+    7,
+    17683,
+    2783,
+    26799,
+    2263,
+    7771,
+    46821,
+    1768109,
+    1
+   ],
+   [
+    8,
+    17537,
+    1548,
+    29180,
+    8261,
+    6864,
+    10692,
+    0,
+    0
+   ],
+   [
+    9,
+    0,
+    0,
+    10374,
+    1424,
+    0,
+    103680,
+    0,
+    0
+   ],
+   [
+    10,
+    16495,
+    2256,
+    30994,
+    3943,
+    9719,
+    21371,
+    2312750,
+    1
+   ],
+   [
+    11,
+    17826,
+    1912,
+    17849,
+    4610,
+    2700,
+    4468,
+    0,
+    0
+   ],
+   [
+    12,
+    11525,
+    1310,
+    9761,
+    8825,
+    5437,
+    16774,
+    1376463,
+    1
+   ],
+   [
+    13,
+    2216,
+    443,
+    16770,
+    3,
+    2874,
+    2,
+    0,
+    0
+   ],
+   [
+    14,
+    11529,
+    1336,
+    22069,
+    6,
+    7758,
+    4,
+    0,
+    0
+   ],
+   [
+    15,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    16,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    17,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    18,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    19,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    20,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    21,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    22,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    23,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    24,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    25,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    26,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    27,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    28,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    29,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    30,
+    0,
+    0,
+    22,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    31,
+    26044,
+    2042,
+    27817,
+    1226,
+    8662,
+    67946,
+    0,
+    0
+   ],
+   [
+    32,
+    0,
+    0,
+    10408,
+    4519,
+    0,
+    27924,
+    0,
+    0
+   ],
+   [
+    33,
+    0,
+    0,
+    10380,
+    3285,
+    0,
+    3663,
+    0,
+    0
+   ],
+   [
+    34,
+    0,
+    0,
+    10330,
+    1725,
+    0,
+    3024,
+    0,
+    0
+   ],
+   [
+    35,
+    0,
+    0,
+    10318,
+    5266,
+    0,
+    5499,
+    0,
+    0
+   ],
+   [
+    36,
+    15,
+    0,
+    10384,
+    16802,
+    0,
+    28749,
+    0,
+    0
+   ],
+   [
+    37,
+    0,
+    0,
+    10415,
+    2060,
+    0,
+    20573,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    10408,
+    1633,
+    0,
+    7858,
+    0,
+    0
+   ],
+   [
+    39,
+    23767,
+    4555,
+    50612,
+    1336,
+    14556,
+    16242,
+    7756322,
+    1
+   ],
+   [
+    40,
+    29945,
+    3220,
+    101766,
+    1172,
+    33316,
+    787,
+    0,
+    0
+   ],
+   [
+    41,
+    15,
+    0,
+    10325,
+    11933,
+    0,
+    52479,
+    0,
+    0
+   ],
+   [
+    42,
+    0,
+    0,
+    10436,
+    2372,
+    0,
+    17134,
+    0,
+    0
+   ],
+   [
+    43,
+    18856,
+    2609,
+    39062,
+    2597,
+    13015,
+    25661,
+    2714815,
+    1
+   ],
+   [
+    44,
+    17413,
+    1973,
+    19867,
+    8575,
+    3542,
+    18302,
+    0,
+    0
+   ],
+   [
+    45,
+    17842,
+    2246,
+    64991,
+    3966,
+    23533,
+    41693,
+    1283214,
+    1
+   ],
+   [
+    46,
+    60331,
+    4888,
+    70761,
+    2475,
+    27984,
+    17286,
+    301390,
+    2
+   ],
+   [
+    47,
+    95687,
+    8082,
+    67882,
+    4994,
+    29171,
+    8252,
+    263010,
+    4
+   ],
+   [
+    48,
+    60578,
+    5234,
+    53577,
+    4109,
+    23527,
+    12170,
+    462649,
+    2
+   ],
+   [
+    49,
+    55189,
+    4696,
+    56076,
+    4179,
+    22614,
+    8718,
+    217856,
+    2
+   ],
+   [
+    50,
+    90856,
+    7810,
+    88296,
+    5536,
+    39798,
+    15106,
+    534440,
+    4
+   ],
+   [
+    51,
+    100087,
+    7984,
+    71766,
+    3400,
+    31323,
+    10822,
+    298929,
+    3
+   ],
+   [
+    52,
+    80383,
+    6758,
+    64603,
+    4027,
+    28867,
+    20804,
+    423348,
+    3
+   ],
+   [
+    53,
+    2808,
+    481,
+    2086,
+    1612,
+    610,
+    1754,
+    58767,
+    1
+   ],
+   [
+    54,
+    0,
+    0,
+    216,
+    0,
+    144,
+    0,
+    0,
+    0
+   ],
+   [
+    55,
+    7130,
+    621,
+    32137,
+    937,
+    7666,
+    56447,
+    0,
+    0
+   ],
+   [
+    56,
+    11,
+    0,
+    10025,
+    3448,
+    1,
+    281363,
+    0,
+    0
+   ],
+   [
+    57,
+    5996,
+    418,
+    26703,
+    5879,
+    5869,
+    30665,
+    2122043,
+    2
+   ],
+   [
+    58,
+    212275,
+    2549,
+    7595,
+    19,
+    2596,
+    32,
+    12648,
+    1
+   ]
+  ],
+  "fps_est": 10.3
+ }
+}

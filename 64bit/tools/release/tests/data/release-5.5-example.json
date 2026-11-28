@@ -1,0 +1,56 @@
+{
+ "format": 1,
+ "tag": "Release-5.5",
+ "upstream_commit": "b0bce8c2f23c865cf5b0779986654366c88cef62",
+ "mods": [
+  {
+   "folder": "(1) Community Patch",
+   "guid": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+   "version": 152
+  },
+  {
+   "folder": "(2) Vox Populi",
+   "guid": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+   "version": 17
+  }
+ ],
+ "game_dir": "C:/vp64-example/game/Sid Meier's Civilization V",
+ "test_db": "C:/vp64-example/data/Civ5DebugDatabase.db",
+ "test_db_sha256": "d27ffe6ba1e3a8799068944f835cd96437230aff4b906a0df03a42fbe5739d71",
+ "test_db_source": "example: a snapshot of the game's own database on the Vox Populi modpack",
+ "loc_db": "C:/vp64-example/data/Localization-Merged.db",
+ "reference_saves": {
+  "huge": {
+   "path": "C:/vp64-example/reference-saves/Release-5.5-HUGE_0350.Civ5Save",
+   "sha256": "87fbdfecc920f89d8e7c6be8be6ee0b6ae3bb404c124e0c5f95d56fd6f8af1a8",
+   "turn": 350
+  }
+ },
+ "reference_counts": {},
+ "economic_strategies": 37,
+ "loc_db_sha256": "1f40f274a0d2abb77d83aaf6b1489c0e0b239053abe9f042f7b56e54b79c3e5b",
+ "player_dll_sha256": "fd2fc01f337df5f0f3b0ad839e6cf270d229cb1a3062a7bd22370216052715e7",
+ "stock_x86_dll": "C:/vp64-example/game/Sid Meier's Civilization V/Assets/DLC/VP_MODPACK_5_5/Mods/(1) Community Patch/CvGameCore_Expansion2.dll",
+ "stock_x86_dll_sha256": "fd2fc01f337df5f0f3b0ad839e6cf270d229cb1a3062a7bd22370216052715e7",
+ "player_dll_43_sha256": "b65231d5f205c1dd3bdfd0ec80f35d93d145fc2d93fff1be4a6b351e082d0271",
+ "shell_config": "i3",
+ "options": {
+  "Renderer": {
+   "ServerUnits": 1,
+   "ServerCombat": 1,
+   "ServerCities": 1,
+   "ServerLandmarks": 1,
+   "ServerFarmFields": 1,
+   "ServerArc": 0,
+   "ServerPath": 0
+  },
+  "Performance": {
+   "AiUpdateTickMs": 0,
+   "AiSkipVisualDrain": 1,
+   "AiDrainUnordered": 1,
+   "HiddenEmbarks": 1,
+   "GameEventsOneCrossing": 0
+  }
+ },
+ "notes": "An example descriptor for the tests of the exported folder: the fields of Release-5.5.json (the maintainers' descriptor, which names their machine folders and is not exported) with example paths. The tests read it only where the real file is absent."
+}
