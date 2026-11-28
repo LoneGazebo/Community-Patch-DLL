@@ -87,13 +87,14 @@ int GetJonRand(int iRange) { return GC.getGame().getJonRandNum(iRange,"generic")
 struct stringHash
 {
 	//taken from std::tr1::hash<string> but modified to look at all characters
-	size_t operator()(const std::string& key) const
+	// 32-bit on every build: the values are saved
+	uint operator()(const std::string& key) const
 	{
-		size_t _Val = 2166136261U;
+		uint _Val = 2166136261U;
 		size_t _First = 0;
 		size_t _Last = key.size();
 		for(; _First < _Last; _First++)
-			_Val = 16777619U * _Val ^ (size_t)key[_First];
+			_Val = 16777619U * _Val ^ (uint)key[_First];
 		return (_Val);
 	}
 };
@@ -1101,6 +1102,9 @@ void CvGame::DoGameStarted()
 //	--------------------------------------------------------------------------------
 void CvGame::uninit()
 {
+#if defined(VP64_HIDDEN_EMBARK)
+	VP64HiddenEmbark::Clear();
+#endif
 	CvGoodyHuts::Uninit();
 	CvBarbarians::Uninit();
 
@@ -1811,7 +1815,12 @@ void CvGame::CheckPlayerTurnDeactivate()
 							}
 							else
 							{
+#if defined(VP64_DEFER_AI_DIPLOMACY)
+								// deferred AI diplomacy: no turn handover waits on a leader screen
+								if(!GC.GetEngineUserInterface()->isDiploActive() || VP64DeferAIDiplomacy::SkipHandover())
+#else
 								if(!GC.GetEngineUserInterface()->isDiploActive())
+#endif
 								{
 									if(!isHotSeat() || kPlayer.isAlive() || !kPlayer.isHuman())		// If it is a hotseat game and the player is human and is dead, don't advance the player, we want them to get the defeat screen
 									{
@@ -5102,7 +5111,7 @@ void CvGame::SetStaticTutorialActive(bool bStaticTutorialActive)
 bool CvGame::HasAdvisorMessageBeenSeen(const char* szAdvisorMessageName)
 {
 	stringHash hasher;
-	std::tr1::unordered_set<size_t>::iterator it = m_AdvisorMessagesViewed.find( hasher(szAdvisorMessageName) );
+	std::tr1::unordered_set<uint>::iterator it = m_AdvisorMessagesViewed.find( hasher(szAdvisorMessageName) );
 	return it != m_AdvisorMessagesViewed.end();
 }
 
@@ -8405,7 +8414,7 @@ void CvGame::setName(const char* szName)
 bool CvGame::isDestroyedCityName(const CvString& szName) const
 {
 	stringHash hasher;
-	std::vector<size_t>::const_iterator it = std::find(m_aszDestroyedCities.begin(), m_aszDestroyedCities.end(), hasher(szName.c_str()));
+	std::vector<uint>::const_iterator it = std::find(m_aszDestroyedCities.begin(), m_aszDestroyedCities.end(), hasher(szName.c_str()));
 	return it != m_aszDestroyedCities.end();
 }
 
@@ -8420,7 +8429,7 @@ void CvGame::addDestroyedCityName(const CvString& szName)
 bool CvGame::isGreatPersonBorn(CvString& szName) const
 {
 	stringHash hasher;
-	std::vector<size_t>::const_iterator it = std::find(m_aszGreatPeopleBorn.begin(), m_aszGreatPeopleBorn.end(), hasher(szName.c_str()));
+	std::vector<uint>::const_iterator it = std::find(m_aszGreatPeopleBorn.begin(), m_aszGreatPeopleBorn.end(), hasher(szName.c_str()));
 	return it != m_aszGreatPeopleBorn.end();
 }
 
@@ -8464,7 +8473,12 @@ void CvGame::doTurn()
 
 #if defined(MOD_ACTIVE_DIPLOMACY)
 	// Dodgy business to cleanup all the completed requests from last turn. Any still here should just be ones that were processed on other clients anyway.
+#if defined(VP64_DEFER_AI_DIPLOMACY)
+	// (not with deferred AI diplomacy: the queue holds the AIs' contacts until the humans' turns start)
+	if (MOD_ACTIVE_DIPLOMACY && !VP64DeferAIDiplomacy::IsDeferred())
+#else
 	if (MOD_ACTIVE_DIPLOMACY)
+#endif
 	{
 		bool isNetworkMultiPlayer = GC.getGame().isNetworkMultiPlayer();
 		for (int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
@@ -8555,6 +8569,9 @@ void CvGame::doTurn()
 	incrementGameTurn();
 	incrementElapsedGameTurns();
 	gDLL->PublishNewGameTurn(getGameTurn());
+#if defined(VP64_SPEED_DANGER)
+	VP64Danger::TurnStart(getGameTurn());
+#endif
 
 	// After disengagement ends, bump any units out of tiles where they shouldn't be
 	// Don't iterate through all tiles *and* all players, that's expensive - only check any teams where disengagement just ended
@@ -9292,7 +9309,12 @@ void CvGame::updateTimers() const
 #if defined(MOD_ACTIVE_DIPLOMACY)
 	if(!GC.getGame().isReallyNetworkMultiPlayer() || !MOD_ACTIVE_DIPLOMACY)
 	{
+#if defined(VP64_DEFER_AI_DIPLOMACY)
+		// (not with deferred AI diplomacy: the AIs talk to the humans in their own turns)
+		if(isHotSeat() && !VP64DeferAIDiplomacy::IsDeferred())
+#else
 		if(isHotSeat())
+#endif
 		{
 			// For Hot Seat, all the AIs will get a chance to do diplomacy with the active human player
 			PlayerTypes eActivePlayer = getActivePlayer();

@@ -10333,7 +10333,12 @@ void CvPlayer::doTurn()
 		}
 		else
 		{
+#if defined(VP64_DEFER_AI_DIPLOMACY)
+			// deferred AI diplomacy: an AI's contacts toward the humans are queued in its own turn
+			if (GC.getGame().isHotSeat() && !isHuman(ISHUMAN_AI_DIPLOMACY) && !VP64DeferAIDiplomacy::IsDeferred())
+#else
 			if (GC.getGame().isHotSeat() && !isHuman(ISHUMAN_AI_DIPLOMACY))
+#endif
 			{
 				// In Hotseat, AIs only do their diplomacy pass for other AIs on their turn
 				// Diplomacy toward a human is done at the beginning of the humans turn.
@@ -10359,7 +10364,12 @@ void CvPlayer::doTurn()
 	if(isHuman(ISHUMAN_ACHIEVEMENTS) && !GC.getGame().isGameMultiPlayer())
 		checkArmySizeAchievement();
 
+#if defined(VP64_DEFER_AI_DIPLOMACY)
+	// deferred AI diplomacy: an AI turn never waits on a leader screen
+	if( (bHasActiveDiploRequest || GC.GetEngineUserInterface()->isDiploActive()) && !GC.getGame().isGameMultiPlayer() && !isHuman(ISHUMAN_AI_DIPLOMACY) && !VP64DeferAIDiplomacy::SkipBlock())
+#else
 	if( (bHasActiveDiploRequest || GC.GetEngineUserInterface()->isDiploActive()) && !GC.getGame().isGameMultiPlayer() && !isHuman(ISHUMAN_AI_DIPLOMACY))
+#endif
 	{
 		GC.getGame().SetWaitingForBlockingInput(m_eID);
 	}
@@ -33754,6 +33764,9 @@ void CvPlayer::changeBorderObstacleCount(int iChange)
 	if(iChange != 0)
 	{
 		m_iBorderObstacleCount = (m_iBorderObstacleCount + iChange);
+#if defined(VP64_SPEED_DANGER)
+		VP64Danger::PlayerPlotsEvent(GetID());
+#endif
 		ASSERT(getBorderObstacleCount() >= 0);
 	}
 }
@@ -34244,6 +34257,9 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn) // R: bDoTurn default
 
 	if (!bNewValue)
 	{
+#if defined(VP64_HIDDEN_EMBARK)
+		VP64HiddenEmbark::Sweep();
+#endif
 		// unfortunately the resource check doesn't work for CS because they can be gifted improvements from major civs which are connected even if the CS can't see/improve them yet...
 		if (isMajorCiv())
 		{
@@ -44531,6 +44547,10 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 
 	if (iChange == 0)
 		return;
+#if defined(VP64_SPEED_DANGER)
+	// hand-over 4.6 item 2a: a policy's effects come and go here (setHasPolicy and SetPolicyBranchBlocked)
+	VP64Danger::PlayerScope kVP64DangerScope(GetID());
+#endif
 
 	CvPolicyEntry* pkPolicyInfo = GC.getPolicyInfo(ePolicy);
 	ASSERT(pkPolicyInfo);
