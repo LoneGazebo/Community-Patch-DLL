@@ -509,8 +509,8 @@ void CvTacticalAI::FindTacticalTargets()
 						//barbarians do not attack civilians before the first city was founded.
 						if (!m_pPlayer->isBarbarian() || GET_PLAYER(pUnit->getOwner()).GetNumCitiesFounded() > 0)
 						{
-							newTarget.SetTargetType(IsHighPriorityCivilianTarget(&newTarget) ? AI_TACTICAL_TARGET_HIGH_PRIORITY_CIVILIAN : AI_TACTICAL_TARGET_LOW_PRIORITY_CIVILIAN);
 							newTarget.SetUnitPtr(pUnit);
+							newTarget.SetTargetType(IsHighPriorityCivilianTarget(&newTarget) ? AI_TACTICAL_TARGET_HIGH_PRIORITY_CIVILIAN : AI_TACTICAL_TARGET_LOW_PRIORITY_CIVILIAN);
 							newTarget.SetAuxIntData(25);
 							m_AllTargets.push_back(newTarget);
 						}
@@ -1744,11 +1744,14 @@ void CvTacticalAI::PlotAirPatrolMoves()
 /// Spend money to buy defenses
 void CvTacticalAI::PlotEmergencyPurchases(CvTacticalDominanceZone* pZone)
 {
-	if(!pZone || pZone->IsWater())
+	if(!pZone)
 		return;
 
 	CvCity* pCity = pZone->GetZoneCity();
 	if (!pCity || pCity->getOwner() != m_pPlayer->GetID())
+		return;
+
+	if (pZone->IsWater() && !pCity->isCoastal())
 		return;
 
 	// Don't waste money if there's no hope
@@ -1761,7 +1764,8 @@ void CvTacticalAI::PlotEmergencyPurchases(CvTacticalDominanceZone* pZone)
 		bWantUnits = false;
 
 	// If we need additional units - ignore the supply limit here, we're probably losing units anyway
-	if (pZone->GetOverallDominanceFlag()>TACTICAL_DOMINANCE_FRIENDLY || pCity->isUnderSiege())
+	bool bNeedEmergency = pZone->GetOverallDominanceFlag() > TACTICAL_DOMINANCE_FRIENDLY || (!pZone->IsWater() && pCity->isUnderSiege());
+	if (bNeedEmergency)
 	{
 		if (!MOD_BALANCE_BUILDING_INVESTMENTS)
 			m_pPlayer->GetMilitaryAI()->BuyEmergencyBuilding(pCity);
@@ -1811,7 +1815,7 @@ void CvTacticalAI::PlotNavalEscortMoves()
 			if(pUnit->getDomainType() == DOMAIN_SEA && pUnit->IsCanAttack())
 			{
 				//any embarked unit close by?
-				int iMaxDist = pUnit->getMoves();
+				int iMaxDist = (pUnit->getMoves() + GD_INT_GET(MOVE_DENOMINATOR) - 1) / GD_INT_GET(MOVE_DENOMINATOR) + 1;
 				for (size_t i=0; i<vTargetUnits.size(); i++)
 				{
 					if (plotDistance(*pUnit->plot(),*vTargetUnits[i]->plot())<=iMaxDist)
@@ -2123,6 +2127,7 @@ void CvTacticalAI::ReviewUnassignedUnits()
 						if (pNewUnit)
 						{
 							pNewUnit->SetTurnProcessed(true);
+							continue;
 						}
 					}
 				}
@@ -3320,9 +3325,9 @@ bool CvTacticalAI::ExecuteSpotterMove(const vector<CvUnit*>& vUnits, CvPlot* pTa
 	for (unsigned int iI = 0; iI < m_CurrentAirSweepUnits.size(); iI++)
 	{
 		CvUnit* pUnit = m_pPlayer->getUnit(m_CurrentAirSweepUnits[iI].GetID());
-		for (int iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
+		for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
 		{
-			CvPlot* pAdjacentPlot = aPlotsToCheck[iI];
+			CvPlot* pAdjacentPlot = aPlotsToCheck[iDir];
 			if (pAdjacentPlot != NULL && pAdjacentPlot->isVisible(m_pPlayer->getTeam()))
 			{
 				if (pUnit && pUnit->canAirSweepAt(pAdjacentPlot->getX(), pAdjacentPlot->getY()))
@@ -7325,9 +7330,9 @@ bool ScoreAttackDamage(const CvTacticalPlot* tactPlot, const CvUnit* pUnit, cons
 
 	bool bScoreReduction = false;
 
-	//AL_LOW, AL_MEDIUM, AL_HIGH, AL_BRAVEHEART
+	//AL_NONE, AL_LOW, AL_MEDIUM, AL_HIGH, AL_BRAVEHEART
 	//braveheart allows attacks for which you need luck to survive
-	int hpLimit[5] = {70,40,20,-5};
+	int hpLimit[5] = {100, 70, 40, 20, -5};
 
 	if (tactPlot->isEnemyCity()) //a plot can be both a city and a unit - in that case we would attack the city
 	{
@@ -7385,7 +7390,7 @@ bool ScoreAttackDamage(const CvTacticalPlot* tactPlot, const CvUnit* pUnit, cons
 				float fRemainingTurnsOnCity = iPrevCityHitPoints / (max(iCityDamageDealt * fAggBias, pEnemyCity->getDamageTakenLastTurn() * 1.0f) + 1);
 				if (iPrevUnitHitPoints > 0)
 					// killing the garrisoned unit is also valuable
-					fRemainingTurnsOnCity = min(fRemainingTurnsOnCity, iPrevUnitHitPoints / (max(iGarrisonDamage + fAggBias, pEnemyUnit->GetDamageTakenLastTurn() * 1.0f) + 1));
+					fRemainingTurnsOnCity = min(fRemainingTurnsOnCity, iPrevUnitHitPoints / (max(iGarrisonDamage * fAggBias, pEnemyUnit->GetDamageTakenLastTurn() * 1.0f) + 1));
 
 				//if the city cannot heal, be even more aggressive
 				if (bBlockaded)
@@ -12791,6 +12796,8 @@ bool TacticalAIHelpers::ExecuteUnitAssignments(PlayerTypes ePlayer, const std::v
 			bPostcondition = true;
 			break;
 		case A_USE_POWER:
+			bPrecondition = true;
+			bPostcondition = true;
 			if (eOrdo != NO_BUILD && pUnit->canBuild(pUnit->plot(), eOrdo))
 				pUnit->PushMission(CvTypes::getMISSION_BUILD(), eOrdo);
 			else if (eIsibaya != NO_BUILD && pUnit->canBuild(pUnit->plot(), eIsibaya))
