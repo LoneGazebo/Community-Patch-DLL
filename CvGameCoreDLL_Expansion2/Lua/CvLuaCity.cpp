@@ -2807,7 +2807,8 @@ int CvLuaCity::lCanBuyPlot(lua_State* L)
 	CvCity* pkCity = GetInstance(L);
 	const bool bPurchase = lua_toboolean(L, 2);
 	CvPlot* pPlot = pkCity->GetNextBuyablePlot(bPurchase);
-	lua_pushboolean(L, pkCity->CanBuyPlot(pPlot->getX(), pPlot->getY()));
+	// No plot is left to buy or acquire
+	lua_pushboolean(L, pPlot != NULL && pkCity->CanBuyPlot(pPlot->getX(), pPlot->getY()));
 	return 1;
 }
 
