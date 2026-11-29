@@ -411,8 +411,6 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_piCityConnectionPlotYieldChanges(NULL),
 	m_piCityConnectionPlotYieldChangesGlobal(NULL),
 	m_piNumFreeUnits(NULL),
-	m_ppaiResourceYieldChange(NULL),
-	m_ppaiFeatureYieldChange(NULL),
 	m_ppiResourceYieldChangeGlobal(),
 	m_miTechEnhancedYields(),
 	m_miBonusFromAccomplishments(),
@@ -421,20 +419,8 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_miGreatPersonPointFromConstruction(),
 	m_paYieldFromYield(NULL),
 	m_paYieldFromYieldGlobal(NULL),
-	m_ppaiImprovementYieldChange(NULL),
-	m_ppaiImprovementYieldChangeGlobal(NULL),
-	m_ppaiSpecialistYieldChangeLocal(NULL),
-	m_ppaiSpecialistYieldChange(NULL),
-	m_ppaiResourceYieldModifier(NULL),
-	m_ppaiTerrainYieldChange(NULL),
-	m_ppaiYieldPerXTerrain(NULL),
-	m_ppaiYieldPerXFeature(NULL),
 	m_ppYieldPerXImprovementLocal(),
 	m_ppYieldPerXImprovementGlobal(),
-	m_ppaiPlotYieldChange(NULL),
-	m_ppiBuildingClassYieldChanges(NULL),
-	m_ppiBuildingClassYieldModifiers(NULL),
-	m_ppiBuildingClassLocalYieldChanges(NULL),
 	m_paiBuildingClassLocalHappiness(NULL),
 	m_paiSpecificGreatPersonRateModifier(NULL),
 	m_paiResourceHappinessChange(NULL),
@@ -577,29 +563,15 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_paYieldFromYieldGlobal);
 	SAFE_DELETE_ARRAY(m_piInstantYield);
 
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiFeatureYieldChange);
 	m_ppiResourceYieldChangeGlobal.clear();
 	m_miTechEnhancedYields.clear();
 	m_miBonusFromAccomplishments.clear();
 	m_miYieldChangesFromAccomplishments.clear();
 	m_miYieldModifiersFromAccomplishments.clear();
 	m_miGreatPersonPointFromConstruction.clear();
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiImprovementYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiImprovementYieldChangeGlobal);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiSpecialistYieldChangeLocal);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiSpecialistYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldModifier);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiTerrainYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiYieldPerXTerrain);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiYieldPerXFeature);
 	m_ppYieldPerXImprovementLocal.clear();
 	m_ppYieldPerXImprovementGlobal.clear();
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiPlotYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldModifiers);
 	SAFE_DELETE_ARRAY(m_paiBuildingClassLocalHappiness);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassLocalYieldChanges);
 	SAFE_DELETE_ARRAY(m_paiSpecificGreatPersonRateModifier);
 	m_piiGreatPersonProgressFromConstruction.clear();
 }
@@ -1231,7 +1203,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiResourceYieldChange[ResourceID][YieldID] = yield;
+			m_ppaiResourceYieldChange.Set(ResourceID, YieldID, yield);
 		}
 	}
 
@@ -1534,7 +1506,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiFeatureYieldChange[FeatureID][YieldID] = yield;
+			m_ppaiFeatureYieldChange.Set(FeatureID, YieldID, yield);
 		}
 	}
 	//ImprovementYieldChanges
@@ -1556,7 +1528,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiImprovementYieldChange[ImprovementID][YieldID] = yield;
+			m_ppaiImprovementYieldChange.Set(ImprovementID, YieldID, yield);
 		}
 	}
 	//ImprovementYieldChangesGlobal
@@ -1578,7 +1550,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiImprovementYieldChangeGlobal[ImprovementID][YieldID] = yield;
+			m_ppaiImprovementYieldChangeGlobal.Set(ImprovementID, YieldID, yield);
 		}
 	}
 	//TerrainYieldChanges
@@ -1600,7 +1572,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiYieldPerXTerrain[TerrainID][YieldID] = yield;
+			m_ppaiYieldPerXTerrain.Set(TerrainID, YieldID, yield);
 		}
 	}
 	//FeatureYieldChanges
@@ -1622,7 +1594,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiYieldPerXFeature[FeatureID][YieldID] = yield;
+			m_ppaiYieldPerXFeature.Set(FeatureID, YieldID, yield);
 		}
 	}
 	//YieldPerXImprovementLocal
@@ -1721,7 +1693,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiTerrainYieldChange[TerrainID][YieldID] = yield;
+			m_ppaiTerrainYieldChange.Set(TerrainID, YieldID, yield);
 		}
 	}
 
@@ -1744,7 +1716,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiPlotYieldChange[PlotID][YieldID] = yield;
+			m_ppaiPlotYieldChange.Set(PlotID, YieldID, yield);
 		}
 	}
 
@@ -1767,7 +1739,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiSpecialistYieldChangeLocal[SpecialistID][YieldID] = yield;
+			m_ppaiSpecialistYieldChangeLocal.Set(SpecialistID, YieldID, yield);
 		}
 	}
 
@@ -1790,7 +1762,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiSpecialistYieldChange[SpecialistID][YieldID] = yield;
+			m_ppaiSpecialistYieldChange.Set(SpecialistID, YieldID, yield);
 		}
 	}
 
@@ -1813,7 +1785,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiResourceYieldModifier[ResourceID][YieldID] = yield;
+			m_ppaiResourceYieldModifier.Set(ResourceID, YieldID, yield);
 		}
 	}
 
@@ -1836,7 +1808,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int iYieldID = pResults->GetInt(1);
 			const int iYieldChange = pResults->GetInt(2);
 
-			m_ppiBuildingClassYieldChanges[BuildingClassID][iYieldID] = iYieldChange;
+			m_ppiBuildingClassYieldChanges.Set(BuildingClassID, iYieldID, iYieldChange);
 		}
 	}
 	//BuildingClassYieldModifiers
@@ -1858,7 +1830,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int iYieldID = pResults->GetInt(1);
 			const int iYieldModifier = pResults->GetInt(2);
 
-			m_ppiBuildingClassYieldModifiers[BuildingClassID][iYieldID] = iYieldModifier;
+			m_ppiBuildingClassYieldModifiers.Set(BuildingClassID, iYieldID, iYieldModifier);
 		}
 	}
 	//BuildingClassLocalYieldChanges
@@ -1880,7 +1852,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int iYieldID = pResults->GetInt(1);
 			const int iYieldChange = pResults->GetInt(2);
 
-			m_ppiBuildingClassLocalYieldChanges[BuildingClassID][iYieldID] = iYieldChange;
+			m_ppiBuildingClassLocalYieldChanges.Set(BuildingClassID, iYieldID, iYieldChange);
 		}
 	}
 
@@ -1986,7 +1958,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	int iNumSpecialists = kUtility.MaxRows("Specialists");
 	for (int iI = 0; iI < iNumSpecialists; iI++)
 	{
-		m_ppaiSpecialistYieldChange[iI][YIELD_CULTURE] += m_iSpecialistExtraCulture;
+		m_ppaiSpecialistYieldChange.Add(iI, YIELD_CULTURE, m_iSpecialistExtraCulture);
 	}
 
 	return true;
@@ -4789,7 +4761,7 @@ int CvBuildingEntry::GetResourceYieldChange(int i, int j) const
 }
 
 /// Array of changes to Resource yield
-int* CvBuildingEntry::GetResourceYieldChangeArray(int i) const
+const int* CvBuildingEntry::GetResourceYieldChangeArray(int i) const
 {
 	PRECONDITION(i < GC.getNumResourceInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -4852,7 +4824,7 @@ int CvBuildingEntry::GetFeatureYieldChange(int i, int j) const
 }
 
 /// Array of changes to Feature yield
-int* CvBuildingEntry::GetFeatureYieldChangeArray(int i) const
+const int* CvBuildingEntry::GetFeatureYieldChangeArray(int i) const
 {
 	PRECONDITION(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -4870,7 +4842,7 @@ int CvBuildingEntry::GetImprovementYieldChange(int i, int j) const
 }
 
 /// Array of changes to Improvement yield
-int* CvBuildingEntry::GetImprovementYieldChangeArray(int i) const
+const int* CvBuildingEntry::GetImprovementYieldChangeArray(int i) const
 {
 	PRECONDITION(i < GC.getNumImprovementInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -4887,7 +4859,7 @@ int CvBuildingEntry::GetImprovementYieldChangeGlobal(int i, int j) const
 }
 
 /// Array of changes to Improvement yield
-int* CvBuildingEntry::GetImprovementYieldChangeGlobalArray(int i) const
+const int* CvBuildingEntry::GetImprovementYieldChangeGlobalArray(int i) const
 {
 	PRECONDITION(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -4903,7 +4875,7 @@ int CvBuildingEntry::GetSpecialistYieldChangeLocal(int i, int j) const
 	return m_ppaiSpecialistYieldChangeLocal ? m_ppaiSpecialistYieldChangeLocal[i][j] : -1;
 }
 /// Array of changes to specialist yield
-int* CvBuildingEntry::GetSpecialistYieldChangeLocalArray(int i) const
+const int* CvBuildingEntry::GetSpecialistYieldChangeLocalArray(int i) const
 {
 	PRECONDITION(i < GC.getNumSpecialistInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -4921,7 +4893,7 @@ int CvBuildingEntry::GetSpecialistYieldChange(int i, int j) const
 }
 
 /// Array of changes to specialist yield
-int* CvBuildingEntry::GetSpecialistYieldChangeArray(int i) const
+const int* CvBuildingEntry::GetSpecialistYieldChangeArray(int i) const
 {
 	PRECONDITION(i < GC.getNumSpecialistInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -4939,7 +4911,7 @@ int CvBuildingEntry::GetResourceYieldModifier(int i, int j) const
 }
 
 /// Array of modifiers to resource yield
-int* CvBuildingEntry::GetResourceYieldModifierArray(int i) const
+const int* CvBuildingEntry::GetResourceYieldModifierArray(int i) const
 {
 	PRECONDITION(i < GC.getNumResourceInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -4957,7 +4929,7 @@ int CvBuildingEntry::GetTerrainYieldChange(int i, int j) const
 }
 
 /// Array of changes to Feature yield
-int* CvBuildingEntry::GetTerrainYieldChangeArray(int i) const
+const int* CvBuildingEntry::GetTerrainYieldChangeArray(int i) const
 {
 	PRECONDITION(i < GC.getNumTerrainInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -4975,7 +4947,7 @@ int CvBuildingEntry::GetYieldPerXTerrain(int i, int j) const
 }
 
 /// Array of changes to Feature yield
-int* CvBuildingEntry::GetYieldPerXTerrainArray(int i) const
+const int* CvBuildingEntry::GetYieldPerXTerrainArray(int i) const
 {
 	PRECONDITION(i < GC.getNumTerrainInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -4992,7 +4964,7 @@ int CvBuildingEntry::GetYieldPerXFeature(int i, int j) const
 }
 
 /// Array of changes to Feature yield
-int* CvBuildingEntry::GetYieldPerXFeatureArray(int i) const
+const int* CvBuildingEntry::GetYieldPerXFeatureArray(int i) const
 {
 	PRECONDITION(i < GC.getNumFeatureInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -5049,7 +5021,7 @@ int CvBuildingEntry::GetPlotYieldChange(int i, int j) const
 }
 
 /// Array of changes to Plot yield
-int* CvBuildingEntry::GetPlotYieldChangeArray(int i) const
+const int* CvBuildingEntry::GetPlotYieldChangeArray(int i) const
 {
 	PRECONDITION(i < GC.getNumPlotInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");

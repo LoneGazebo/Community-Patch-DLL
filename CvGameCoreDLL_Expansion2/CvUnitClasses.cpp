@@ -172,8 +172,6 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_piScalingFromOwnedImprovements(NULL),
 	m_pbBuildingClassPurchaseRequireds(NULL),
 	m_piEraCombatStrength(NULL),
-	m_ppiEraUnitCombatType(NULL),
-	m_ppiEraUnitPromotions(NULL),
 	m_piResourceQuantityTotals(),
 	m_pbFreePromotions(NULL),
 
@@ -218,14 +216,6 @@ CvUnitEntry::~CvUnitEntry(void)
 
 	SAFE_DELETE_ARRAY(m_paeGreatPersonEra);
 	SAFE_DELETE_ARRAY(m_piEraCombatStrength);
-	if(m_ppiEraUnitCombatType != NULL)
-	{
-		CvDatabaseUtility::SafeDelete2DArray(m_ppiEraUnitCombatType);
-	}
-	if(m_ppiEraUnitPromotions != NULL)
-	{
-		CvDatabaseUtility::SafeDelete2DArray(m_ppiEraUnitPromotions);
-	}
 
 }
 
@@ -605,7 +595,7 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 			const int ErasID = pResults->GetInt(1);
 			const int Value = pResults->GetInt(2);
 
-			m_ppiEraUnitCombatType[UnitCombatInfosID][ErasID] = Value;
+			m_ppiEraUnitCombatType.Set(UnitCombatInfosID, ErasID, Value);
 		}
 
 		pResults->Reset();
@@ -632,7 +622,7 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 			const int ErasID = pResults->GetInt(1);
 			const int Value = pResults->GetInt(2);
 
-			m_ppiEraUnitPromotions[UnitPromotionsID][ErasID] = Value;
+			m_ppiEraUnitPromotions.Set(UnitPromotionsID, ErasID, Value);
 		}
 
 		pResults->Reset();
@@ -1557,7 +1547,7 @@ int CvUnitEntry::GetUnitNewEraCombatType(int i, int j) const
 	PRECONDITION(j > -1, "Index out of bounds");
 	return m_ppiEraUnitCombatType ? m_ppiEraUnitCombatType[i][j] : 0;
 }
-int* CvUnitEntry::GetUnitNewEraCombatTypeChangesArray(int i)
+const int* CvUnitEntry::GetUnitNewEraCombatTypeChangesArray(int i)
 {
 	return m_ppiEraUnitCombatType[i];
 }
@@ -1571,7 +1561,7 @@ int CvUnitEntry::GetUnitNewEraPromotions(int i, int j) const
 	return m_ppiEraUnitPromotions ? m_ppiEraUnitPromotions[i][j] : 0;
 }
 
-int* CvUnitEntry::GetUnitNewEraPromotionsChangesArray(int i)
+const int* CvUnitEntry::GetUnitNewEraPromotionsChangesArray(int i)
 {
 	return m_ppiEraUnitPromotions[i];
 }

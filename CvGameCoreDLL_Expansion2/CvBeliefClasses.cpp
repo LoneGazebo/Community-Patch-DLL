@@ -91,33 +91,17 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_piYieldPerXFollowers(NULL),
 	m_piYieldPerOtherReligionFollower(NULL),
 	m_piResourceQuantityModifiers(NULL),
-	m_ppiImprovementYieldChanges(NULL),
-	m_ppiBuildingClassYieldChanges(NULL),
 	m_paiBuildingClassHappiness(NULL),
-	m_ppaiFeatureYieldChange(NULL),
-	m_ppiYieldPerXTerrain(NULL),
-	m_ppiYieldPerXFeature(NULL),
-	m_ppiCityYieldFromUnimprovedFeature(NULL),
-	m_ppiUnimprovedFeatureYieldChanges(NULL),
 	m_paiLakePlotYieldChange(NULL),
-	m_ppaiResourceYieldChange(NULL),
-	m_ppaiTerrainYieldChange(NULL),
-	m_ppiTradeRouteYieldChange(NULL),
-	m_ppiSpecialistYieldChange(NULL),
-	m_ppiGreatPersonExpendedYield(NULL),
-	m_ppiGreatPersonExpendedYieldEraScaling(NULL),
-	m_ppiGreatPersonBornYield(NULL),
 	m_piGreatPersonRateModifier(NULL),
 	m_piGoldenAgeGreatPersonRateModifier(NULL),
 	m_piGreatPersonPoints(NULL),
 	m_piCapitalYieldChange(NULL),
 	m_piCoastalCityYieldChange(NULL),
-	m_ppiNearbyTerrainYieldChange(NULL),
 	m_piGreatWorkYieldChange(NULL),
 	m_piYieldFromKills(NULL),
 	m_piYieldFromRemoveHeresy(NULL),
 	m_piYieldFromBarbarianKills(NULL),
-	m_ppiPlotYieldChange(NULL),
 	m_aiFreePromotions(),
 	m_pbiYieldFromImprovementBuild(),
 	m_pbiYieldFromPillageGlobal(),
@@ -256,22 +240,6 @@ CvBeliefEntry::~CvBeliefEntry()
 	SAFE_DELETE_ARRAY(m_piImprovementVoteChange);
 	SAFE_DELETE_ARRAY(m_piUnitCombatProductionModifiers);
 
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiFeatureYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiYieldPerXTerrain);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiYieldPerXFeature);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiCityYieldFromUnimprovedFeature);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiUnimprovedFeatureYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiTerrainYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiNearbyTerrainYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiTradeRouteYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiSpecialistYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiGreatPersonExpendedYield);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiGreatPersonExpendedYieldEraScaling);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiGreatPersonBornYield);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiPlotYieldChange);
 
 	if (MOD_RELIGION_EXTENSIONS)
 	{
@@ -1585,7 +1553,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiImprovementYieldChanges[ImprovementID][YieldID] = yield;
+			m_ppiImprovementYieldChanges.Set(ImprovementID, YieldID, yield);
 		}
 	}
 
@@ -1608,7 +1576,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int iYieldID = pResults->GetInt(1);
 			const int iYieldChange = pResults->GetInt(2);
 
-			m_ppiBuildingClassYieldChanges[BuildingClassID][iYieldID] = iYieldChange;
+			m_ppiBuildingClassYieldChanges.Set(BuildingClassID, iYieldID, iYieldChange);
 		}
 
 		std::string strKey2("Belief_BuildingClassTourism");
@@ -1626,7 +1594,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int iYieldID = (int)YIELD_TOURISM;
 			const int iYieldChange = pResults->GetInt(1);
 
-			m_ppiBuildingClassYieldChanges[BuildingClassID][iYieldID] += iYieldChange;
+			m_ppiBuildingClassYieldChanges.Add(BuildingClassID, iYieldID, iYieldChange);
 		}
 	}
 
@@ -1649,7 +1617,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiFeatureYieldChange[FeatureID][YieldID] = yield;
+			m_ppaiFeatureYieldChange.Set(FeatureID, YieldID, yield);
 		}
 	}
 
@@ -1672,7 +1640,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiYieldPerXTerrain[TerrainID][YieldID] = yield;
+			m_ppiYieldPerXTerrain.Set(TerrainID, YieldID, yield);
 		}
 	}
 	//CityYieldPerXFeature
@@ -1694,7 +1662,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiYieldPerXFeature[FeatureID][YieldID] = yield;
+			m_ppiYieldPerXFeature.Set(FeatureID, YieldID, yield);
 		}
 	}
 	//CityYieldFromUnimprovedFeature
@@ -1716,7 +1684,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiCityYieldFromUnimprovedFeature[FeatureID][YieldID] = yield;
+			m_ppiCityYieldFromUnimprovedFeature.Set(FeatureID, YieldID, yield);
 		}
 	}
 
@@ -1739,7 +1707,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiUnimprovedFeatureYieldChanges[FeatureID][YieldID] = yield;
+			m_ppiUnimprovedFeatureYieldChanges.Set(FeatureID, YieldID, yield);
 		}
 	}
 
@@ -1762,7 +1730,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiResourceYieldChange[ResourceID][YieldID] = yield;
+			m_ppaiResourceYieldChange.Set(ResourceID, YieldID, yield);
 		}
 	}
 
@@ -1785,7 +1753,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiTerrainYieldChange[TerrainID][YieldID] = yield;
+			m_ppaiTerrainYieldChange.Set(TerrainID, YieldID, yield);
 		}
 	}
 
@@ -1808,7 +1776,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiTradeRouteYieldChange[DomainID][YieldID] = yield;
+			m_ppiTradeRouteYieldChange.Set(DomainID, YieldID, yield);
 		}
 	}
 	
@@ -1831,7 +1799,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiSpecialistYieldChange[SpecialistID][YieldID] = yield;
+			m_ppiSpecialistYieldChange.Set(SpecialistID, YieldID, yield);
 		}
 	}
 	
@@ -1858,11 +1826,11 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 
 		    if(bEraScaling)
 		    {
-		        m_ppiGreatPersonExpendedYieldEraScaling[GreatPersonID][YieldID] += yield;
+		        m_ppiGreatPersonExpendedYieldEraScaling.Add(GreatPersonID, YieldID, yield);
 		    }
 		    else
 		    {
-		        m_ppiGreatPersonExpendedYield[GreatPersonID][YieldID] += yield;
+		        m_ppiGreatPersonExpendedYield.Add(GreatPersonID, YieldID, yield);
 		    }
 		}
 	}
@@ -1885,7 +1853,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiGreatPersonBornYield[GreatPersonID][YieldID] = yield;
+			m_ppiGreatPersonBornYield.Set(GreatPersonID, YieldID, yield);
 		}
 	}
 	
@@ -1914,7 +1882,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiNearbyTerrainYieldChange[TerrainID][YieldID] = yield;
+			m_ppiNearbyTerrainYieldChange.Set(TerrainID, YieldID, yield);
 		}
 	}
 
@@ -1941,7 +1909,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		const int YieldID = pResults->GetInt(1);
 		const int yield = pResults->GetInt(2);
 
-		m_ppiPlotYieldChange[PlotID][YieldID] = yield;
+		m_ppiPlotYieldChange.Set(PlotID, YieldID, yield);
 	}
 
 	if (MOD_RELIGION_EXTENSIONS)

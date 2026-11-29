@@ -29,9 +29,6 @@ CvCorporationEntry::CvCorporationEntry(void):
 	m_piNumFreeResource(NULL),
 	m_piTradeRouteMod(NULL),
 	m_piTradeRouteCityMod(NULL),
-	m_ppiBuildingClassYieldChanges(NULL),
-	m_ppaiSpecialistYieldChange(NULL),
-	m_ppaiResourceYieldChange(NULL),
 	m_strOfficeBenefitHelper(""),
 	m_strTradeRouteBenefitHelper("")
 {
@@ -44,9 +41,6 @@ CvCorporationEntry::~CvCorporationEntry(void)
 	SAFE_DELETE_ARRAY(m_piNumFreeResource);
 	SAFE_DELETE_ARRAY(m_piTradeRouteMod);
 	SAFE_DELETE_ARRAY(m_piTradeRouteCityMod);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiSpecialistYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppaiResourceYieldChange);
 }
 
 int CvCorporationEntry::GetBaseFranchises() const
@@ -181,7 +175,7 @@ int CvCorporationEntry::GetResourceYieldChange(int i, int j) const
 }
 
 /// Array of changes to Resource yield
-int* CvCorporationEntry::GetResourceYieldChangeArray(int i) const
+const int* CvCorporationEntry::GetResourceYieldChangeArray(int i) const
 {
 	PRECONDITION(i < GC.getNumResourceInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -199,7 +193,7 @@ int CvCorporationEntry::GetSpecialistYieldChange(int i, int j) const
 }
 
 /// Array of changes to specialist yield
-int* CvCorporationEntry::GetSpecialistYieldChangeArray(int i) const
+const int* CvCorporationEntry::GetSpecialistYieldChangeArray(int i) const
 {
 	PRECONDITION(i < GC.getNumSpecialistInfos(), "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
@@ -309,7 +303,7 @@ bool CvCorporationEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 			const int iYieldID = pResults->GetInt(1);
 			const int iYieldChange = pResults->GetInt(2);
 
-			m_ppiBuildingClassYieldChanges[BuildingClassID][iYieldID] = iYieldChange;
+			m_ppiBuildingClassYieldChanges.Set(BuildingClassID, iYieldID, iYieldChange);
 		}
 	}
 	//ResourceYieldChanges
@@ -331,7 +325,7 @@ bool CvCorporationEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiResourceYieldChange[ResourceID][YieldID] = yield;
+			m_ppaiResourceYieldChange.Set(ResourceID, YieldID, yield);
 		}
 	}
 
@@ -354,7 +348,7 @@ bool CvCorporationEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppaiSpecialistYieldChange[SpecialistID][YieldID] = yield;
+			m_ppaiSpecialistYieldChange.Set(SpecialistID, YieldID, yield);
 		}
 	}
 

@@ -229,16 +229,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_piNumFreeResourceOnWorldWonderCompletion(NULL),
 	m_paiGAPToYield(NULL),
 	m_paiMountainRangeYield(NULL),
-	m_ppiYieldFromTileEarnTerrainType(NULL),
-	m_ppiYieldFromTilePurchaseTerrainType(NULL),
-	m_ppiYieldFromTileConquest(NULL),
-	m_ppiYieldFromTileCultureBomb(NULL),
-	m_ppiYieldFromTileStealCultureBomb(NULL),
-	m_ppiYieldFromTileSettle(NULL),
-	m_ppiYieldChangePerImprovementBuilt(NULL),
 	m_pbiYieldFromBarbarianCampClear(),
-	m_ppiImprovementYieldChanges(NULL),
-	m_ppiPlotYieldChanges(NULL),
 	m_piYieldFromLevelUp(NULL),
 	m_piYieldFromHistoricEvent(NULL),
 	m_piYieldFromOwnPantheon(NULL),
@@ -274,7 +265,6 @@ CvTraitEntry::CvTraitEntry() :
 	m_piRandomGreatPersonProgressFromKills(),
 	m_piFreeUnitClassesDOW(NULL),
 	m_pbiYieldFromRouteMovementInForeignTerritory(),
-	m_ppiBuildingClassYieldChanges(NULL),
 	m_piCapitalYieldChanges(NULL),
 	m_piCityYieldChanges(NULL),
 	m_piPermanentYieldChangeWLTKD(NULL),
@@ -285,29 +275,20 @@ CvTraitEntry::CvTraitEntry() :
 	m_piLitYieldChanges(NULL),
 	m_piMusicYieldChanges(NULL),
 	m_piSeaPlotYieldChanges(NULL),
-	m_ppiFeatureYieldChanges(NULL),
-	m_ppiResourceYieldChanges(NULL),
 	m_piLuxuryYieldChanges(NULL),
 	m_miResourceYieldChangesFromGoldenAge(),
 	m_miResourceYieldChangesFromGoldenAgeCap(),
-	m_ppiTerrainYieldChanges(NULL),
 	m_piYieldFromKills(NULL),
 	m_piYieldFromBarbarianKills(NULL),
 	m_piYieldFromMinorDemand(NULL),
 	m_piYieldFromLuxuryResourceGain(NULL),
 	m_piYieldChangeTradeRoute(NULL),
 	m_piYieldChangeWorldWonder(NULL),
-	m_ppiTradeRouteYieldChange(NULL),
-	m_ppiSpecialistYieldChanges(NULL),
-	m_ppiGreatPersonExpendedYield(NULL),
-	m_ppiGreatPersonBornYield(NULL),
 	m_piGreatPersonCostReduction(NULL),
 	m_piGoldenAgeGreatPersonRateModifier(NULL),
 	m_piPerPuppetGreatPersonRateModifier(NULL),
 	m_piGreatPersonGWAM(NULL),
-	m_ppiCityYieldFromUnimprovedFeature(NULL),
-	m_piGoldenAgeFromGreatPersonBirth(NULL),
-	m_ppiUnimprovedFeatureYieldChanges(NULL)
+	m_piGoldenAgeFromGreatPersonBirth(NULL)
 {
 }
 
@@ -380,25 +361,6 @@ CvTraitEntry::~CvTraitEntry()
 
 	SAFE_DELETE_ARRAY(m_piGoldenAgeFromGreatPersonBirth);
 
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiImprovementYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiPlotYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiBuildingClassYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiFeatureYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiResourceYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiTerrainYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiTradeRouteYieldChange);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiSpecialistYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiGreatPersonExpendedYield);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiGreatPersonBornYield);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiCityYieldFromUnimprovedFeature);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiUnimprovedFeatureYieldChanges);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiYieldFromTileEarnTerrainType);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiYieldFromTilePurchaseTerrainType);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiYieldFromTileConquest);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiYieldFromTileCultureBomb);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiYieldFromTileStealCultureBomb);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiYieldFromTileSettle);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiYieldChangePerImprovementBuilt);
 	m_pbiYieldFromBarbarianCampClear.clear();
 }
 
@@ -2792,7 +2754,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiYieldFromTileEarnTerrainType[TerrainID][YieldID] = yield;
+			m_ppiYieldFromTileEarnTerrainType.Set(TerrainID, YieldID, yield);
 		}
 	}
 	//Populate m_ppiYieldFromTilePurchaseTerrainType
@@ -2814,7 +2776,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiYieldFromTilePurchaseTerrainType[TerrainID][YieldID] = yield;
+			m_ppiYieldFromTilePurchaseTerrainType.Set(TerrainID, YieldID, yield);
 		}
 	}
 	//Populate m_ppiYieldFromTileConquest
@@ -2836,7 +2798,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiYieldFromTileConquest[TerrainID][YieldID] = yield;
+			m_ppiYieldFromTileConquest.Set(TerrainID, YieldID, yield);
 		}
 	}
 	//Populate m_ppiYieldFromTileCultureBomb
@@ -2858,7 +2820,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiYieldFromTileCultureBomb[TerrainID][YieldID] = yield;
+			m_ppiYieldFromTileCultureBomb.Set(TerrainID, YieldID, yield);
 		}
 	}
 	//Populate m_ppiYieldFromTileStealCultureBomb
@@ -2880,7 +2842,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiYieldFromTileStealCultureBomb[TerrainID][YieldID] = yield;
+			m_ppiYieldFromTileStealCultureBomb.Set(TerrainID, YieldID, yield);
 		}
 	}
 	//Populate m_ppiYieldFromTileSettle
@@ -2902,7 +2864,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiYieldFromTileSettle[TerrainID][YieldID] = yield;
+			m_ppiYieldFromTileSettle.Set(TerrainID, YieldID, yield);
 		}
 	}
 	//Populate m_ppiYieldChangePerImprovementBuilt
@@ -2924,7 +2886,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiYieldChangePerImprovementBuilt[ImprovementID][YieldID] = yield;
+			m_ppiYieldChangePerImprovementBuilt.Set(ImprovementID, YieldID, yield);
 		}
 	}
 	//Populate m_pbiYieldFromBarbarianCampClear
@@ -3237,7 +3199,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiImprovementYieldChanges[ImprovementID][YieldID] = yield;
+			m_ppiImprovementYieldChanges.Set(ImprovementID, YieldID, yield);
 		}
 	}
 
@@ -3260,7 +3222,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiPlotYieldChanges[PlotID][YieldID] = yield;
+			m_ppiPlotYieldChanges.Set(PlotID, YieldID, yield);
 		}
 	}
 
@@ -3358,7 +3320,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiBuildingClassYieldChanges[BuildingClassID][YieldID] = yield;
+			m_ppiBuildingClassYieldChanges.Set(BuildingClassID, YieldID, yield);
 		}
 	}
 
@@ -3393,7 +3355,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiFeatureYieldChanges[FeatureID][YieldID] = yield;
+			m_ppiFeatureYieldChanges.Set(FeatureID, YieldID, yield);
 		}
 	}
 	
@@ -3416,7 +3378,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiResourceYieldChanges[ResourceID][YieldID] = yield;
+			m_ppiResourceYieldChanges.Set(ResourceID, YieldID, yield);
 		}
 	}
 
@@ -3468,7 +3430,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiTerrainYieldChanges[TerrainID][YieldID] = yield;
+			m_ppiTerrainYieldChanges.Set(TerrainID, YieldID, yield);
 		}
 	}
 	
@@ -3498,7 +3460,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiTradeRouteYieldChange[DomainID][YieldID] = yield;
+			m_ppiTradeRouteYieldChange.Set(DomainID, YieldID, yield);
 		}
 	}
 
@@ -3521,7 +3483,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiSpecialistYieldChanges[SpecialistID][YieldID] = yield;
+			m_ppiSpecialistYieldChanges.Set(SpecialistID, YieldID, yield);
 		}
 	}
 
@@ -3544,7 +3506,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiGreatPersonExpendedYield[GreatPersonID][YieldID] = yield;
+			m_ppiGreatPersonExpendedYield.Set(GreatPersonID, YieldID, yield);
 		}
 	}
 	//GreatPersonBornYield
@@ -3566,7 +3528,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiGreatPersonBornYield[GreatPersonID][YieldID] = yield;
+			m_ppiGreatPersonBornYield.Set(GreatPersonID, YieldID, yield);
 		}
 	}
 
@@ -3594,7 +3556,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiCityYieldFromUnimprovedFeature[FeatureID][YieldID] = yield;
+			m_ppiCityYieldFromUnimprovedFeature.Set(FeatureID, YieldID, yield);
 		}
 	}
 	// TerrainClaimBoost
@@ -3693,7 +3655,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiUnimprovedFeatureYieldChanges[FeatureID][YieldID] = yield;
+			m_ppiUnimprovedFeatureYieldChanges.Set(FeatureID, YieldID, yield);
 		}
 	}
 
