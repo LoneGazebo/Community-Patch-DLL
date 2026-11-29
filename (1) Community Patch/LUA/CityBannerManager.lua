@@ -80,6 +80,118 @@ function UpdateRangeStrikeIcon(cityBanner)
 	end
 end
 -------------------------------------------------
+-- Banner tooltips are built when they are shown, not on every refresh:
+-- each city update refreshes every banner, and the religion and war tooltips are slow to build.
+-------------------------------------------------
+local g_TooltipControls = {};
+TTManager:GetTypeControlTable( "CityBannerTooltip", g_TooltipControls );
+
+local function ShowBannerToolTip( strToolTip )
+	-- An empty tooltip shows nothing, as an empty tooltip string did
+	g_TooltipControls.CityBannerTooltipGrid:SetHide( strToolTip == "" );
+	g_TooltipControls.CityBannerTooltipText:SetText( strToolTip );
+	g_TooltipControls.CityBannerTooltipGrid:DoAutoSize();
+end
+
+local function GetBannerStatusToolTip( iActivePlayer, iMinorPlayer )
+	return GetCityStateStatusToolTip(iActivePlayer, iMinorPlayer, false);
+end
+
+local function GetBannerReligionToolTip( city )
+	if (GetReligionTooltip) then
+		return GetReligionTooltip(city);
+	end
+	return "";
+end
+
+local function GetBannerButtonToolTip( cityBanner )
+	local iActivePlayer = Game.GetActivePlayer();
+	local iActiveTeam = Players[iActivePlayer]:GetTeam();
+	local player = Players[cityBanner.playerID];
+	local city = player:GetCityByID(cityBanner.cityID);
+	if (city == nil) then
+		return "";
+	end
+
+	local team = player:GetTeam();
+	local isActivePlayerCity = (cityBanner.playerID == iActivePlayer);
+	local isActiveTeamCity = false;
+	if (iActiveTeam == team) then
+		isActiveTeamCity = true;
+	end
+
+	local strToolTip = "";
+	if (isActivePlayerCity) then
+		if (city:IsPuppet() and not player:MayNotAnnex()) then
+			strToolTip = Locale.ConvertTextKey("TXT_KEY_CITY_ANNEX_TT");
+		else
+			strToolTip = Locale.ConvertTextKey("TXT_KEY_CITY_ENTER_CITY_SCREEN");
+		end
+	elseif (isActiveTeamCity) then
+		strToolTip = Locale.ConvertTextKey("TXT_KEY_CITY_TEAMMATE");
+	elseif (Game.IsOption( GameOptionTypes.GAMEOPTION_ALWAYS_WAR )) then
+		strToolTip = Locale.ConvertTextKey("TXT_KEY_ALWAYS_AT_WAR_WITH_CITY");
+	elseif (player:IsMinorCiv()) then
+		strToolTip = strToolTip .. GetBannerStatusToolTip(iActivePlayer, cityBanner.playerID);
+	elseif (not Teams[Game.GetActiveTeam()]:IsHasMet(player:GetTeam())) then
+		strToolTip = Locale.ConvertTextKey("TXT_KEY_HAVENT_MET");
+	else
+		strToolTip = Locale.ConvertTextKey("TXT_KEY_TALK_TO_PLAYER");
+	end
+
+	if (Teams[Game.GetActiveTeam()]:IsAtWar(player:GetTeam())) then
+		strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]"
+		strToolTip = strToolTip .. player:GetWarmongerPreviewString(city:GetOwner(), city, Game.GetActivePlayer());
+		if (city:GetOriginalOwner() ~= city:GetOwner()) then
+			strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]"
+			strToolTip = strToolTip .. player:GetLiberationPreviewString(city:GetOwner(), city, Game.GetActivePlayer());
+		end
+	end
+
+	local religionToolTip = GetBannerReligionToolTip(city);
+	if (religionToolTip ~= "") then
+		strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]" .. religionToolTip;
+	end
+
+	return strToolTip;
+end
+
+-- Called whenever a banner instance is given to a city (instances are reused)
+local function SetUpCityBannerToolTips( cityBanner )
+	local controls = cityBanner.SubControls;
+
+	controls.BannerButton:SetToolTipType( "CityBannerTooltip" );
+	controls.BannerButton:SetToolTipCallback( function()
+		ShowBannerToolTip( GetBannerButtonToolTip( cityBanner ) );
+	end );
+
+	if (controls.ReligiousIcon ~= nil) then
+		controls.ReligiousIcon:SetToolTipType( "CityBannerTooltip" );
+		controls.ReligiousIcon:SetToolTipCallback( function()
+			local city = Players[cityBanner.playerID]:GetCityByID(cityBanner.cityID);
+			ShowBannerToolTip( city and GetBannerReligionToolTip(city) or "" );
+		end );
+	end
+
+	-- The city-state status icons show the status where the banner button does
+	if (controls.StatusIcon ~= nil) then
+		local function ShowStatusToolTip()
+			local iActivePlayer = Game.GetActivePlayer();
+			if (Players[cityBanner.playerID]:IsMinorCiv() and PreGame.GetSlotStatus( iActivePlayer ) ~= SlotStatus.SS_OBSERVER
+				and not Game.IsOption( GameOptionTypes.GAMEOPTION_ALWAYS_WAR )) then
+				ShowBannerToolTip( GetBannerStatusToolTip(iActivePlayer, cityBanner.playerID) );
+			else
+				ShowBannerToolTip( "" );
+			end
+		end
+		controls.StatusIconBG:SetToolTipType( "CityBannerTooltip" );
+		controls.StatusIconBG:SetToolTipCallback( ShowStatusToolTip );
+		controls.StatusIcon:SetToolTipType( "CityBannerTooltip" );
+		controls.StatusIcon:SetToolTipCallback( ShowStatusToolTip );
+	end
+end
+
+-------------------------------------------------
 -- Updates banner to reflect latest city info.
 -------------------------------------------------
 function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
@@ -87,7 +199,6 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 	    return;
     end
 		
-	local strToolTip = "";
 	local player = Players[cityBanner.playerID];
 	
 	local team = Players[cityBanner.playerID]:GetTeam();
@@ -189,59 +300,15 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 		
 		controls.CityName:SetText(convertedKey);
 		
-		if (isActivePlayerCity) then
-			if (city:IsPuppet() and not player:MayNotAnnex()) then
-				strToolTip = Locale.ConvertTextKey("TXT_KEY_CITY_ANNEX_TT");
-			else
-				strToolTip = Locale.ConvertTextKey("TXT_KEY_CITY_ENTER_CITY_SCREEN");		
-			end
-		elseif (isActiveTeamCity) then
-			strToolTip = Locale.ConvertTextKey("TXT_KEY_CITY_TEAMMATE");
-		elseif (Game.IsOption( GameOptionTypes.GAMEOPTION_ALWAYS_WAR )) then
-			strToolTip = Locale.ConvertTextKey("TXT_KEY_ALWAYS_AT_WAR_WITH_CITY");
-		elseif (player:IsMinorCiv()) then
-			local strStatusTT = GetCityStateStatusToolTip(iActivePlayer, cityBanner.playerID, false);
-			strToolTip = strToolTip .. strStatusTT;	
-			if(PreGame.GetSlotStatus( Game.GetActivePlayer() ) ~= SlotStatus.SS_OBSERVER) then
-				controls.StatusIconBG:SetToolTipString(strStatusTT);
-				controls.StatusIcon:SetToolTipString(strStatusTT);
-			end
-		elseif (not Teams[Game.GetActiveTeam()]:IsHasMet(player:GetTeam())) then
-			strToolTip = Locale.ConvertTextKey("TXT_KEY_HAVENT_MET");
-		else
-			strToolTip = Locale.ConvertTextKey("TXT_KEY_TALK_TO_PLAYER");
-		end
-		
-		if (Teams[Game.GetActiveTeam()]:IsAtWar(player:GetTeam())) then
-			strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]"
-			strToolTip = strToolTip .. player:GetWarmongerPreviewString(city:GetOwner(), city, Game.GetActivePlayer());
-			if (city:GetOriginalOwner() ~= city:GetOwner()) then
-				strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]"
-				strToolTip = strToolTip .. player:GetLiberationPreviewString(city:GetOwner(), city, Game.GetActivePlayer());
-			end
-		end
-		
+		-- The banner button, religion and city-state status tooltips are built when shown (SetUpCityBannerToolTips)
+
 		local eReligion = city:GetReligiousMajority();
 		
 		if (eReligion >= 0) then
 			local religion = GameInfo.Religions[eReligion];
 			IconHookup( religion.PortraitIndex, 32, religion.IconAtlas, controls.ReligiousIcon );
 			IconHookup( religion.PortraitIndex, 32, religion.IconAtlas, controls.ReligiousIconShadow );
-		end	
-		
-		local religionToolTip = "";
-		if(GetReligionTooltip) then
-			religionToolTip = GetReligionTooltip(city);
-		end	
-		
-		if (religionToolTip ~= "") then
-			strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]" .. religionToolTip;
 		end
-		controls.BannerButton:SetToolTipString(strToolTip);
-	
-		if (controls.ReligiousIcon ~= nil) then
-			controls.ReligiousIcon:SetToolTipString(religionToolTip);
-		end		
 			
 		local bHasReligion = (eReligion >= 0);
 		if (controls.ReligiousIcon ~= nil) then
@@ -653,6 +720,7 @@ function OnCityCreated( hexPos, playerID, cityID, cultureType, eraType, continen
 	end
 	
 	Instances[playerID][cityID] = cityBanner;
+	SetUpCityBannerToolTips(cityBanner);
 	
 	local HexPos = HexToWorld( hexPos );
 	controlTable.Anchor:SetWorldPosition( VecAdd( HexPos, WorldPositionOffset ) );
@@ -763,6 +831,7 @@ function CheckCityBannerRebuild( instance, iActiveTeam, iActivePlayer )
 		instance.SubControls = controlTable;
 		-- Set the new active type flag
 		instance.IsActiveType = bWantActive;
+		SetUpCityBannerToolTips(instance);
 		
 		RefreshCityBanner(instance, iActiveTeam, iActivePlayer);
 
