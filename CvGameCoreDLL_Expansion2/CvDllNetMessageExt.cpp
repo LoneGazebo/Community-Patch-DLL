@@ -351,6 +351,12 @@ namespace NetMessageExt
 		}
 		void DoClearDealRenewalID(PlayerTypes ePlayer1, PlayerTypes ePlayer2)
 		{
+			// SetRenewDealID needs two different major civs
+			const bool bValid = ePlayer1 >= 0 && ePlayer1 < MAX_MAJOR_CIVS && ePlayer2 >= 0 && ePlayer2 < MAX_MAJOR_CIVS && ePlayer1 != ePlayer2;
+			ASSERT(bValid, "DoClearDealRenewalID: invalid players from network");
+			if (!bValid)
+				return;
+
 			GC.getGame().GetGameDeals().SetRenewDealID(ePlayer1, ePlayer2, -1);
 		}
 
