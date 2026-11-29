@@ -1132,7 +1132,7 @@
 			<Text>Frontiersman</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_FRONTIERSMAN_HELP">
-			<Text>+40% [ICON_STRENGTH] Combat Strength on [COLOR_POSITIVE_TEXT]Border[ENDCOLOR] tiles.</Text>
+			<Text>+60% [ICON_STRENGTH] Combat Strength on [COLOR_POSITIVE_TEXT]Border[ENDCOLOR] tiles.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_PROMOTION_SCHUTZENKONIG">
