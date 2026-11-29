@@ -864,13 +864,9 @@ CitySpecializationTypes CvCitySpecializationAI::SelectProductionSpecialization(
 
 	// find the matching specialization in the stupidest possible way
 	CitySpecializationTypes eSpecialization = GC.GetGameCitySpecializations()->GetFirstSpecializationForYield(YIELD_PRODUCTION);
-	for (int i=0; i<10; i++) //failsafe ...
+	for (int i = 0; i < (int)eSubtype && eSpecialization != NO_CITY_SPECIALIZATION; i++)
 	{
-		if ((ProductionSpecializationSubtypes)i == eSubtype)
-		{
-			eSpecialization = GC.GetGameCitySpecializations()->GetNextSpecializationForYield();
-			break;
-		}
+		eSpecialization = GC.GetGameCitySpecializations()->GetNextSpecializationForYield();
 	}
 
 	// If this is the wonder type, make sure we have a city to build it
@@ -962,7 +958,6 @@ int CvCitySpecializationAI::GetWonderSubtype() const
 /// Choose a city to build the next wonder
 CvCity* CvCitySpecializationAI::FindBestWonderCity() const
 {
-	CvCity* pBestCity = NULL;
 	CvCity* pLoopCity = NULL;
 	int iLoop = 0;
 
@@ -975,7 +970,7 @@ CvCity* CvCitySpecializationAI::FindBestWonderCity() const
 				continue;
 
 			if (pLoopCity->IsBestForWonder(pkBuildingInfo->GetBuildingClassType()))
-				return pBestCity;
+				return pLoopCity;
 		}
 	}
 

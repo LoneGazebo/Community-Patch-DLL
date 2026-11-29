@@ -1485,13 +1485,13 @@ int CvUnitProductionAI::CheckUnitBuildSanity(UnitTypes eUnit, bool bForOperation
 		static MilitaryAIStrategyTypes eStrategyBarbs = (MilitaryAIStrategyTypes)GC.getInfoTypeForString("MILITARYAISTRATEGY_ERADICATE_BARBARIANS");
 		static MilitaryAIStrategyTypes eStrategyBarbsCritical = (MilitaryAIStrategyTypes)GC.getInfoTypeForString("MILITARYAISTRATEGY_ERADICATE_BARBARIANS_CRITICAL");
 		
-		if (kPlayer.GetMilitaryAI()->IsUsingStrategy(eStrategyBarbs))
-		{
-			iBonus += 250;
-		}
-		else if (kPlayer.GetMilitaryAI()->IsUsingStrategy(eStrategyBarbsCritical))
+		if (kPlayer.GetMilitaryAI()->IsUsingStrategy(eStrategyBarbsCritical))
 		{
 			iBonus += 500;
+		}
+		else if (kPlayer.GetMilitaryAI()->IsUsingStrategy(eStrategyBarbs))
+		{
+			iBonus += 250;
 		}
 	}
 

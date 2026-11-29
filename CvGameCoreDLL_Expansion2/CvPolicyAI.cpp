@@ -409,6 +409,7 @@ void CvPolicyAI::DoChooseIdeology(CvPlayer *pPlayer)
 	
 	// We will score each ideology in this vector
 	std::vector<int> vIdeologyPriorities(vIdeologyBranches.size(), 1);
+	std::vector<bool> vRuledOut(vIdeologyBranches.size(), false);
 	int iGrandTotal = 0;
 	int iPriorityToDivide = /*1000*/ GD_INT_GET(IDEOLOGY_SCORE_GRAND_STRATS);
 	int iHappinessModifier = /*10*/ GD_INT_GET(IDEOLOGY_SCORE_HAPPINESS);
@@ -456,13 +457,19 @@ void CvPolicyAI::DoChooseIdeology(CvPlayer *pPlayer)
 			{
 				CvPlayerPolicies* pPolicies = pPlayer->GetPlayerPolicies();
 				if (!pPolicies->CanAdoptIdeology(eBranch))
+				{
 					vIdeologyPriorities[i] = 0;
+					vRuledOut[i] = true;
+				}
 			}
 			
 			// Rule out one ideology if we are clearly (at least X% more priority) going for a victory this ideology doesn't support
 			int iClearPrefPercent = /*25*/ GD_INT_GET(IDEOLOGY_PERCENT_CLEAR_VICTORY_PREF);
 			if (iMaxUnsupported > (iMaxSupported * (100 + iClearPrefPercent) / 100))
+			{
 				vIdeologyPriorities[i] = 0;
+				vRuledOut[i] = true;
+			}
 		}
 	}
 
@@ -475,7 +482,7 @@ void CvPolicyAI::DoChooseIdeology(CvPlayer *pPlayer)
 	for (size_t i = 0; i < vIdeologyPriorities.size(); i++)
 	{
 		// if we've ruled it out, move on to the next item in the loop
-		if (vIdeologyPriorities[i] == 0)
+		if (vRuledOut[i])
 			continue;
 
 		// normalize
@@ -555,7 +562,7 @@ void CvPolicyAI::DoChooseIdeology(CvPlayer *pPlayer)
 	for (size_t i = 0; i < vIdeologyPriorities.size(); i++)
 	{
 		// if we've ruled it out, move on to the next item in the loop
-		if (vIdeologyPriorities[i] == 0)
+		if (vRuledOut[i])
 			continue;
 
 		PolicyBranchTypes eBranch = vIdeologyBranches[i];
@@ -578,7 +585,7 @@ void CvPolicyAI::DoChooseIdeology(CvPlayer *pPlayer)
 	for (size_t i = 0; i < vIdeologyPriorities.size(); i++)
 	{
 		// if we've ruled it out, move on to the next item in the loop
-		if (vIdeologyPriorities[i] == 0)
+		if (vRuledOut[i])
 			continue;
 
 		// now actually look at the policies in the branch and see how much we like them!
@@ -589,13 +596,18 @@ void CvPolicyAI::DoChooseIdeology(CvPlayer *pPlayer)
 	LogIdeologyChoice(stage, vIdeologyPriorities[0], vIdeologyPriorities[1], vIdeologyPriorities[2]);
 
 	// Pick the ideology
-	int iBestBranchIdx = 0;
+	int iBestBranchIdx = -1;
 	
-	for (size_t i = 1; i < vIdeologyPriorities.size(); ++i)
+	for (size_t i = 0; i < vIdeologyPriorities.size(); ++i)
 	{
-	    if (vIdeologyPriorities[i] > vIdeologyPriorities[iBestBranchIdx])
-	        iBestBranchIdx = i;
+		if (vRuledOut[i])
+			continue;
+
+		if (iBestBranchIdx == -1 || vIdeologyPriorities[i] > vIdeologyPriorities[iBestBranchIdx])
+			iBestBranchIdx = (int)i;
 	}
+	if (iBestBranchIdx == -1)
+		iBestBranchIdx = 0;
 	PolicyBranchTypes eChosenBranch = vIdeologyBranches[iBestBranchIdx];
 	
 	pPlayer->GetPlayerPolicies()->SetPolicyBranchUnlocked(eChosenBranch, true, false);
@@ -1012,7 +1024,7 @@ void CvPolicyAI::PropagateWeights(int iPolicy, int iWeight, int iPropagationPerc
 				// Recurse to its prereqs (assuming we have any weight left)
 				if(iPropagatedWeight > 0)
 				{
-					PropagateWeights(iPrereq, iPropagatedWeight, iPropagationPercent, iPropagationLevel++);
+					PropagateWeights(iPrereq, iPropagatedWeight, iPropagationPercent, iPropagationLevel + 1);
 				}
 			}
 			else
@@ -4794,7 +4806,7 @@ int CvPolicyAI::WeighPolicy(CvPlayer* pPlayer, PolicyTypes ePolicy)
 						// Loop through all minors - if we're itching to conquer, bail out on diplo policies.
 						if (GET_PLAYER(eMinor).isMinorCiv() && GET_PLAYER(eMinor).isAlive())
 						{
-							if (pPlayer->GetDiplomacyAI()->GetCivApproach(eMinor) >= CIV_APPROACH_HOSTILE)
+							if (pPlayer->GetDiplomacyAI()->GetCivApproach(eMinor) <= CIV_APPROACH_HOSTILE)
 							{
 								iDiploValue -= iFlavorValue;
 								break;
@@ -4884,6 +4896,10 @@ int CvPolicyAI::WeighPolicy(CvPlayer* pPlayer, PolicyTypes ePolicy)
 					iDiploValue += iFlavorValue;
 				}
 				else if (GC.getFlavorTypes((FlavorTypes)iFlavor) == "FLAVOR_ARCHAEOLOGY")
+				{
+					iCultureValue += iFlavorValue;
+				}
+				else if (GC.getFlavorTypes((FlavorTypes)iFlavor) == "FLAVOR_CULTURE")
 				{
 					iCultureValue += iFlavorValue;
 				}
