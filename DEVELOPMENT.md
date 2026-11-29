@@ -29,7 +29,7 @@
 [This thread](https://forums.civfanatics.com/threads/how-to-enable-logging.487482) provides a basic understanding of how logging works. See below for more details.
 	
 * Logs provide some useful information on AI decisions and other problems
-* Logging can be enabled in `My Games\Sid Meier's Civilization V\config.ini`
+* Logging can be enabled in `My Games\Sid Meier's Civilization 5\config.ini`
 * Set the following options to 1:
   * `ValidateGameDatabase`
   * `LoggingEnabled`
@@ -39,7 +39,7 @@
   * `BuilderAILog`
   * `PlayerAndCityAILogSplit`
 * Make sure to save your changes! Enabling logging only needs to be done once every time the game is installed.
-* The log files will now be written to `My Games\Sid Meier's Civilization V\Logs`
+* The log files will now be written to `My Games\Sid Meier's Civilization 5\Logs`
   * Place them in a `.zip` file and attach them to your bug report!
 
 ### To analyze crash dumps (minidumps)
@@ -60,7 +60,7 @@
   * It may be you only see an address, no code. In that case the crash is outside of the game core dll ...
   * However it may still be possible to learn something from the callstack!
 * You do not have to play yourself - the FireTuner from the Civ V SDK has an autoplay feature under the Game tab, so you can lean back and watch the AI
-  * You must first enable the tuner in `My Games\Sid Meier's Civilization V\config.ini` (first option)
+  * You must first enable the tuner in `My Games\Sid Meier's Civilization 5\config.ini` (first option)
 * You can also set (conditional) breakpoints in the code to inspect the value of interesting variables.
   * It is useful to place breakpoints where bugged functions are called, as you will see the callstack leading to that function call, and the value of the variables passed to it
 * Do not make changes to the code while the mod is running, this will desync the debugger
