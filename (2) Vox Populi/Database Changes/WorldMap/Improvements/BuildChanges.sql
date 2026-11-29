@@ -33,13 +33,8 @@ SET
 	ShowInTechTree = 1
 WHERE Type = 'BUILD_FISHING_BOATS_NO_KILL';
 
--- No unit has it since the Work Boat was deleted; kept for mods that add one back
-UPDATE Builds
-SET
-	Help = 'TXT_KEY_BUILD_CONSUMED_HELP_FISHING_BOATS',
-	ShowInPedia = 0,
-	ShowInTechTree = 0
-WHERE Type = 'BUILD_FISHING_BOATS';
+-- Only the Work Boat had this, and it's deleted; a modded Work Boat can use the worker builds
+DELETE FROM Builds WHERE Type = 'BUILD_FISHING_BOATS';
 
 INSERT INTO Unit_Builds
 	(UnitType, BuildType)
