@@ -209,7 +209,7 @@ function RefreshList()
 			if (pDestPlayer:IsMinorCiv()) then
 			  sTT = sTT .. " (" .. Locale.Lookup("TXT_KEY_CIV_MINOR_DESC") .. ")"
 
-              if (pDestPlayer:IsMinorCivActiveQuestForPlayer(iPlayer, MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE)) then
+              if (pDestPlayer:IsMinorCivActiveQuestForPlayer(Game.GetActivePlayer(), MinorCivQuestTypes.MINOR_CIV_QUEST_TRADE_ROUTE)) then
                 sTT = sTT .. " [ICON_INTERNATIONAL_TRADE]"
               end
 			else
