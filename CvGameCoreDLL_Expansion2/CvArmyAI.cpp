@@ -416,7 +416,7 @@ void CvArmyAI::UpdateCheckpointTurnsAndRemoveBadUnits()
 				m_FormationEntries[iI].SetCurrentTurnsToCheckpoint(iTurnsToReachCheckpoint);
 
 				//if we're already moving to target, the current army plot is moving, so we cannot check progress against ...
-				if (!m_FormationEntries[iI].IsMakingProgressTowardsCheckpoint())
+				if (m_eAIState != ARMYAISTATE_MOVING_TO_DESTINATION && !m_FormationEntries[iI].IsMakingProgressTowardsCheckpoint())
 				{
 					CvString strMsg;
 					strMsg.Format("Removing %s %d from army %d because no progress to checkpoint (%d:%d). ETA %d; prev %d; prev %d", 
@@ -581,7 +581,7 @@ void CvArmyAI::AddUnit(int iUnitID, int iSlotNum, bool bIsRequired)
 	}
 
 	// remove this unit from an army if it is already in one
-	thisPlayer.removeFromArmy(pThisUnit->getArmyID(), GetID());
+	thisPlayer.removeFromArmy(pThisUnit->getArmyID(), iUnitID);
 
 	// check for potential upgrade
 	if (pThisUnit->CanUpgradeRightNow(false))
