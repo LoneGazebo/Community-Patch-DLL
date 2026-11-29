@@ -1024,7 +1024,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 		{
 			iMessageRating = 20;
 
-			DiploStatementTypes eStatement;
+			DiploStatementTypes eStatement = NO_DIPLO_STATEMENT_TYPE;
 			int iMinorCiv = NO_PLAYER;
 			pDiplomacyAI->DoMinorCivCompetitionStatement(eOtherPlayer, eStatement, iMinorCiv, true);
 
@@ -1044,7 +1044,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 		case DISPUTE_LEVEL_STRONG:
 		{
 			iMessageRating = 30;
-			DiploStatementTypes eStatement;
+			DiploStatementTypes eStatement = NO_DIPLO_STATEMENT_TYPE;
 			int iMinorCiv = NO_PLAYER;
 			pDiplomacyAI->DoMinorCivCompetitionStatement(eOtherPlayer, eStatement, iMinorCiv, true);
 
@@ -1065,7 +1065,7 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 		{
 			iMessageRating = 40;
 
-			DiploStatementTypes eStatement;
+			DiploStatementTypes eStatement = NO_DIPLO_STATEMENT_TYPE;
 			int iMinorCiv = NO_PLAYER;
 			pDiplomacyAI->DoMinorCivCompetitionStatement(eOtherPlayer, eStatement, iMinorCiv, true);
 
