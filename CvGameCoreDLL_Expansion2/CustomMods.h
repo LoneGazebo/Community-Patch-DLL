@@ -1295,7 +1295,7 @@ const char* ShortenFilePath(const char* szFile);
 #define GAMEEVENT_EspionageResult				"EspionageResult",				"iiiii"
 #define GAMEEVENT_ElectionResultSuccess			"ElectionResultSuccess",		"iiiii"
 #define GAMEEVENT_ElectionResultFailure			"ElectionResultFailure",		"iiiii"
-#define GAMEEVENT_EspionageNotificationData		"EspionageNotificationData",	"iiiiiiiibiibi"
+#define GAMEEVENT_EspionageNotificationData		"EspionageNotificationData",	"iiiiiii"
 #define GAMEEVENT_EspionageState				"EspionageState",				"iiiii"
 #define GAMEEVENT_GetDiploModifier				"GetDiploModifier",				"iii"
 #define GAMEEVENT_GetBombardRange				"GetBombardRange",				"ii"
