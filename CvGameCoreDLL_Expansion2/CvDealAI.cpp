@@ -1384,7 +1384,6 @@ int CvDealAI::GetLuxuryResourceValue(ResourceTypes eResource, int iNumTurns, boo
 
 				int iEraScaler = max(1, static_cast<int>(GET_TEAM(GetTeam()).GetCurrentEra()));
 				iItemValue -= (iYieldBonusFromExport * OneGPT * iEraScaler);
-				iItemValue = max(OneGPT, iItemValue);
 			}
 		}
 		// We are buying!
