@@ -28,13 +28,16 @@ WHERE Class = 'UNITCLASS_WORKER';
 
 UPDATE Builds
 SET
+	Help = 'TXT_KEY_BUILD_FISHING_BOAT_HELP',
+	Recommendation = 'TXT_KEY_BUILD_FISHING_BOAT_REC',
 	Time = 400,
 	ShowInPedia = 1,
 	ShowInTechTree = 1
 WHERE Type = 'BUILD_FISHING_BOATS_NO_KILL';
 
--- Only the Work Boat had this, and it's deleted; a modded Work Boat can use the worker builds
-DELETE FROM Builds WHERE Type = 'BUILD_FISHING_BOATS';
+UPDATE Builds
+SET ShowInPedia = 0, ShowInTechTree = 0
+WHERE Type = 'BUILD_FISHING_BOATS';
 
 INSERT INTO Unit_Builds
 	(UnitType, BuildType)
@@ -45,7 +48,8 @@ WHERE Class = 'UNITCLASS_WORKER';
 
 UPDATE Builds
 SET
-	Help = NULL,
+	Help = 'TXT_KEY_BUILD_OFFSHORE_PLATFORMS_HELP',
+	Recommendation = 'TXT_KEY_BUILD_OFFSHORE_PLATFORMS_REC',
 	Kill = 0,
 	Time = 800,
 	CanBeEmbarked = 1
