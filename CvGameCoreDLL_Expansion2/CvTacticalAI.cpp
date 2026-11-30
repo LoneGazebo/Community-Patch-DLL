@@ -7622,8 +7622,10 @@ bool ScoreAttackDamage(const CvTacticalPlot* tactPlot, const CvUnit* pUnit, cons
 		result->eAssignmentType = A_MELEEKILL;
 	else if (bUnitKill)
 	{
+		//the sim sees hidden submarines, but a ranged kill needs a visible defender when it is executed
+		//so a strike on a city whose garrison is a hidden submarine stays a plain strike on the city
 		if (bRanged)
-			result->eAssignmentType = A_RANGEKILL;
+			result->eAssignmentType = tactPlot->getPlot()->isEnemyUnit(pUnit->getOwner(), true, true) ? A_RANGEKILL : A_RANGEATTACK;
 		else if (pUnitPlot->isFortification(pUnit->getTeam()) || iPrevCityHitPoints > 0)
 			result->eAssignmentType = A_MELEEKILL_NO_ADVANCE;
 		else
@@ -8700,30 +8702,7 @@ CvTacticalPlot::CvTacticalPlot(const CvPlot* plot, PlayerTypes ePlayer, const ve
 		}
 		//owned units not included in sim
 		else if (std::find(allOurUnits.begin(), allOurUnits.end(), pPlotUnit) == allOurUnits.end())
-		{
-			if (pPlotUnit->IsCanDefend())
-			{
-				//mark as friendly
-				bfBlockedByNonSimCombatUnit |= 4;
-
-				if (pPlotUnit->getDomainType() == DOMAIN_LAND)
-					bfBlockedByNonSimCombatUnit |= 1;
-				else if (pPlotUnit->getDomainType() == DOMAIN_SEA)
-					bfBlockedByNonSimCombatUnit |= 2;
-
-				if (pPlotUnit->TurnProcessed())
-				{
-					//we need to update the adjacent friendly unit count for adjacent plots
-					//but they are not guaranteed to exist at this point so we have to defer this
-					bFriendlyDefenderEndTurn = true;
-				}
-
-				//rules for cities are complex so just don't try it
-				//note that owned cities without a garrison are fine to use for tactsim
-				if (pPlot->isCity())
-					bfBlockedByNonSimCombatUnit |= 3;
-			}
-		}
+			addNonSimFriendlyUnit(pPlotUnit);
 	}
 
 	//important, not every enemy city has a garrison!
@@ -8752,6 +8731,33 @@ void CvTacticalPlot::resetVolatileProperties()
 	aiRangedAttackEnemyDistance[TD_BOTH] = TACTICAL_COMBAT_MAX_TARGET_DISTANCE;
 	aiRangedAttackEnemyDistance[TD_LAND] = TACTICAL_COMBAT_MAX_TARGET_DISTANCE;
 	aiRangedAttackEnemyDistance[TD_SEA] = TACTICAL_COMBAT_MAX_TARGET_DISTANCE;
+}
+
+//an owned unit that stays outside the simulation keeps its plot, so sim units cannot move in
+void CvTacticalPlot::addNonSimFriendlyUnit(const CvUnit* pUnit)
+{
+	if (!pPlot || !pUnit->IsCanDefend())
+		return;
+
+	//mark as friendly
+	bfBlockedByNonSimCombatUnit |= 4;
+
+	if (pUnit->getDomainType() == DOMAIN_LAND)
+		bfBlockedByNonSimCombatUnit |= 1;
+	else if (pUnit->getDomainType() == DOMAIN_SEA)
+		bfBlockedByNonSimCombatUnit |= 2;
+
+	if (pUnit->TurnProcessed())
+	{
+		//we need to update the adjacent friendly unit count for adjacent plots
+		//but they are not guaranteed to exist at this point so we have to defer this
+		bFriendlyDefenderEndTurn = true;
+	}
+
+	//rules for cities are complex so just don't try it
+	//note that owned cities without a garrison are fine to use for tactsim
+	if (pPlot->isCity())
+		bfBlockedByNonSimCombatUnit |= 3;
 }
 
 bool CvTacticalPlot::isBlockedByNonSimUnit(eTactPlotDomain eDomain, bool bMustBeFriendly) const
@@ -9489,7 +9495,8 @@ bool CvTacticalPosition::makeNextAssignments(int iMaxBranches, int iMaxChoicesPe
 			eDomain = DOMAIN_LAND;
 
 		// A_MOVE: target plot may still be occupied
-		int blocks = countBlockingUnitsAtPlot(assignment.iToPlotIndex, assignment.eMoveType, eDomain);
+		int iBlockID = -1;
+		int blocks = countBlockingUnitsAtPlot(assignment.iToPlotIndex, assignment.eMoveType, eDomain, &iBlockID);
 
 		if (blocks == 0)
 		{ 
@@ -9502,7 +9509,10 @@ bool CvTacticalPosition::makeNextAssignments(int iMaxBranches, int iMaxChoicesPe
 		}
 
 		// blocks == 1: find best non-blocked move for the blocking unit
-		int iBlockID = getFirstBlockingUnitIDAtPlot(assignment.iToPlotIndex, assignment.eMoveType, eDomain);
+		//the blocker can be of the other domain where domains may not mix, eg a ship in a fort outside friendly territory
+		DomainTypes eBlockDomain = GET_PLAYER(ePlayer).getUnit(iBlockID)->getDomainType();
+		if (eBlockDomain != DOMAIN_SEA)
+			eBlockDomain = DOMAIN_LAND;
 
 		for (size_t iJ = 0; iJ < nChoices; iJ++)
 		{
@@ -9513,8 +9523,8 @@ bool CvTacticalPosition::makeNextAssignments(int iMaxBranches, int iMaxChoicesPe
 			if (other.eAssignmentType != A_MOVE && other.eAssignmentType != A_MOVE_DOUBLE)
 				continue;
 
-			// Swap: blocker wants to move into our current plot
-			if ((iI < iJ || other.eAssignmentType == A_MOVE_DOUBLE) && assignment.iFromPlotIndex == other.iToPlotIndex)
+			// Swap: blocker wants to move into our current plot. The swap mission only takes a partner of the same domain
+			if (eBlockDomain == eDomain && (iI < iJ || other.eAssignmentType == A_MOVE_DOUBLE) && assignment.iFromPlotIndex == other.iToPlotIndex)
 			{
 				const STacticalAssignment* pLA = getLatestAssignment(other.iUnitID);
 				if (pLA->eAssignmentType == A_MOVE_SWAP)
@@ -9533,8 +9543,8 @@ bool CvTacticalPosition::makeNextAssignments(int iMaxBranches, int iMaxChoicesPe
 				break;
 			}
 
-			// Chain: blocker can vacate to a free plot
-			if (!isMoveBlockedByOtherUnit(other, eDomain))
+			// Chain: blocker can vacate to a free plot, judged by the blocker's own domain
+			if (!isMoveBlockedByOtherUnit(other, eBlockDomain))
 			{
 				gMovesToAdd.push_back(SComboMove());
 				SComboMove& move = gMovesToAdd.back();
@@ -9660,9 +9670,12 @@ bool CvTacticalPosition::isMoveBlockedByOtherUnit(const STacticalAssignment& mov
 	return countBlockingUnitsAtPlot(move.iToPlotIndex, move.eMoveType, eDomain) != 0;
 }
 
-int CvTacticalPosition::countBlockingUnitsAtPlot(int iPlotIndex, eUnitMovementStrategy moveType, DomainTypes eDomain) const
+//counts the units that keep a unit with this move type and domain out of the plot, and optionally returns the first of them
+int CvTacticalPosition::countBlockingUnitsAtPlot(int iPlotIndex, eUnitMovementStrategy moveType, DomainTypes eDomain, int* piFirstBlockingUnitID) const
 {
 	int result = 0;
+	if (piFirstBlockingUnitID)
+		*piFirstBlockingUnitID = -1;
 
 	const CvTacticalPlot* tactPlot = getTactPlot(iPlotIndex);
 	if (!tactPlot)
@@ -9670,6 +9683,9 @@ int CvTacticalPosition::countBlockingUnitsAtPlot(int iPlotIndex, eUnitMovementSt
 
 	const vector<STacticalUnit>& units = tactPlot->getUnitsAtPlot();
 	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	//units of different domains share a plot only on water and in a friendly coastal city, as in CvUnit::CountStackingUnitsAtPlot
+	//eg a ship in a fort outside friendly territory keeps a land unit out
+	const bool bDomainsMayMix = tactPlot->getPlot()->isWater() || tactPlot->getPlot()->isCoastalCityOrPassableImprovement(ePlayer, true, true);
 
 	for (size_t i = 0; i < units.size(); i++)
 	{
@@ -9677,42 +9693,16 @@ int CvTacticalPosition::countBlockingUnitsAtPlot(int iPlotIndex, eUnitMovementSt
 		if (eOtherDomain != DOMAIN_SEA)
 			eOtherDomain = DOMAIN_LAND;
 
-		if (eOtherDomain != eDomain)
+		if (eOtherDomain != eDomain && bDomainsMayMix)
 			continue;
 
-		if (isCombatUnit(moveType) && isCombatUnit(units[i].eMoveType))
+		// combat and embarked units take the same stacking slot, eg a land unit moving onto water embarks there
+		if ((isCombatUnit(moveType) || isEmbarkedUnit(moveType)) && (isCombatUnit(units[i].eMoveType) || isEmbarkedUnit(units[i].eMoveType)))
+		{
+			if (result == 0 && piFirstBlockingUnitID)
+				*piFirstBlockingUnitID = units[i].iUnitID;
 			result++;
-		if (isEmbarkedUnit(moveType) && isEmbarkedUnit(units[i].eMoveType))
-			result++;
-	}
-
-	return result;
-}
-
-int CvTacticalPosition::getFirstBlockingUnitIDAtPlot(int iPlotIndex, eUnitMovementStrategy moveType, DomainTypes eDomain) const
-{
-	int result = -1;
-
-	const CvTacticalPlot* tactPlot = getTactPlot(iPlotIndex);
-	if (!tactPlot)
-		return result;
-
-	const vector<STacticalUnit>& units = tactPlot->getUnitsAtPlot();
-	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-
-	for (size_t i = 0; i < units.size(); i++)
-	{
-		DomainTypes eOtherDomain = kPlayer.getUnit(units[i].iUnitID)->getDomainType();
-		if (eOtherDomain != DOMAIN_SEA)
-			eOtherDomain = DOMAIN_LAND;
-
-		if (eOtherDomain != eDomain)
-			continue;
-
-		if (isCombatUnit(moveType) && isCombatUnit(units[i].eMoveType))
-			return units[i].iUnitID;
-		if (isEmbarkedUnit(moveType) && isEmbarkedUnit(units[i].eMoveType))
-			return units[i].iUnitID;
+		}
 	}
 
 	return result;
@@ -10418,7 +10408,10 @@ void CvTacticalPosition::updateMoveAndAttackPlotsForUnit(SUnitStats unit)
 
 			//last (expensive) check, need to have a tact plot for each reachable plot
 			const CvTacticalPlot* plot = getTactPlot(it->iPlotIndex);
-			if (plot && !plot->isBlockedByNonSimUnit(DomainForUnit(pUnit)))
+			//units of different domains share a plot only on water and in a friendly coastal city, as in CvUnit::CountStackingUnitsAtPlot
+			//eg a ship in a fort outside friendly territory keeps a land unit out
+			const bool bDomainsMayMix = pPlot->isWater() || pPlot->isCoastalCityOrPassableImprovement(ePlayer, true, true);
+			if (plot && !plot->isBlockedByNonSimUnit(bDomainsMayMix ? DomainForUnit(pUnit) : CvTacticalPlot::TD_BOTH))
 				reachablePlotsPruned.insertNoIndex(*it);
 		}
 
@@ -11763,8 +11756,6 @@ void CvSupportPosition::initFromTacticalPosition(const CvTacticalPosition& tactP
 	finalTacticalPosition = &finalTactPos;
 	iGeneration = 0;
 	iID = 1; //zero doesn't work here
-	movePlotUpdateFlagA = -1;
-	movePlotUpdateFlagB = -1;
 	bHasGeneral = false;
 	bHasAdmiral = false;
 	bHasSiegetower = false;
@@ -11776,8 +11767,7 @@ void CvSupportPosition::initFromTacticalPosition(const CvTacticalPosition& tactP
 	finishedUnits.clear();
 	finalCombatPositionUnits.clear();
 	plotScores.clear();
-
-	freedPlots.inheritFrom(tactPos.getFreedPlots());
+	supportGroupEnds.clear();
 
 	vector<SUnitStats>& finalCombatPositionUnits_w = finalCombatPositionUnits.write();
 	finalCombatPositionUnits_w.clear();
@@ -11805,6 +11795,16 @@ void CvSupportPosition::UpdateTacticalPosition(const CvTacticalPosition& tactPos
 	iLastFromAttackPlotIndex = attack ? attack->iFromPlotIndex : -1;
 	iLastToAttackPlotIndex = attack ? attack->iToPlotIndex : -1;
 	eLastAttackerDomain = attack ? GET_PLAYER(ePlayer).getUnit(attack->iUnitID)->getDomainType() : NO_DOMAIN;
+
+	//support moves are executed right before the attack they support, so the plot that attack frees is still occupied.
+	//eg a melee kill on a ship frees its plot, but an admiral cannot sail through it until the kill has happened.
+	//the plots freed by earlier attacks are open, so take the freed plots of the position before this attack
+	const CvTacticalPosition* pBeforeAttack = (attack && tactPos.getParent()) ? tactPos.getParent() : &tactPos;
+	freedPlots.inheritFrom(pBeforeAttack->getFreedPlots());
+
+	//reachable plots are looked up by the freed plots, so recompute them for every unit
+	movePlotUpdateFlagA = -1;
+	movePlotUpdateFlagB = -1;
 }
 
 void CvSupportPosition::initFromParent(const CvSupportPosition& parent)
@@ -11829,6 +11829,7 @@ void CvSupportPosition::initFromParent(const CvSupportPosition& parent)
 	iGeneration = parent.iGeneration + 1;
 	pCenterOfMass = parent.pCenterOfMass;
 	iWaitingUnits = parent.iWaitingUnits;
+	supportGroupEnds = parent.supportGroupEnds;
 
 	//clever scheme to encode the tree structure into IDs
 	//works only if the tree is not too wide or too deep
@@ -12007,11 +12008,17 @@ CvSupportPosition::AddAssignmentResult CvSupportPosition::addAssignment(const ST
 		bNoMove = true;
 		bAffectsScore = false;
 		iWaitingUnits++;
-		if (iWaitingUnits == GetNumAvailableUnits())
+		//a unit that used up its moves leaves without a wait, so the count can pass the units left
+		//eg the general waits, then the admiral spends its last move, then the general's next wait ends the group
+		if (iWaitingUnits >= (int)GetNumAvailableUnits())
 		{
 			iWaitingUnits = 0;
 			if (nextTacticalPosition)
+			{
+				//AddSupportMoves puts the assignments up to here before the attack of this group
+				supportGroupEnds.push_back(assignedMoves.read().size());
 				UpdateTacticalPosition(*nextTacticalPosition);
+			}
 		}
 		break;
 	default:
@@ -12456,6 +12463,7 @@ vector<STacticalAssignment> TacticalAIHelpers::FindBestUnitAssignments(
 	initialPosition->countEnemiesAndCheckVisibility();
 
 	//third pass, now that we know which units will be used, add them to the initial position
+	vector<const CvUnit*> unitsLeftOut;
 	for(vector<const CvUnit*>::const_iterator it=ourUnits.begin(); it!=ourUnits.end(); ++it)
 	{
 		const CvUnit* pUnit = *it;
@@ -12469,6 +12477,18 @@ vector<STacticalAssignment> TacticalAIHelpers::FindBestUnitAssignments(
 					initialPosition->addTacticalPlot(pPlot, ourUnits);
 			}
 		}
+		else if (pUnit->getDomainType() != DOMAIN_AIR)
+			unitsLeftOut.push_back(pUnit);
+	}
+
+	//the plots were built expecting these units in the sim. they stay where they are, so they block their plots
+	//like any other unit outside the sim. eg two units overstacked on a plot cannot end the turn there; without
+	//this their plot looks empty and every new search plans the same failing move into it
+	for (vector<const CvUnit*>::const_iterator it = unitsLeftOut.begin(); it != unitsLeftOut.end(); ++it)
+	{
+		CvTacticalPlot* pTactPlot = initialPosition->getTactPlotMutable((*it)->plot()->GetPlotIndex());
+		if (pTactPlot)
+			pTactPlot->addNonSimFriendlyUnit(*it);
 	}
 
 	gTactPosStorage.buildRootTactPlotSlots(*initialPosition, GC.getMap().numPlots());
@@ -12996,32 +13016,26 @@ bool TacticalAIHelpers::AddSupportMoves(CvTacticalPosition& positionAfterCombatM
 		std::stable_sort(completedPositions.begin(), completedPositions.end(), CvTacticalPosition::PrPositionSortArrayTotalScore());
 
 		vector<STacticalAssignment>::const_iterator combatIt = positionAfterCombatMoves.getAssignments().begin();
-		vector<STacticalAssignment>::const_iterator supportIt = completedPositions.front()->getAssignments().begin();
-
-		int iAvailableUnits = initialPosition->GetNumAvailableUnits();
+		const vector<STacticalAssignment>& supportMoves = completedPositions.front()->getAssignments();
+		const vector<size_t>& supportGroupEnds = completedPositions.front()->GetSupportGroupEnds();
+		size_t iSupportMove = 0;
+		size_t iSupportGroup = 0;
 
 		while (combatIt != positionAfterCombatMoves.getAssignments().end())
 		{
 			if (IsAttackMove(combatIt->eAssignmentType) || combatIt == positionAfterCombatMoves.getAssignments().end() - 1)
 			{
-				int iWaitingUnits = 0;
-				while (supportIt != completedPositions.front()->getAssignments().end())
+				//each group goes right before the attack it was planned for, the group the search ended in takes the rest.
+				//cutting where the search moved on keeps the groups aligned, eg when a unit used up its moves without a wait
+				size_t iGroupEnd = iSupportGroup < supportGroupEnds.size() ? supportGroupEnds[iSupportGroup] : supportMoves.size();
+				iSupportGroup++;
+				for (; iSupportMove < iGroupEnd; ++iSupportMove)
 				{
-					if (supportIt->eAssignmentType == A_WAIT)
-					{
-						supportIt++;
-						iWaitingUnits++;
-						if (iWaitingUnits == iAvailableUnits)
-							break;
-					}
-					else
-					{
-						if (supportIt->eAssignmentType == A_FINISH)
-							iAvailableUnits--;
-						result.push_back(*supportIt);
-						positionAfterCombatMoves.UpdateScore(*supportIt);
-						++supportIt;
-					}
+					//waits only mark the end of a group in the search
+					if (supportMoves[iSupportMove].eAssignmentType == A_WAIT)
+						continue;
+					result.push_back(supportMoves[iSupportMove]);
+					positionAfterCombatMoves.UpdateScore(supportMoves[iSupportMove]);
 				}
 			}
 
