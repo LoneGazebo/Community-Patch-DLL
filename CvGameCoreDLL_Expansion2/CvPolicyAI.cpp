@@ -4899,10 +4899,6 @@ int CvPolicyAI::WeighPolicy(CvPlayer* pPlayer, PolicyTypes ePolicy)
 				{
 					iCultureValue += iFlavorValue;
 				}
-				else if (GC.getFlavorTypes((FlavorTypes)iFlavor) == "FLAVOR_CULTURE")
-				{
-					iCultureValue += iFlavorValue;
-				}
 			}
 		}
 	}
