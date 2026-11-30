@@ -3046,11 +3046,7 @@ int CvDealAI::GetThirdPartyWarValue(bool bFromMe, PlayerTypes eOtherPlayer, Team
 
 	// Scale with WarmongerHate flavor
 	// Rationale: If the AI hates warmongers, they'll require more in order to go to war, and they'll also pay more to have others wage their battles
-	iItemValue *= max(1, GetPlayer()->GetDiplomacyAI()->GetWarmongerHate());
-	if (!bFromMe)
-	{
-		iItemValue /= 2;
-	}
+	iItemValue *= bFromMe ? GetPlayer()->GetDiplomacyAI()->GetWarmongerHate() : max(1, GetPlayer()->GetDiplomacyAI()->GetWarmongerHate() / 2);
 
 	if (!kPlayerDeclaringWar.isHuman(ISHUMAN_AI_DIPLOMACY))
 	{

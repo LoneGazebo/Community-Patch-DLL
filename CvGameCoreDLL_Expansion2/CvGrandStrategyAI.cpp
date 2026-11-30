@@ -2007,7 +2007,7 @@ int CvGrandStrategyAI::GetGuessOtherPlayerConquestPriority(PlayerTypes ePlayer, 
 	{
 		iConquestPriority *= GET_PLAYER(ePlayer).GetNumCapitalCities() * 20;
 	}
-	if(GetPlayer()->GetDiplomacyAI()->GetWarmongerThreat(ePlayer) >= THREAT_MAJOR)
+	if(iConquestPriority > 0 && GetPlayer()->GetDiplomacyAI()->GetWarmongerThreat(ePlayer) >= THREAT_MAJOR)
 	{
 		iConquestPriority *= GetPlayer()->GetDiplomacyAI()->GetWarmongerThreat(ePlayer) * 5;
 	}
