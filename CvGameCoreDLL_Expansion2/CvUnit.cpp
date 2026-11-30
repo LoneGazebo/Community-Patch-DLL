@@ -20404,10 +20404,19 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	CvPlot* pNewPlot = GC.getMap().plot(iX, iY);
 	if (pNewPlot)
 	{
-		if ( !pNewPlot->needsEmbarkation(this) && isEmbarked() && !isCargo() )
-			setEmbarked(false);
-		if ( pNewPlot->needsEmbarkation(this) && CanEverEmbark() && !isEmbarked() && !isCargo() )
-			setEmbarked(true);
+		bool bFlipEmbarked = (!pNewPlot->needsEmbarkation(this) && isEmbarked() && !isCargo()) ||
+			(pNewPlot->needsEmbarkation(this) && CanEverEmbark() && !isEmbarked() && !isCargo());
+		if (bFlipEmbarked)
+		{
+			// sight range depends on the embarked state; re-apply it at the old plot so it is removed below with the range it was added with
+			CvPlot* pCurrentPlot = plot();
+			const bool bRefreshSight = pCurrentPlot != NULL && canChangeVisibility();
+			if (bRefreshSight)
+				pCurrentPlot->changeAdjacentSight(getTeam(), visibilityRange(), false, getSeeInvisibleType(), getFacingDirection(true), this);
+			setEmbarked(!isEmbarked());
+			if (bRefreshSight)
+				pCurrentPlot->changeAdjacentSight(getTeam(), visibilityRange(), true, getSeeInvisibleType(), getFacingDirection(true), this);
+		}
 	}
 
 	if(pNewPlot != NULL && !bNoMove)
@@ -28329,7 +28338,13 @@ void CvUnit::setPromotionActive(PromotionTypes eIndex, bool bNewValue)
 	ChangeReligiousPressureModifier(thisPromotion.GetReligiousPressureModifier() * iChange);
 	ChangeCanHeavyChargeCount((thisPromotion.IsCanHeavyCharge()) ? iChange : 0);
 
+	// embarked sight range depends on this, so take the unit's sight off the map while it changes
+	const bool bRefreshEmbarkedSight = thisPromotion.GetEmbarkExtraVisibility() != 0 && isEmbarked() && plot() != NULL && canChangeVisibility();
+	if (bRefreshEmbarkedSight)
+		plot()->changeAdjacentSight(getTeam(), visibilityRange(), false, getSeeInvisibleType(), getFacingDirection(true), this);
 	ChangeEmbarkExtraVisibility((thisPromotion.GetEmbarkExtraVisibility()) * iChange);
+	if (bRefreshEmbarkedSight)
+		plot()->changeAdjacentSight(getTeam(), visibilityRange(), true, getSeeInvisibleType(), getFacingDirection(true), this);
 	ChangeEmbarkDefensiveModifier((thisPromotion.GetEmbarkDefenseModifier()) * iChange);
 	ChangeCapitalDefenseModifier((thisPromotion.GetCapitalDefenseModifier()) * iChange);
 	ChangeCapitalDefenseFalloff((thisPromotion.GetCapitalDefenseFalloff()) * iChange);
