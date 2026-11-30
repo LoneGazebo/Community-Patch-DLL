@@ -44,6 +44,16 @@ function FeatureGenerator.Create(args)
 	local fMarshPercent = args.fMarshPercent or 8;
 	local iOasisPercent = args.iOasisPercent or 6;
 	local iLakeSaltPercent = args.iLakeSaltPercent or 15; -- percentage of lakes that become Salt Lakes
+	-- Largest lake, in tiles, that can become a Salt Lake
+	local tMaxLakeSaltSize = {
+		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = 1,
+		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = 1,
+		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = 2,
+		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = 2,
+		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = 3,
+		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = 3,
+	};
+	local iMaxLakeSaltSize = args.iMaxLakeSaltSize or tMaxLakeSaltSize[Map.GetWorldSize()] or 3;
 	-- Adjust foliage amounts according to user's Rainfall selection. (Which must be passed in by the map script.)
 	if rainfall == 1 then -- Rainfall is sparse, climate is Arid.
 		iJunglePercent = iJunglePercent - iJungleChange;
@@ -106,6 +116,7 @@ function FeatureGenerator.Create(args)
 		fMarshPercent = fMarshPercent,
 		iOasisPercent = iOasisPercent,
 		iLakeSaltPercent = iLakeSaltPercent,
+		iMaxLakeSaltSize = iMaxLakeSaltSize,
 
 		jungle_grain = jungle_grain,
 		forest_grain = forest_grain,
@@ -316,6 +327,7 @@ end
 ------------------------------------------------------------------------------
 function FeatureGenerator:AddLakeSalt()
 	-- Picks iLakeSaltPercent of the lakes at random and covers every tile of them with Salt Lake.
+	-- Only lakes of up to iMaxLakeSaltSize tiles are picked.
 	-- Map scripts that don't call FeatureGenerator:AddFeatures() should call this after adding their own features.
 	if not self.featureLakeSalt then
 		return;
@@ -339,8 +351,15 @@ function FeatureGenerator:AddLakeSalt()
 		end
 	end
 
-	local iNumSaltLakes = math.floor(#tLakeIds * self.iLakeSaltPercent / 100 + 0.5);
-	local tShuffledLakeIds = GetShuffledCopyOfTable(tLakeIds);
+	local tSmallLakeIds = {};
+	for _, iLandmass in ipairs(tLakeIds) do
+		if #tLakePlots[iLandmass] <= self.iMaxLakeSaltSize then
+			table.insert(tSmallLakeIds, iLandmass);
+		end
+	end
+
+	local iNumSaltLakes = math.min(#tSmallLakeIds, math.floor(#tLakeIds * self.iLakeSaltPercent / 100 + 0.5));
+	local tShuffledLakeIds = GetShuffledCopyOfTable(tSmallLakeIds);
 	for i = 1, iNumSaltLakes do
 		for _, plot in ipairs(tLakePlots[tShuffledLakeIds[i]]) do
 			if plot:CanHaveFeature(self.featureLakeSalt) then
