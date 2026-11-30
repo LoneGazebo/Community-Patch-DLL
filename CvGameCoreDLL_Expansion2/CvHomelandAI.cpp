@@ -3560,7 +3560,7 @@ void CvHomelandAI::ExecuteWorkerMoves(bool bAssignOnly)
 				continue;
 
 			CvPlot* pTargetPlot = GetWorkerRegionTargetPlot(pUnit);
-			if (pTargetPlot && ExecuteMoveToTarget(pUnit, pTargetPlot, CvUnit::MOVEFLAG_NO_ENEMY_TERRITORY | CvUnit::MOVEFLAG_AI_ABORT_IN_DANGER, true))
+			if (pTargetPlot && ExecuteMoveToTarget(pUnit, pTargetPlot, CvUnit::MOVEFLAG_NO_ENEMY_TERRITORY | CvUnit::MOVEFLAG_AI_ABORT_IN_DANGER, false))
 			{
 				processedWorkers.insert(pUnit->GetID());
 			}
