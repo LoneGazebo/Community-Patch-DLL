@@ -11,10 +11,4 @@
 			<PortraitIndex>10</PortraitIndex>
 		</Row>
 	</Features>
-	<Feature_TerrainBooleans>
-		<Row>
-			<FeatureType>FEATURE_LAKE_SALT</FeatureType>
-			<TerrainType>TERRAIN_COAST</TerrainType>
-		</Row>
-	</Feature_TerrainBooleans>
 </GameData>
