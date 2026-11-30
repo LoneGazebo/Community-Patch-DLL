@@ -421,7 +421,7 @@ CvCity* CvCitySpecializationAI::GetWonderBuildCity() const
 	{
 		pRtnValue = m_pPlayer->getCity(m_iWonderCityID);
 	}
-	else
+	if (pRtnValue == NULL)
 	{
 		int iLoop = 0;
 		for (CvCity* pLoopCity = m_pPlayer->firstCity(&iLoop); pLoopCity != NULL; pLoopCity = m_pPlayer->nextCity(&iLoop))
@@ -804,6 +804,7 @@ vector<int> CvCitySpecializationAI::CityValueForUnworkedTileYields(CvCity* pCity
 /// Find specializations needed (including for the next city we build)
 vector<CitySpecializationTypes> CvCitySpecializationAI::SelectSpecializations()
 {
+	m_iWonderCityID = -1;
 	vector<CitySpecializationTypes> specializationsNeeded;
 	map<YieldTypes,int> numSpecializationsPerYield;
 	map<ProductionSpecializationSubtypes, int> numSpecializationsPerSubtype;
