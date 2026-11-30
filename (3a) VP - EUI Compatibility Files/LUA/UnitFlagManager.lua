@@ -1238,6 +1238,13 @@ local function RefreshUnitPromotionsGlobally()
 	print(string.format("RefreshUnitPromotionsGlobally processed %i units in %.3f seconds", unitCount, os.clock()-swStart))
 end
 
+-- Other players' timed promotions (plagues) expire when their turn starts, after ActivePlayerTurnStart
+local function RefreshPlayerUnitPromotions( playerID )
+	for unitID in pairs( g_UnitFlags[ playerID ] ) do
+		UpdatePromotions( playerID, unitID )
+	end
+end
+
 local function OnPromotionEvent(playerID, unitID, promoType)
 	--DebugPrint( "OnPromotionEvent, playerID:" .. tostring(playerID) .. " unitID:" .. tostring(unitID) .. ", promoType:" .. tostring(promoType))
 	UpdatePromotions(playerID, unitID)
@@ -1245,6 +1252,7 @@ end
 
 if isPromotionFlagsEUI then
 	Events.ActivePlayerTurnStart.Add( RefreshUnitPromotionsGlobally); 
+	Events.AIProcessingEndedForPlayer.Add( RefreshPlayerUnitPromotions )
 
 	GameEvents.UnitPromoted.Add(OnPromotionEvent);
 	Events.SerialEventUnitCreated.Add(UpdatePromotions);
