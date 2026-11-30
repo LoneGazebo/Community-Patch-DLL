@@ -1744,14 +1744,11 @@ void CvTacticalAI::PlotAirPatrolMoves()
 /// Spend money to buy defenses
 void CvTacticalAI::PlotEmergencyPurchases(CvTacticalDominanceZone* pZone)
 {
-	if(!pZone)
+	if(!pZone || pZone->IsWater())
 		return;
 
 	CvCity* pCity = pZone->GetZoneCity();
 	if (!pCity || pCity->getOwner() != m_pPlayer->GetID())
-		return;
-
-	if (pZone->IsWater() && !pCity->isCoastal())
 		return;
 
 	// Don't waste money if there's no hope
@@ -1764,8 +1761,7 @@ void CvTacticalAI::PlotEmergencyPurchases(CvTacticalDominanceZone* pZone)
 		bWantUnits = false;
 
 	// If we need additional units - ignore the supply limit here, we're probably losing units anyway
-	bool bNeedEmergency = pZone->GetOverallDominanceFlag() > TACTICAL_DOMINANCE_FRIENDLY || (!pZone->IsWater() && pCity->isUnderSiege());
-	if (bNeedEmergency)
+	if (pZone->GetOverallDominanceFlag()>TACTICAL_DOMINANCE_FRIENDLY || pCity->isUnderSiege())
 	{
 		if (!MOD_BALANCE_BUILDING_INVESTMENTS)
 			m_pPlayer->GetMilitaryAI()->BuyEmergencyBuilding(pCity);
