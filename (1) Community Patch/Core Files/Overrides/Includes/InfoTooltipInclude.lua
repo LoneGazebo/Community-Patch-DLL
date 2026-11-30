@@ -1319,18 +1319,20 @@ function GetHelpTextForUnit(eUnit, bIncludeRequirementsInfo, pCity, bExcludeName
 	end
 
 	-- Buildings required for purchase/investment
-	local tBuildings = {};
-	for row in GameInfo.Unit_BuildingClassPurchaseRequireds{UnitType = kUnitInfo.Type} do
-		local eBuilding = GetUniqueBuildingFromBuildingClass(GameInfoTypes[row.BuildingClassType], pActivePlayer, pCity);
-		if eBuilding ~= -1 then
-			AddTooltip(tBuildings, GameInfo.Buildings[eBuilding].Description);
-		else
-			AddTooltip(tBuildings, GameInfo.BuildingClasses[row.BuildingClassType].Description);
+	if kUnitInfo.HurryCostModifier ~= -1 then
+		local tBuildings = {};
+		for row in GameInfo.Unit_BuildingClassPurchaseRequireds{UnitType = kUnitInfo.Type} do
+			local eBuilding = GetUniqueBuildingFromBuildingClass(GameInfoTypes[row.BuildingClassType], pActivePlayer, pCity);
+			if eBuilding ~= -1 then
+				AddTooltip(tBuildings, GameInfo.Buildings[eBuilding].Description);
+			else
+				AddTooltip(tBuildings, GameInfo.BuildingClasses[row.BuildingClassType].Description);
+			end
 		end
-	end
-	if next(tBuildings) then
-		local strTextKey = MOD_BALANCE_BUILDING_INVESTMENTS and "TXT_KEY_PRODUCTION_REQUIRED_BUILDINGS_INVEST" or "TXT_KEY_PRODUCTION_REQUIRED_BUILDINGS_PURCHASE";
-		table.insert(tReqLines, L(strTextKey, table.concat(tBuildings, ", ")));
+		if next(tBuildings) then
+			local strTextKey = MOD_BALANCE_UNIT_INVESTMENTS and "TXT_KEY_PRODUCTION_REQUIRED_BUILDINGS_INVEST" or "TXT_KEY_PRODUCTION_REQUIRED_BUILDINGS_PURCHASE";
+			table.insert(tReqLines, L(strTextKey, table.concat(tBuildings, ", ")));
+		end
 	end
 
 	-- May be purchased/invested in puppets
