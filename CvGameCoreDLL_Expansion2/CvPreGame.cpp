@@ -942,7 +942,7 @@ bool GetGameOption(const char* szOptionName, int& iValue)
 		{
 			iValue = kLookup.GetInt(0);
 
-			if (GC.getGame().getGameTurn() > 0)
+			if (GC.getGame().getGameTurn() > 0 || GC.getGame().isFinalInitialized())
 				s_GameOptions.push_back(CustomOption(szOptionName, iValue));
 
 			return true;
