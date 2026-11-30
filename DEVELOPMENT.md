@@ -23,6 +23,26 @@
 
 **Note for contributors:** Please verify your changes compile without new warnings in both MSVC and clang builds before submitting a PR. CI runs both compilers.
 
+## How do I add, remove, rename or move a source file
+
+The DLL's `.cpp` and `.h` files are listed by hand in every Visual Studio project and filters file under `CvGameCoreDLL_Expansion2/` (`VoxPopuli.vcxproj` and the older `CvGameCoreDLL_Expansion2*.vcxproj` projects) and in the `CPP` list of `build_vp_clang.py` and `build_vp_clang_sdk.py`. `scripts/dll_source_files.py` (Python 3, no packages needed) changes all of them in one step, so no build is left behind:
+
+```
+python scripts/dll_source_files.py add    CvFoo.cpp [--create]
+python scripts/dll_source_files.py remove CvFoo.cpp [--delete]
+python scripts/dll_source_files.py rename CvFoo.cpp CvBar.cpp
+python scripts/dll_source_files.py move   CvFoo.cpp Lua
+python scripts/dll_source_files.py check  [--place VoxPopuli --place build_vp]
+```
+
+* Paths are relative to `CvGameCoreDLL_Expansion2`. A `.cpp` also covers the `.h` of the same name next to it (`--no-header` to leave it alone); a `.h` path covers that header only.
+* `add` needs the file on disk (`--create` makes an empty `.cpp` and `.h`). `remove` keeps the files unless `--delete` is given. `rename` and `move` also move the files (with `git mv` when they are tracked). The script does not edit `#include` lines: after a rename or move it lists the files that still include the old header.
+* New entries go in sorted position next to the files of the same folder and copy the layout most entries of that file already use (the per-file precompiled header settings of `VoxPopuli.vcxproj`, the filter of the folder in the `.filters` files; `--filter NAME` picks another filter). Line endings, encoding and the order of the other entries are kept.
+* Every command takes `--dry-run`, which prints the changes as a diff and writes nothing.
+* `check` lists every source file that is listed in one place and missing from another, listed twice, or listed but no longer on disk, and exits with 1 if there is any. `--place` limits it to the files you build with. Running `add` for a file that is already listed in some places adds it only where it is missing.
+* The 64-bit build in `64bit/`, where that folder is present, compiles the same `CPP` list; a rename or move also updates the file column of its warning baseline `64bit/tools/x64-dll/narrowing-baseline.tsv`.
+* Tests: `python scripts/test_dll_source_files.py`.
+
 ## How do I debug this
 
 ### To enable logging (for bug reports)
