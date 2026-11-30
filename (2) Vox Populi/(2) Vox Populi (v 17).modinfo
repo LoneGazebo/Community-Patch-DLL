@@ -1350,6 +1350,7 @@
     <File md5="F00E75F4BCFBBF3105195BF8BCBBD20E" import="0">Database Changes/WorldMap/Features/FeatureChanges.sql</File>
     <File md5="7248008FCA7658A859A31DA92155AE4A" import="0">Database Changes/WorldMap/Features/FeatureSweeps.sql</File>
     <File md5="077CDAB06D0644BD3B3A815BD513CC5D" import="0">Database Changes/WorldMap/Features/NaturalWonderChanges.sql</File>
+    <File md5="EEAFED5BF7102E8879490963140ADEBD" import="0">Database Changes/WorldMap/Features/NewFeatures.xml</File>
     <File md5="8FB9D7475D60C3C38C4A1725C466943C" import="0">Database Changes/WorldMap/Improvements/BuildChanges.sql</File>
     <File md5="BD912CB28AFD96936BCE20C5491ED9E2" import="0">Database Changes/WorldMap/Improvements/BuildSweeps.sql</File>
     <File md5="E2D8CEBD5F255397E1CA1FCF58742333" import="0">Database Changes/WorldMap/Improvements/ImprovementChanges.sql</File>
@@ -1440,6 +1441,7 @@
       <UpdateDatabase>Database Changes/WorldCongress/NewProjects.xml</UpdateDatabase>
       <UpdateDatabase>Database Changes/WorldCongress/NewResolutions.xml</UpdateDatabase>
       <UpdateDatabase>Database Changes/WorldMap/NewRegions.xml</UpdateDatabase>
+      <UpdateDatabase>Database Changes/WorldMap/Features/NewFeatures.xml</UpdateDatabase>
       <UpdateDatabase>Database Changes/WorldMap/Resources/NewResources.xml</UpdateDatabase>
       <UpdateDatabase>Database Changes/WorldMap/Improvements/NewBuilds.xml</UpdateDatabase>
       <UpdateDatabase>Database Changes/WorldMap/Improvements/NewImprovements.xml</UpdateDatabase>

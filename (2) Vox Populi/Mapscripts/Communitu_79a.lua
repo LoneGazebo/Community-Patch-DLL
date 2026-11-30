@@ -918,6 +918,7 @@ function MapGlobals:New()
 
 			-- modified by azum4roll: PlaceFish only depends on fishTargetFertility now
 			local tPlotList = ASP.global_resource_plot_lists;
+			ASP:PlaceLakeFish(4 * resMultiplier, tPlotList[PlotListTypes.LAKE]);
 			ASP:PlaceFish();
 			ASP:PlaceSexyBonusAtCivStarts();
 			ASP:AddExtraBonusesToHillsRegions();
@@ -3816,6 +3817,8 @@ function AddFeatures()
 	end
 
 	Map.RecalculateAreas();
+
+	FeatureGenerator.Create():AddLakeSalt();
 end
 
 function Plot_AddMainFeatures(plot, zeroTreesThreshold, jungleThreshold)

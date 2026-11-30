@@ -3487,8 +3487,16 @@ function GetHelpTextForBuilding(eBuilding, bExcludeName, _, bNoMaintenance, pCit
 		local kResourceInfo = GameInfo.Resources[row.ResourceType];
 		table.insert(tReqResources, string.format("%s %s", kResourceInfo.IconString, L(kResourceInfo.Description)));
 	end
-	if next(tReqResources) then
+	local tReqImprovements = {};
+	for row in GameInfo.Building_LocalImprovementOrs{BuildingType = kBuildingInfo.Type} do
+		table.insert(tReqImprovements, L(GameInfo.Improvements[row.ImprovementType].Description));
+	end
+	if next(tReqResources) and next(tReqImprovements) then
+		AddTooltip(tReqLines, "TXT_KEY_PRODUCTION_BUILDING_LOCAL_RESOURCE_OR_IMPROVEMENT_OR", table.concat(tReqResources, ", "), table.concat(tReqImprovements, ", "));
+	elseif next(tReqResources) then
 		AddTooltip(tReqLines, "TXT_KEY_PRODUCTION_BUILDING_LOCAL_RESOURCE_OR", table.concat(tReqResources, ", "));
+	elseif next(tReqImprovements) then
+		AddTooltip(tReqLines, "TXT_KEY_PRODUCTION_BUILDING_LOCAL_IMPROVEMENT_OR", table.concat(tReqImprovements, ", "));
 	end
 	tReqResources = {};
 	for row in GameInfo.Building_LocalResourceAnds{BuildingType = kBuildingInfo.Type} do

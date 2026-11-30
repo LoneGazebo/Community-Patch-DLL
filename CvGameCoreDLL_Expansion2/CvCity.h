@@ -356,6 +356,7 @@ public:
 	void RemoveFromPlotList(CvPlot* pPlot);
 
 	bool IsHasFeatureLocal(FeatureTypes eFeature) const;
+	bool IsHasImprovementLocal(ImprovementTypes eImprovement, bool bTestVisible) const;
 	bool IsHasResourceLocal(ResourceTypes eResource, bool bTestVisible) const;
 	int GetNumResourceLocal(ResourceTypes eResource, bool bImproved = false);
 	int GetNumTotalResource(ResourceTypes eResource) const;

@@ -540,6 +540,8 @@ function AddFeatures()
 			end
 		end
 	end
+
+	FeatureGenerator.Create():AddLakeSalt();
 end
 ------------------------------------------------------------------------------
 

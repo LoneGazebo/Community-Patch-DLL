@@ -9660,6 +9660,33 @@ bool CvCity::IsHasFeatureLocal(FeatureTypes eFeature) const
 	return bFoundFeature;
 }
 //	--------------------------------------------------------------------------------
+/// Does this City own a plot with eImprovement? Pillaged improvements only count if bTestVisible
+bool CvCity::IsHasImprovementLocal(ImprovementTypes eImprovement, bool bTestVisible) const
+{
+	VALIDATE_OBJECT();
+	PRECONDITION(eImprovement > -1 && eImprovement < GC.getNumImprovementInfos(), "Invalid improvement index.");
+
+	for (std::set<int>::const_iterator it = m_siPlots.begin(); it != m_siPlots.end(); ++it)
+	{
+		const CvPlot* pLoopPlot = GC.getMap().plotByIndex(*it);
+		if (!pLoopPlot)
+			continue;
+
+		if (pLoopPlot->getImprovementType() != eImprovement)
+			continue;
+
+		if (pLoopPlot->getOwner() != getOwner() || pLoopPlot->getOwningCityID() != GetID())
+			continue;
+
+		if (!bTestVisible && pLoopPlot->IsImprovementPillaged())
+			continue;
+
+		return true;
+	}
+
+	return false;
+}
+//	--------------------------------------------------------------------------------
 /// Does this City have eResource nearby?
 bool CvCity::IsHasResourceLocal(ResourceTypes eResource, bool bTestVisible) const
 {
@@ -9910,6 +9937,26 @@ bool CvCity::IsBuildingLocalResourceValid(BuildingTypes eBuilding, bool bTestVis
 		// Otherwise, prepare the temp tooltip
 		CvResourceInfo* pOrResource = GC.getResourceInfo(eOrResource);
 		GC.getGame().BuildCannotPerformActionHelpText(&tempTooltip, "TXT_KEY_NO_ACTION_BUILDING_LOCAL_RESOURCE", pOrResource->GetTextKey(), pOrResource->GetIconString());
+	}
+
+	// Improvements share the OR requirement with the resources
+	for (uint uiPrereq = 0; uiPrereq < pBuildingInfo->GetLocalImprovementOrSize(); uiPrereq++)
+	{
+		ImprovementTypes eOrImprovement = static_cast<ImprovementTypes>(pBuildingInfo->GetLocalImprovementOr(uiPrereq));
+		bNeedAnyOr = true;
+
+		// City has improvement locally
+		if (IsHasImprovementLocal(eOrImprovement, bTestVisible))
+		{
+			bHasAnyOr = true;
+			continue;
+		}
+
+		if (!toolTipSink)
+			continue;
+
+		CvImprovementEntry* pOrImprovement = GC.getImprovementInfo(eOrImprovement);
+		GC.getGame().BuildCannotPerformActionHelpText(&tempTooltip, "TXT_KEY_NO_ACTION_BUILDING_LOCAL_IMPROVEMENT", pOrImprovement->GetTextKey());
 	}
 
 	if (!bHasAllAnd || (bNeedAnyOr && !bHasAnyOr))

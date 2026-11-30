@@ -46,7 +46,7 @@ WHERE Tag = 'TXT_KEY_BUILD_FORT_HELP';
 
 -- Fishing Boat
 UPDATE Language_en_US
-SET Text = 'Fishing boats allow a civilization to harvest the valuable [ICON_RES_CRAB] Crab, [ICON_RES_WHALE] Whale, [ICON_RES_CORAL] Coral, and [ICON_RES_PEARLS] Pearls Luxury Resources, as well as improve sources of [ICON_RES_FISH] Fish. To construct a fishing boat you must have researched Fishing, which allows your workers to embark. It is [COLOR_NEGATIVE_TEXT]Destroyed when Pillaged[ENDCOLOR].'
+SET Text = 'Fishing boats allow a civilization to harvest the valuable [ICON_RES_CRAB] Crab, [ICON_RES_WHALE] Whale, [ICON_RES_CORAL] Coral, and [ICON_RES_PEARLS] Pearls Luxury Resources, as well as improve sources of [ICON_RES_FISH] Fish and [ICON_RES_LAKE_FISH] Lake Fish. To construct a fishing boat you must have researched Fishing, which allows your workers to embark. It is [COLOR_NEGATIVE_TEXT]Destroyed when Pillaged[ENDCOLOR].'
 WHERE Tag = 'TXT_KEY_CIV5_IMPROVEMENTS_FISHINGBOATS_TEXT';
 
 -- Offshore Platform

@@ -1767,6 +1767,21 @@ WHERE a.BuildingClass = 'BUILDINGCLASS_STONE_WORKS';
 
 DELETE FROM Helper;
 
+-- Can also be built with an improved Salt Lake
+INSERT INTO Building_LocalImprovementOrs
+	(BuildingType, ImprovementType)
+SELECT
+	Type, 'IMPROVEMENT_SALTWORKS'
+FROM Buildings
+WHERE BuildingClass = 'BUILDINGCLASS_STONE_WORKS';
+
+INSERT INTO Building_FeatureYieldChanges
+	(BuildingType, FeatureType, YieldType, Yield)
+SELECT
+	Type, 'FEATURE_LAKE_SALT', 'YIELD_GOLD', 1
+FROM Buildings
+WHERE BuildingClass = 'BUILDINGCLASS_STONE_WORKS';
+
 -- Smokehouse
 INSERT INTO Building_YieldChanges
 	(BuildingType, YieldType, Yield)

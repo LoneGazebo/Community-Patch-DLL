@@ -384,6 +384,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_piFlavorValue(NULL),
 	m_viLocalResourceAnds(),
 	m_viLocalResourceOrs(),
+	m_viLocalImprovementOrs(),
 	m_piLocalFeatureOrs(NULL),
 	m_piLocalFeatureAnds(NULL),
 	m_viResourceMonopolyAnds(),
@@ -544,6 +545,7 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	SAFE_DELETE_ARRAY(m_piFlavorValue);
 	m_viLocalResourceAnds.clear();
 	m_viLocalResourceOrs.clear();
+	m_viLocalImprovementOrs.clear();
 	SAFE_DELETE_ARRAY(m_piLocalFeatureOrs);
 	SAFE_DELETE_ARRAY(m_piLocalFeatureAnds);
 	m_viResourceMonopolyAnds.clear();
@@ -1119,6 +1121,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	kUtility.PopulateArrayByExistence(m_piPrereqAndTechs, "Technologies", "Building_TechAndPrereqs", "TechType", "BuildingType", szBuildingType);
 	kUtility.PopulateVector(m_viLocalResourceAnds, "Resources", "Building_LocalResourceAnds", "ResourceType", "BuildingType", szBuildingType);
 	kUtility.PopulateVector(m_viLocalResourceOrs, "Resources", "Building_LocalResourceOrs", "ResourceType", "BuildingType", szBuildingType);
+	kUtility.PopulateVector(m_viLocalImprovementOrs, "Improvements", "Building_LocalImprovementOrs", "ImprovementType", "BuildingType", szBuildingType);
 
 	kUtility.PopulateArrayByExistence(m_piLocalFeatureOrs, "Features", "Building_LocalFeatureOrs", "FeatureType", "BuildingType", szBuildingType);
 	kUtility.PopulateArrayByExistence(m_piLocalFeatureAnds, "Features", "Building_LocalFeatureAnds", "FeatureType", "BuildingType", szBuildingType);
@@ -4493,6 +4496,17 @@ int CvBuildingEntry::GetLocalResourceOr(uint ui) const
 {
 	PRECONDITION(ui < m_viLocalResourceOrs.size(), "Index out of bounds");
 	return m_viLocalResourceOrs[ui];
+}
+
+/// Prerequisite improvements with OR (shares the OR with the resources above)
+uint CvBuildingEntry::GetLocalImprovementOrSize() const
+{
+	return m_viLocalImprovementOrs.size();
+}
+int CvBuildingEntry::GetLocalImprovementOr(uint ui) const
+{
+	PRECONDITION(ui < m_viLocalImprovementOrs.size(), "Index out of bounds");
+	return m_viLocalImprovementOrs[ui];
 }
 
 /// Prerequisite resources with AND

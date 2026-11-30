@@ -622,6 +622,8 @@ public:
 	int GetLocalResourceAnd(uint ui) const;
 	uint GetLocalResourceOrSize() const;
 	int GetLocalResourceOr(uint ui) const;
+	uint GetLocalImprovementOrSize() const;
+	int GetLocalImprovementOr(uint ui) const;
 	int GetFeatureOr(int i) const;
 	int GetFeatureAnd(int i) const;
 	uint GetResourceMonopolyAndSize() const;
@@ -1107,6 +1109,7 @@ private:
 	int* m_piFlavorValue;
 	std::vector<int> m_viLocalResourceAnds;
 	std::vector<int> m_viLocalResourceOrs;
+	std::vector<int> m_viLocalImprovementOrs;
 	int* m_piLocalFeatureOrs;
 	int* m_piLocalFeatureAnds;
 	std::vector<int> m_viResourceMonopolyAnds;

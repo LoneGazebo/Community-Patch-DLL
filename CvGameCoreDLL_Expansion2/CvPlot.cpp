@@ -3007,8 +3007,16 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 		return false;
 	}
 
-	// Repairing an Improvement that's been pillaged
 	CvBuildInfo& thisBuildInfo = *GC.getBuildInfo(eBuild);
+
+	// Some builds are restricted to lakes, or to water that isn't a lake
+	if (thisBuildInfo.IsLakeOnly() && !isLake())
+		return false;
+
+	if (thisBuildInfo.IsSeaOnly() && (!isWater() || isLake()))
+		return false;
+
+	// Repairing an Improvement that's been pillaged
 	if (thisBuildInfo.isRepair())
 	{
 		if (MOD_CORE_NO_REPAIRING_FOREIGN_LANDS)

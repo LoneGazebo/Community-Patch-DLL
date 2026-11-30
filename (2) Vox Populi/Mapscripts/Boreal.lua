@@ -514,6 +514,8 @@ function FeatureGenerator:AddFeatures()
 			self:AddFeaturesAtPlot(x, y);
 		end
 	end
+
+	self:AddLakeSalt(); -- Turns some lakes into Salt Lakes
 end
 ------------------------------------------------------------------------------
 function FeatureGenerator:AddMarshAtPlot()

@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
+	<ArtDefine_LandmarkTypes>
+		<Row>
+			<Type>ART_DEF_FEATURE_LAKE_SALT</Type>
+			<LandmarkType>Resource</LandmarkType>
+			<FriendlyName>Salt Lake</FriendlyName>
+		</Row>
+	</ArtDefine_LandmarkTypes>
+	<ArtDefine_Landmarks>
+		<!-- Salt Lake uses the Salt resource model -->
+		<Row>
+			<ResourceType>ART_DEF_FEATURE_LAKE_SALT</ResourceType>
+			<ImprovementType>ART_DEF_IMPROVEMENT_NONE</ImprovementType>
+			<Era>Any</Era>
+			<State>Any</State>
+			<Scale>1.0</Scale>
+			<LayoutHandler>SNAPSHOT</LayoutHandler>
+			<Model>Salt.fxsxml</Model>
+			<TerrainContour>1</TerrainContour>
+		</Row>
+	</ArtDefine_Landmarks>
 	<ArtDefine_StrategicView>
 		<Row>
 			<StrategicViewType>ART_DEF_FEATURE_LAKE_SALT</StrategicViewType>

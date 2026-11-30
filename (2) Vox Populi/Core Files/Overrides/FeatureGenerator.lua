@@ -43,6 +43,7 @@ function FeatureGenerator.Create(args)
 	local iClumpHeight = args.iClumpHeight or 90;
 	local fMarshPercent = args.fMarshPercent or 8;
 	local iOasisPercent = args.iOasisPercent or 6;
+	local iLakeSaltPercent = args.iLakeSaltPercent or 15; -- percentage of lakes that become Salt Lakes
 	-- Adjust foliage amounts according to user's Rainfall selection. (Which must be passed in by the map script.)
 	if rainfall == 1 then -- Rainfall is sparse, climate is Arid.
 		iJunglePercent = iJunglePercent - iJungleChange;
@@ -91,6 +92,7 @@ function FeatureGenerator.Create(args)
 		AddJunglesAtPlot = FeatureGenerator.AddJunglesAtPlot,
 		AddForestsAtPlot = FeatureGenerator.AddForestsAtPlot,
 		AddAtolls = FeatureGenerator.AddAtolls,
+		AddLakeSalt = FeatureGenerator.AddLakeSalt,
 		AdjustTerrainTypes = FeatureGenerator.AdjustTerrainTypes,
 
 		-- members
@@ -103,6 +105,7 @@ function FeatureGenerator.Create(args)
 		iClumpHeight = iClumpHeight,
 		fMarshPercent = fMarshPercent,
 		iOasisPercent = iOasisPercent,
+		iLakeSaltPercent = iLakeSaltPercent,
 
 		jungle_grain = jungle_grain,
 		forest_grain = forest_grain,
@@ -149,6 +152,7 @@ function FeatureGenerator:__initFeatureTypes()
 	self.featureOasis = FeatureTypes.FEATURE_OASIS;
 	self.featureMarsh = FeatureTypes.FEATURE_MARSH;
 	self.featureAtoll = FeatureTypes.FEATURE_ATOLL;
+	self.featureLakeSalt = GameInfoTypes.FEATURE_LAKE_SALT;
 
 	self.terrainIce = TerrainTypes.TERRAIN_SNOW;
 	self.terrainTundra = TerrainTypes.TERRAIN_TUNDRA;
@@ -185,6 +189,8 @@ function FeatureGenerator:AddFeatures(allow_mountains_on_coast)
 			self:AddFeaturesAtPlot(x, y);
 		end
 	end
+
+	self:AddLakeSalt(); -- Turns some lakes into Salt Lakes
 
 	self:AdjustTerrainTypes(); -- Sets terrain under jungles and softens arctic rivers
 end
@@ -302,6 +308,43 @@ function FeatureGenerator:AdjustTerrainTypes()
 				elseif terrainType == self.terrainIce then
 					plot:SetTerrainType(self.terrainTundra, false, true);
 				end
+			end
+		end
+	end
+end
+
+------------------------------------------------------------------------------
+function FeatureGenerator:AddLakeSalt()
+	-- Picks iLakeSaltPercent of the lakes at random and covers every tile of them with Salt Lake.
+	-- Map scripts that don't call FeatureGenerator:AddFeatures() should call this after adding their own features.
+	if not self.featureLakeSalt then
+		return;
+	end
+
+	-- IsLake() and GetLandmass() read the landmasses, which AddLakes() leaves stale (it only recalculates areas)
+	Map.RecalculateAreas();
+
+	-- Group the lake plots by lake. Each lake is its own landmass.
+	local tLakePlots = {};
+	local tLakeIds = {};
+	for i = 0, Map.GetNumPlots() - 1 do
+		local plot = Map.GetPlotByIndex(i);
+		if plot:IsLake() then
+			local iLandmass = plot:GetLandmass();
+			if not tLakePlots[iLandmass] then
+				tLakePlots[iLandmass] = {};
+				table.insert(tLakeIds, iLandmass);
+			end
+			table.insert(tLakePlots[iLandmass], plot);
+		end
+	end
+
+	local iNumSaltLakes = math.floor(#tLakeIds * self.iLakeSaltPercent / 100 + 0.5);
+	local tShuffledLakeIds = GetShuffledCopyOfTable(tLakeIds);
+	for i = 1, iNumSaltLakes do
+		for _, plot in ipairs(tLakePlots[tShuffledLakeIds[i]]) do
+			if plot:CanHaveFeature(self.featureLakeSalt) then
+				plot:SetFeatureType(self.featureLakeSalt);
 			end
 		end
 	end

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Features>
+		<Row>
+			<Type>FEATURE_LAKE_SALT</Type>
+			<Description>TXT_KEY_FEATURE_LAKE_SALT</Description>
+			<Civilopedia>TXT_KEY_FEATURE_LAKE_SALT_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_FEATURE_LAKE_SALT</ArtDefineTag>
+			<Movement>1</Movement>
+			<IconAtlas>TERRAIN_ATLAS</IconAtlas>
+			<PortraitIndex>10</PortraitIndex>
+		</Row>
+	</Features>
+	<Feature_TerrainBooleans>
+		<Row>
+			<FeatureType>FEATURE_LAKE_SALT</FeatureType>
+			<TerrainType>TERRAIN_COAST</TerrainType>
+		</Row>
+	</Feature_TerrainBooleans>
+</GameData>

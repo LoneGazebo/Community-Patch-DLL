@@ -308,6 +308,7 @@ function ASP:__Init()
 	-- VP additional resources
 	self.maize_ID = GameInfoTypes.RESOURCE_MAIZE;
 	self.rice_ID = GameInfoTypes.RESOURCE_RICE;
+	self.lake_fish_ID = GameInfoTypes.RESOURCE_LAKE_FISH;
 	self.coffee_ID = GameInfoTypes.RESOURCE_COFFEE;
 	self.tea_ID = GameInfoTypes.RESOURCE_TEA;
 	self.tobacco_ID = GameInfoTypes.RESOURCE_TOBACCO;
@@ -3003,7 +3004,9 @@ function ASP:AttemptToPlaceBonusResourceAtPlot(x, y, bAllowOasis)
 		end
 	elseif ePlot == PlotTypes.PLOT_OCEAN then
 		if eTerrain == TerrainTypes.TERRAIN_COAST and eFeature == FeatureTypes.NO_FEATURE then
-			if not plot:IsLake() then -- Place Fish
+			if plot:IsLake() then -- Place Lake Fish (Salt Lakes have a feature)
+				eResource = self.lake_fish_ID;
+			else -- Place Fish
 				eResource = self.fish_ID;
 			end
 		end
@@ -3289,11 +3292,11 @@ function ASP:ScanPlotsInTwoRings(pPlot)
 	-- Data Chart for tile potentials (flat unless otherwise stated)
 	-- 5F: Flood Plains
 	-- 4F: Atoll, Grass on fresh water (includes features)
-	-- 3F: Lake, dry Grass (includes features), Plains on fresh water (includes features), Tundra on fresh water (includes features), Oasis, Jungle on Grass on Hills
-	-- 2F: Dry Plains (includes features), Coast, Forest on Grass on Hills, Jungle on Plains on Hills
+	-- 3F: Salt Lake, dry Grass (includes features), Plains on fresh water (includes features), Tundra on fresh water (includes features), Oasis, Jungle on Grass on Hills
+	-- 2F: Lake, Dry Plains (includes features), Coast, Forest on Grass on Hills, Jungle on Plains on Hills
 	-- 3P: Non-Snow Hills (includes features)
-	-- 2P: Forest on Plains, Atoll
-	-- 1P: Plains, Jungle on Plains, Forest on Grass/Tundra
+	-- 2P: Forest on Plains, Atoll, Salt Lake
+	-- 1P: Lake, Plains, Jungle on Plains, Forest on Grass/Tundra
 	for pLoopPlot, iDistance in Plot_GetPlotsInCircle(pPlot, 2) do
 		local ePlot = pLoopPlot:GetPlotType();
 		local eTerrain = pLoopPlot:GetTerrainType();
@@ -3306,9 +3309,14 @@ function ASP:ScanPlotsInTwoRings(pPlot)
 					if iDistance == 1 then
 						bNextToLake = true;
 					end
-					tPotential.Food.Three = tPotential.Food.Three + 1;
-					tPotential.Prod.One = tPotential.Prod.One + 1;
-					tPotential.NativeTwoFood = tPotential.NativeTwoFood + 1;
+					if eFeature == GameInfoTypes.FEATURE_LAKE_SALT then -- with Saltworks
+						tPotential.Food.Three = tPotential.Food.Three + 1;
+						tPotential.Prod.Two = tPotential.Prod.Two + 1;
+					else
+						tPotential.Food.Two = tPotential.Food.Two + 1;
+						tPotential.Prod.One = tPotential.Prod.One + 1;
+						tPotential.NativeTwoFood = tPotential.NativeTwoFood + 1;
+					end
 				elseif eTerrain == TerrainTypes.TERRAIN_COAST then
 					if eFeature == FeatureTypes.FEATURE_ATOLL then
 						tPotential.Food.Four = tPotential.Food.Four + 1;
@@ -5320,7 +5328,10 @@ function ASP:GenerateResourcePlotListsFromSpecificPlots(plotList)
 				if eFeature == FeatureTypes.FEATURE_ICE then
 					table.insert(tResourceList[PlotListTypes.ICE], plotIndex);
 				elseif plot:IsLake() then
-					table.insert(tResourceList[PlotListTypes.LAKE], plotIndex);
+					-- Salt Lakes are excluded
+					if eFeature == FeatureTypes.NO_FEATURE then
+						table.insert(tResourceList[PlotListTypes.LAKE], plotIndex);
+					end
 				elseif eTerrain == TerrainTypes.TERRAIN_COAST then
 					table.insert(tResourceList[PlotListTypes.COAST], plotIndex);
 					if plot:IsAdjacentToLand() then
@@ -7498,6 +7509,26 @@ function ASP:PlaceFish(frequency, plot_list)
 	end
 end
 ------------------------------------------------------------------------------
+--- Places Lake Fish on one in `frequency` of the lake tiles in plot_list that are away from civ starts, city-states and natural wonders.<br>
+--- Lake tiles near civ starts are handled by NormalizeStartLocation.<br>
+--- Call this before PlaceFish, which also uses the fish impact layer.
+--- @param frequency number
+--- @param plot_list PlotId[]
+function ASP:PlaceLakeFish(frequency, plot_list)
+	if not plot_list then
+		print("No lake fish were placed! -PlaceLakeFish");
+		return;
+	end
+
+	local tLakePlots = {};
+	for _, plotIndex in ipairs(plot_list) do
+		if self.impactData[ImpactLayers.LAYER_FISH][plotIndex] == 0 then
+			table.insert(tLakePlots, plotIndex);
+		end
+	end
+	self:ProcessResourceList(frequency, ImpactLayers.LAYER_FISH, tLakePlots, {{self.lake_fish_ID, 1, 100, 0, 0}});
+end
+------------------------------------------------------------------------------
 --- This function will place a Bonus resource in the third ring around a Civ's start.<br>
 --- The added Bonus is meant to make the start look more sexy, so to speak.<br>
 --- Third-ring resources will take a long time to bring online, but will assist the site in the late game.<br>
@@ -8380,6 +8411,7 @@ function ASP:PlaceBonusResources()
 	print("Map Generation - Placing Bonuses");
 	-- ####Communitu_79a has a completely different PlaceFish mechanic, but that's too map dependent
 	local tPlotList = self.global_resource_plot_lists;
+	self:PlaceLakeFish(4 * resMultiplier, tPlotList[PlotListTypes.LAKE]); -- must be before PlaceFish
 	self:PlaceFish(10 * resMultiplier, tPlotList[PlotListTypes.COAST]);
 	self:PlaceSexyBonusAtCivStarts();
 	self:AddExtraBonusesToHillsRegions();

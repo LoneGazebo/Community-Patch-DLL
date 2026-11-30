@@ -60,5 +60,24 @@
 		<Row Tag="TXT_KEY_IMPROVEMENT_MOUNTAIN_CITY">
 			<Text>Mountain City</Text>
 		</Row>
+
+		<Row Tag="TXT_KEY_IMPROVEMENT_SALTWORKS">
+			<Text>Saltworks</Text>
+		</Row>
+		<Row Tag="TXT_KEY_IMPROVEMENT_SALTWORKS_HELP">
+			<Text>Can only be built on Salt Lakes. It is [COLOR_NEGATIVE_TEXT]Destroyed when Pillaged[ENDCOLOR].</Text>
+		</Row>
+		<Row Tag="TXT_KEY_IMPROVEMENT_SALTWORKS_TEXT">
+			<Text>Saltworks are facilities where seawater or brine is evaporated to produce salt. They typically consist of shallow ponds or basins where the water is gradually concentrated and crystallized, a method used since ancient times in coastal and arid regions.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_SALTWORKS">
+			<Text>Construct [LINK=IMPROVEMENT_SALTWORKS]Saltworks[\LINK]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_SALTWORKS_HELP">
+			<Text>Constructs Saltworks on a Salt Lake, which increases its [ICON_FOOD] Food and [ICON_PRODUCTION] Production.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILD_SALTWORKS_REC">
+			<Text>It will increase the [ICON_FOOD] Food and [ICON_PRODUCTION] Production of this Salt Lake.</Text>
+		</Row>
 	</Language_en_US>
 </GameData>
