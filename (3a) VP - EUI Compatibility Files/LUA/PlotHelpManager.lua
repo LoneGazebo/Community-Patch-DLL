@@ -716,8 +716,8 @@ local PlotToolTips = EUI.PlotToolTips or function( plot, isExtraTips )
 			end
 -- CSD
 			-- Resource Hookup info
-			local resourceEnablerTechID = civ5_mode and GameInfoTypes[resource.TechCityTrade] -- todo
-			if resourceEnablerTechID and resourceEnablerTechID ~= -1 and not activeTeamTechs:HasTech(resourceEnablerTechID) then
+			local resourceEnablerTechID = civ5_mode and GameInfoTypes[resource.TechImproveable]
+			if resourceEnablerTechID and resourceEnablerTechID ~= -1 and not activePlayer:IsResourceImproveable(resourceID) then
 
 				local techName = GameInfoTechnologies[resourceEnablerTechID]
 				techName = techName and techName.Description or "<unknown tech>"
