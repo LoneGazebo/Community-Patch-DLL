@@ -339,8 +339,7 @@ function FeatureGenerator:AddLakeSalt()
 	-- Group the lake plots by lake. Each lake is its own landmass.
 	local tLakePlots = {};
 	local tLakeIds = {};
-	for i = 0, Map.GetNumPlots() - 1 do
-		local plot = Map.GetPlotByIndex(i);
+	for _, plot in Plots() do
 		if plot:IsLake() then
 			local iLandmass = plot:GetLandmass();
 			if not tLakePlots[iLandmass] then
@@ -359,9 +358,9 @@ function FeatureGenerator:AddLakeSalt()
 	end
 
 	local iNumSaltLakes = math.min(#tSmallLakeIds, math.floor(#tLakeIds * self.iLakeSaltPercent / 100 + 0.5));
-	local tShuffledLakeIds = GetShuffledCopyOfTable(tSmallLakeIds);
+	Shuffle(tSmallLakeIds);
 	for i = 1, iNumSaltLakes do
-		for _, plot in ipairs(tLakePlots[tShuffledLakeIds[i]]) do
+		for _, plot in ipairs(tLakePlots[tSmallLakeIds[i]]) do
 			if plot:CanHaveFeature(self.featureLakeSalt) then
 				plot:SetFeatureType(self.featureLakeSalt);
 			end
