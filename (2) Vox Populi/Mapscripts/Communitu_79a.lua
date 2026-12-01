@@ -3818,7 +3818,7 @@ function AddFeatures()
 
 	Map.RecalculateAreas();
 
-	FeatureGenerator.Create():AddLakeSalt();
+	FeatureGenerator.AddLakeSalt();
 end
 
 function Plot_AddMainFeatures(plot, zeroTreesThreshold, jungleThreshold)

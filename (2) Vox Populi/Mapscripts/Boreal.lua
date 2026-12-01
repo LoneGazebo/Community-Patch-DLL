@@ -515,7 +515,7 @@ function FeatureGenerator:AddFeatures()
 		end
 	end
 
-	self:AddLakeSalt(); -- Turns some lakes into Salt Lakes
+	FeatureGenerator.AddLakeSalt(self.iLakeSaltPercent, self.iMaxLakeSaltSize); -- Turns some lakes into Salt Lakes
 end
 ------------------------------------------------------------------------------
 function FeatureGenerator:AddMarshAtPlot()

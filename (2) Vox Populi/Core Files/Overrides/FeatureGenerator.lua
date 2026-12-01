@@ -43,17 +43,6 @@ function FeatureGenerator.Create(args)
 	local iClumpHeight = args.iClumpHeight or 90;
 	local fMarshPercent = args.fMarshPercent or 8;
 	local iOasisPercent = args.iOasisPercent or 6;
-	local iLakeSaltPercent = args.iLakeSaltPercent or 15; -- percentage of lakes that become Salt Lakes
-	-- Largest lake, in tiles, that can become a Salt Lake
-	local tMaxLakeSaltSize = {
-		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = 1,
-		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = 1,
-		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = 2,
-		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = 2,
-		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = 3,
-		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = 3,
-	};
-	local iMaxLakeSaltSize = args.iMaxLakeSaltSize or tMaxLakeSaltSize[Map.GetWorldSize()] or 3;
 	-- Adjust foliage amounts according to user's Rainfall selection. (Which must be passed in by the map script.)
 	if rainfall == 1 then -- Rainfall is sparse, climate is Arid.
 		iJunglePercent = iJunglePercent - iJungleChange;
@@ -102,7 +91,6 @@ function FeatureGenerator.Create(args)
 		AddJunglesAtPlot = FeatureGenerator.AddJunglesAtPlot,
 		AddForestsAtPlot = FeatureGenerator.AddForestsAtPlot,
 		AddAtolls = FeatureGenerator.AddAtolls,
-		AddLakeSalt = FeatureGenerator.AddLakeSalt,
 		AdjustTerrainTypes = FeatureGenerator.AdjustTerrainTypes,
 
 		-- members
@@ -115,8 +103,8 @@ function FeatureGenerator.Create(args)
 		iClumpHeight = iClumpHeight,
 		fMarshPercent = fMarshPercent,
 		iOasisPercent = iOasisPercent,
-		iLakeSaltPercent = iLakeSaltPercent,
-		iMaxLakeSaltSize = iMaxLakeSaltSize,
+		iLakeSaltPercent = args.iLakeSaltPercent,
+		iMaxLakeSaltSize = args.iMaxLakeSaltSize,
 
 		jungle_grain = jungle_grain,
 		forest_grain = forest_grain,
@@ -163,7 +151,6 @@ function FeatureGenerator:__initFeatureTypes()
 	self.featureOasis = FeatureTypes.FEATURE_OASIS;
 	self.featureMarsh = FeatureTypes.FEATURE_MARSH;
 	self.featureAtoll = FeatureTypes.FEATURE_ATOLL;
-	self.featureLakeSalt = GameInfoTypes.FEATURE_LAKE_SALT;
 
 	self.terrainIce = TerrainTypes.TERRAIN_SNOW;
 	self.terrainTundra = TerrainTypes.TERRAIN_TUNDRA;
@@ -201,7 +188,7 @@ function FeatureGenerator:AddFeatures(allow_mountains_on_coast)
 		end
 	end
 
-	self:AddLakeSalt(); -- Turns some lakes into Salt Lakes
+	FeatureGenerator.AddLakeSalt(self.iLakeSaltPercent, self.iMaxLakeSaltSize); -- Turns some lakes into Salt Lakes
 
 	self:AdjustTerrainTypes(); -- Sets terrain under jungles and softens arctic rivers
 end
@@ -325,13 +312,23 @@ function FeatureGenerator:AdjustTerrainTypes()
 end
 
 ------------------------------------------------------------------------------
-function FeatureGenerator:AddLakeSalt()
+function FeatureGenerator.AddLakeSalt(iLakeSaltPercent, iMaxLakeSaltSize)
 	-- Picks iLakeSaltPercent of the lakes at random and covers every tile of them with Salt Lake.
 	-- Only lakes of up to iMaxLakeSaltSize tiles are picked.
-	-- Map scripts that don't call FeatureGenerator:AddFeatures() should call this after adding their own features.
-	if not self.featureLakeSalt then
-		return;
+	-- Needs no generator: map scripts that don't call FeatureGenerator:AddFeatures() should call this after adding their own features.
+	iLakeSaltPercent = iLakeSaltPercent or 15;
+	if not iMaxLakeSaltSize then
+		local tMaxLakeSaltSize = {
+			[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = 1,
+			[GameInfo.Worlds.WORLDSIZE_TINY.ID] = 1,
+			[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = 2,
+			[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = 2,
+			[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = 3,
+			[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = 3,
+		};
+		iMaxLakeSaltSize = tMaxLakeSaltSize[Map.GetWorldSize()] or 3;
 	end
+	local eFeatureLakeSalt = GameInfoTypes.FEATURE_LAKE_SALT;
 
 	-- IsLake() and GetLandmass() read the landmasses, which AddLakes() leaves stale (it only recalculates areas)
 	Map.RecalculateAreas();
@@ -352,17 +349,17 @@ function FeatureGenerator:AddLakeSalt()
 
 	local tSmallLakeIds = {};
 	for _, iLandmass in ipairs(tLakeIds) do
-		if #tLakePlots[iLandmass] <= self.iMaxLakeSaltSize then
+		if #tLakePlots[iLandmass] <= iMaxLakeSaltSize then
 			table.insert(tSmallLakeIds, iLandmass);
 		end
 	end
 
-	local iNumSaltLakes = math.min(#tSmallLakeIds, math.floor(#tLakeIds * self.iLakeSaltPercent / 100 + 0.5));
+	local iNumSaltLakes = math.min(#tSmallLakeIds, math.floor(#tLakeIds * iLakeSaltPercent / 100 + 0.5));
 	Shuffle(tSmallLakeIds);
 	for i = 1, iNumSaltLakes do
 		for _, plot in ipairs(tLakePlots[tSmallLakeIds[i]]) do
-			if plot:CanHaveFeature(self.featureLakeSalt) then
-				plot:SetFeatureType(self.featureLakeSalt);
+			if plot:CanHaveFeature(eFeatureLakeSalt) then
+				plot:SetFeatureType(eFeatureLakeSalt);
 			end
 		end
 	end
