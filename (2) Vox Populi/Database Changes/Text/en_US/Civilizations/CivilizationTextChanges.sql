@@ -21,11 +21,11 @@ SET Text = 'When you complete a [COLOR_POSITIVE_TEXT]Historic Event[ENDCOLOR], y
 WHERE Tag = 'TXT_KEY_TRAIT_LAND_TRADE_GOLD2';
 
 UPDATE Language_en_US
-SET Text = 'Unique Arabian replacement for the {TXT_KEY_BUILDING_MARKET}. In addition to the {TXT_KEY_BUILDING_MARKET}''s bonuses, {TXT_KEY_BUILDING_BAZAAR_DESC} generates [ICON_RESEARCH] Science and [ICON_PEACE] Faith, boosts [ICON_CARAVAN] land trade route range, and enables or strengthens Historic Events on [ICON_INTERNATIONAL_TRADE] Trade Route completion.'
+SET Text = 'The Bazaar provides significant early [ICON_RESEARCH] Science and [ICON_PEACE] Faith yields and once built, try to send [ICON_INTERNATIONAL_TRADE] International Trade Routes from the City to trigger Historical Events from their completions. This synergizes with your Unique Ability to provide extra yields to your Capital. Given this strong synergy, try to prioritize anything that provides additional trade routes like some of the early wonders.'
 WHERE Tag = 'TXT_KEY_BUILDING_BAZAAR_STRATEGY';
 
 UPDATE Language_en_US
-SET Text = 'The {TXT_KEY_UNIT_ARABIAN_CAMELARCHER} is the Arabian unique unit, replacing the {TXT_KEY_UNIT_HEAVY_SKIRMISHER}. Does not require [ICON_RES_HORSE] {TXT_KEY_RESOURCE_HORSES} to be trained. It can do chip damage to a group of enemies adjacent to itself. Unlike Horse-based Skirmishers, the {TXT_KEY_UNIT_ARABIAN_CAMELARCHER} moves easily through Desert. What is more, it fights with increased Strength on Arabia''s preferred Terrain. A mass of these Units will therefore be able to defend, or attack, a Desert location even against powerful opposing forces.'
+SET Text = 'The Camel Archer does not require [ICON_RES_HORSE] Horses which allows them to be massed more easily than Heavy Skirmishers and saves any [ICON_RES_HORSE] Horses to produce Knights. Unlike Horse-based Skirmishers, the Camel Archer moves easily through Desert and fights with increased Strength, thanks to the [COLOR_POSITIVE_TEXT]Desert Raider[ENDCOLOR] Promotion.[NEWLINE][NEWLINE]As much as possible try to fight in Desert and open terrain to take advantage of their speed to flank enemy units and utilize hit-and-run tactics. [COLOR_POSITIVE_TEXT]Splash I[ENDCOLOR] Promotion allows them to chip away at large groups of units as well.'
 WHERE Tag = 'TXT_KEY_UNIT_ARABIAN_CAMELARCHER_STRATEGY';
 
 --------------------
