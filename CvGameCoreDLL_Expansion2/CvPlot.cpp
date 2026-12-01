@@ -15016,7 +15016,7 @@ void CvPlot::updateImpassable(TeamTypes eTeam)
 				}
 				else
 				{
-					for (size_t i=0; i<MAX_TEAMS; i++)
+					for (int i = 0; i < MAX_TEAMS; i++)
 					{
 						if (GET_TEAM((TeamTypes)i).GetTeamTechs()->HasTech(ePassableTech))
 							SetTeamImpassable((TeamTypes)i, false);
