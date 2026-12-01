@@ -771,6 +771,24 @@ function Plot_GetFertility(plot, yieldID, ignoreStrategics)
 	return value;
 end
 
+local iRainfallOption;
+
+--- Value of the map script's rainfall option, or nil if it has none.
+--- The option's index differs between map scripts.
+local function GetRainfallOption()
+	if iRainfallOption == nil then
+		iRainfallOption = false;
+		local tInfo = GetMapScriptInfo and GetMapScriptInfo() or {};
+		for i, tOption in ipairs(tInfo.CustomOptions or {}) do
+			if tOption.Name == "TXT_KEY_MAP_OPTION_RAINFALL" then
+				iRainfallOption = i;
+				break;
+			end
+		end
+	end
+	return iRainfallOption and Map.GetCustomOption(iRainfallOption);
+end
+
 --- Determine whether the given y-coordinate belongs to the tropical region.
 --- Tropical range depends on the rainfall option.
 function IsTropical(y)
@@ -782,7 +800,7 @@ function IsTropical(y)
 		lat = math.abs(iH / 2 - (y + 1)) / (iH / 2);
 	end
 	local AvgJungleRange = 0;
-	local rain = Map.GetCustomOption(2);
+	local rain = GetRainfallOption();
 	if rain == 1 then
 		-- Arid
 		AvgJungleRange = 0.10;
