@@ -197,6 +197,7 @@
 			<IconString>[ICON_RES_LAKE_FISH]</IconString>
 			<IconAtlas>RESOURCE_ATLAS_VP</IconAtlas>
 			<PortraitIndex>20</PortraitIndex>
+			<SeaResource>true</SeaResource>
 			<AnimalResource>true</AnimalResource>
 		</Row>
 		<!-- New strategic resources -->

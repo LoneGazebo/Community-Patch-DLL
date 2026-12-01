@@ -1237,7 +1237,7 @@ function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level = GetCoreMapOptions();
 	return {
 		Name = "Communitu_79a v3.3.0",
-		Description = "Communitas mapscript for Vox Populi (version 4.5+)",
+		Description = "Communitas mapscript for Vox Populi (version 6.0+)",
 		IsAdvancedMap = false,
 		SupportsMultiplayer = true,
 		IconIndex = 1,

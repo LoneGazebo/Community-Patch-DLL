@@ -8183,6 +8183,7 @@ function ASP:PrintFinalResourceTotalsToLog()
 	print(self.deer_ID,     "Deer....: ", self.amounts_of_resources_placed[self.deer_ID + 1]);
 	print(self.banana_ID,   "Banana..: ", self.amounts_of_resources_placed[self.banana_ID + 1]);
 	print(self.fish_ID,     "Fish....: ", self.amounts_of_resources_placed[self.fish_ID + 1]);
+	print(self.lake_fish_ID, "Lake Fish: ", self.amounts_of_resources_placed[self.lake_fish_ID + 1]);
 	print(self.stone_ID,    "Stone...: ", self.amounts_of_resources_placed[self.stone_ID + 1]);
 	print(self.bison_ID,    "Bison...: ", self.amounts_of_resources_placed[self.bison_ID + 1]);
 	print("-");
