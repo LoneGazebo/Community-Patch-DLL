@@ -3857,6 +3857,19 @@ function ASP:ExamineCandidatePlotForNaturalWondersEligibility(x, y)
 	return self:ExaminePlotForNaturalWondersEligibility(x, y);
 end
 ------------------------------------------------------------------------------
+--- Whether all six plots around (x, y) exist, i.e. the plot is not on a map edge
+--- @param x integer
+--- @param y integer
+--- @return boolean
+local function HasAllAdjacentPlots(x, y)
+	for direction = 1, 6 do
+		if not Map.PlotDirection(x, y, direction) then
+			return false;
+		end
+	end
+	return true;
+end
+------------------------------------------------------------------------------
 --- Check a candidate plot for eligibility to host the supplied wonder type.
 --- @param x integer
 --- @param y integer
@@ -3866,16 +3879,12 @@ function ASP:CanBeThisNaturalWonderType(x, y, kPlacementInfo)
 	local plot = Map.GetPlot(x, y);
 	local plotIndex = GetLuaPlotIndexFromCoordinates(x, y);
 
-	-- Check whether adjacent plots are valid
-	for direction = 1, 6 do
-		local adjPlot = Map.PlotDirection(x, y, direction);
-		if not adjPlot then
-			return false;
-		end
-	end
-
 	-- Use Custom Eligibility method if indicated.
 	if kPlacementInfo.EligibilityMethodNumber ~= -1 then
+		-- Custom methods read the adjacent plots, so check they exist first
+		if not HasAllAdjacentPlots(x, y) then
+			return false;
+		end
 		if NWCustomEligibility(x, y, kPlacementInfo.EligibilityMethodNumber) then
 			return true;
 		end
@@ -4275,6 +4284,11 @@ function ASP:CanBeThisNaturalWonderType(x, y, kPlacementInfo)
 				return false;
 			end
 		end
+	end
+
+	-- Checked last: it costs six engine calls and only fails on map edges
+	if not HasAllAdjacentPlots(x, y) then
+		return false;
 	end
 
 	-- This plot has survived all tests and is eligible to host this wonder type.
