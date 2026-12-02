@@ -4850,6 +4850,12 @@ function ASP:AssignCityStatesToRegionsOrToUninhabited()
 end
 ------------------------------------------------------------------------------
 function ASP:CanPlaceCityStateAt(x, y, area_ID, force_it, ignore_collisions)
+	-- Cheapest check first: a table lookup, before the ice ring and fertility below
+	local iPlotIndex = GetLuaPlotIndexFromCoordinates(x, y);
+	if self.impactData[ImpactLayers.LAYER_CITY_STATE][iPlotIndex] > 0 and not force_it then
+		return false;
+	end
+
 	local iW, iH = Map.GetGridSize();
 	local plot = Map.GetPlot(x, y);
 	if self.bArea and area_ID ~= -1 and area_ID ~= plot:GetArea() then
@@ -4880,11 +4886,6 @@ function ASP:CanPlaceCityStateAt(x, y, area_ID, force_it, ignore_collisions)
 	local fertility = Plot_GetFertilityInRange(plot, 2);
 	if fertility > 30 then
 		-- print("CanPlaceCityStateAt: avoided fertility: ", fertility);
-		return false;
-	end
-
-	local iPlotIndex = GetLuaPlotIndexFromCoordinates(x, y);
-	if self.impactData[ImpactLayers.LAYER_CITY_STATE][iPlotIndex] > 0 and not force_it then
 		return false;
 	end
 
