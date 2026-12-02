@@ -21,11 +21,11 @@ SET Text = 'When you complete a [COLOR_POSITIVE_TEXT]Historic Event[ENDCOLOR], y
 WHERE Tag = 'TXT_KEY_TRAIT_LAND_TRADE_GOLD2';
 
 UPDATE Language_en_US
-SET Text = 'The Bazaar provides significant early [ICON_RESEARCH] Science and [ICON_PEACE] Faith yields and once built, try to send [ICON_INTERNATIONAL_TRADE] International Trade Routes from the City to trigger Historical Events from their completions. This synergizes with your Unique Ability to provide extra yields to your Capital. Given this strong synergy, try to prioritize anything that provides additional trade routes like some of the early wonders.'
+SET Text = 'The Bazaar provides significant early [ICON_RESEARCH] Science and [ICON_PEACE] Faith yields. Once built, try to send [ICON_INTERNATIONAL_TRADE] International Trade Routes from the City to trigger Historical Events from their completions. This synergizes with your Unique Ability to provide extra yields to your Capital. Given this strong synergy, try to prioritize anything that provides additional trade routes like some of the early wonders.'
 WHERE Tag = 'TXT_KEY_BUILDING_BAZAAR_STRATEGY';
 
 UPDATE Language_en_US
-SET Text = 'The Camel Archer does not require [ICON_RES_HORSE] Horses which allows them to be massed more easily than Heavy Skirmishers and saves any [ICON_RES_HORSE] Horses to produce Knights. Unlike Horse-based Skirmishers, the Camel Archer moves easily through Desert and fights with increased Strength, thanks to the [COLOR_POSITIVE_TEXT]Desert Raider[ENDCOLOR] Promotion.[NEWLINE][NEWLINE]As much as possible try to fight in Desert and open terrain to take advantage of their speed to flank enemy units and utilize hit-and-run tactics. [COLOR_POSITIVE_TEXT]Splash I[ENDCOLOR] Promotion allows them to chip away at large groups of units as well.'
+SET Text = 'The Camel Archer does not require [ICON_RES_HORSE] Horses, which allows them to be massed more easily than Heavy Skirmishers and reserve the [ICON_RES_HORSE] Horses for Knights. Unlike horse-based Skirmishers, the Camel Archer moves easily through Desert and fights with increased Strength, thanks to the [COLOR_POSITIVE_TEXT]Desert Raider[ENDCOLOR] Promotion.[NEWLINE][NEWLINE]Try to fight in Desert and open terrain as much as possible to take advantage of their speed to flank enemy units and utilize hit-and-run tactics. The [COLOR_POSITIVE_TEXT]Splash I[ENDCOLOR] Promotion allows them to chip away at large groups of units as well.'
 WHERE Tag = 'TXT_KEY_UNIT_ARABIAN_CAMELARCHER_STRATEGY';
 
 --------------------
