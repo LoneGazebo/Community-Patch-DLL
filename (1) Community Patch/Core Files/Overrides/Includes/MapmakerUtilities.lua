@@ -775,10 +775,15 @@ local iRainfallOption;
 
 --- Value of the map script's rainfall option, or nil if it has none.
 --- The option's index differs between map scripts.
+--- @return integer|nil
 local function GetRainfallOption()
 	if not iRainfallOption then
 		iRainfallOption = -1;
 		local tMapInfo = GetMapScriptInfo();
+		if not tMapInfo.CustomOptions then
+			return nil;
+		end
+
 		for i, tOption in ipairs(tMapInfo.CustomOptions) do
 			if tOption.Name == "TXT_KEY_MAP_OPTION_RAINFALL" then
 				iRainfallOption = i;
@@ -786,7 +791,7 @@ local function GetRainfallOption()
 			end
 		end
 	end
-	return iRainfallOption ~= -1 and Map.GetCustomOption(iRainfallOption);
+	return iRainfallOption ~= -1 and Map.GetCustomOption(iRainfallOption) or nil;
 end
 
 --- Determine whether the given y-coordinate belongs to the tropical region.
