@@ -133,7 +133,7 @@
 			<Text>Lamassu are Assyrian protective deities, often depicted as having a human head, the body of a bull or lion, and bird's wings. The Lamassu were household protective spirits of Babylonian and Assyrian commoners, and were later adopted as royal protectors. Depictions of Lamassu are found throughout Assyrian architecture, positioned as sentinels at the thresholds of buildings and as colossal statues on each side of the city and palace gates. Common folk, for their part, engraved Lamassi onto clay tablets and buried them under their doors' threshold.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_LAMASSU_GATE_STRATEGY">
-			<Text></Text>
+			<Text>Try to build Lamassu Gate in a City before producing Military Units to benefit from the [ICON_PRODUCTION] Production to [ICON_PEACE] Faith conversion. Early game, this can accelerate founding of your religion noticeably, which allows choosing religious beliefs that are important for conquest to synergize with your Unique Ability, before other civilizations claim them.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_IRON_CHARIOT">
@@ -146,7 +146,7 @@
 			<Text>Before horses were bred to be big enough to carry men on their backs, Assyrian chariots were used to smash into and disperse enemy formations. These sturdy chariots were both a platform for archers and javelineers and a weapon in their own right, forming the first shock tactics of history. Recognizing the great value of horses as tools of war, Assyrians conquered portions of Media specifically for their esteemed horse lineages.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_IRON_CHARIOT_STRATEGY">
-			<Text></Text>
+			<Text>Iron Chariots have very high Combat Strength which makes bonuses from Promotions, flanking, Great Generals, and the Siege Tower matter more than with other units. This high Combat Strength comes at a cost though as they require both [ICON_RES_HORSE] Horses and [ICON_RES_IRON] Iron to produce so carefully consider these resources when settling your early Cities.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Shock Cavalry[ENDCOLOR] Promotion makes it extremely powerful in open terrain while Beam Axle makes it quite slow in rough terrain so choose your enemies carefully. Look for opportunities to trigger your Unique Ability by pairing a few Iron Chariots with a Siege Tower to quickly conquer newly founded enemy Cities without Walls.</Text>
 		</Row>
 
 		<!-- Austria -->
