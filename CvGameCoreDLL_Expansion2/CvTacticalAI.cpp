@@ -12587,7 +12587,7 @@ vector<STacticalAssignment> TacticalAIHelpers::FindBestUnitAssignments(
 
 		// Compare before support placement; a declined search leaves its participants available.
 		// No progress rejection leaves no floor, and otherwise the plan must reach 80% of the highest rejected score.
-		if (iBestNoProgressScore == INT_MIN || pBestPosition->getScoreTotal() >= 0.8 * iBestNoProgressScore)
+		if (iBestNoProgressScore == INT_MIN || pBestPosition->getScoreTotal() >= (iBestNoProgressScore < 0 ? iBestNoProgressScore : 0.8 * iBestNoProgressScore))
 		{
 			if (pBestPosition->HasSupport(DOMAIN_LAND) || pBestPosition->HasSupport(DOMAIN_SEA) || pBestPosition->HasCitySupport())
 				TacticalAIHelpers::AddSupportMoves(*pBestPosition, ourUnits);
