@@ -828,6 +828,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	const char* szTextVal = NULL;
 	szTextVal = kResults.GetText("BuildingClass");
 	m_iBuildingClassType = GC.getInfoTypeForString(szTextVal, true);
+	PRECONDITION(m_iBuildingClassType != NO_BUILDINGCLASS, "Mod error: Building %s has BuildingClass %s, which is not in the BuildingClasses table", GetType(), szTextVal);
 
 	//This may need to be deferred to a routine that is called AFTER pre-fetch has been called for all infos.
 	m_pkBuildingClassInfo = GC.getBuildingClassInfo(static_cast<BuildingClassTypes>(m_iBuildingClassType));
