@@ -779,7 +779,7 @@ local function GetRainfallOption()
 	if not iRainfallOption then
 		iRainfallOption = -1;
 		local tMapInfo = GetMapScriptInfo();
-		for i, tOption in ipairs(tInfo.CustomOptions) do
+		for i, tOption in ipairs(tMapInfo.CustomOptions) do
 			if tOption.Name == "TXT_KEY_MAP_OPTION_RAINFALL" then
 				iRainfallOption = i;
 				break;
