@@ -283,7 +283,7 @@ When reporting a crash:
 3. **Note the exact version** you were running
 4. **Describe what you were doing** when the crash occurred
 5. **Attach to your bug report** on the forum or GitHub
-6. **Zip your Logs folder** from `My Games\Sid Meier's Civilization V\Logs` and include it as well
+6. **Zip your Logs folder** from `My Games\Sid Meier's Civilization 5\Logs` and include it as well
    - See [DEVELOPMENT.md](../DEVELOPMENT.md#to-enable-logging-for-bug-reports) for how to enable logging
 
 **Important:**
