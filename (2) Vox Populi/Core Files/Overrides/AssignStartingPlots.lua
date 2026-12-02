@@ -3833,6 +3833,7 @@ function ASP:ExaminePlotForNaturalWondersEligibility(x, y)
 	for pNearPlot in Plot_GetPlotsInCircle(pPlot, 1, 3) do
 		if pNearPlot:GetPlotType() == PlotTypes.PLOT_LAND then
 			bHasLand = true;
+			break;
 		end
 	end
 
