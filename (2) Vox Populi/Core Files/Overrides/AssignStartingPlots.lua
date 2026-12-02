@@ -107,7 +107,7 @@ include("VPUI_core");
 --- @class AssignStartingPlots
 local ASP = {};
 
--- IsModActive's answers, kept for one map generation (cleared in Create)
+-- IsModActive's answers: this file is loaded afresh for each map generation, when the activated mods cannot change
 local tModActive = {};
 
 --- @enum RegionDivision
@@ -241,7 +241,6 @@ ASP.__index = ASP;
 --- Create a new instance of AssignStartingPlots
 --- @return AssignStartingPlots
 function ASP.Create()
-	tModActive = {};
 	local instance = setmetatable({}, ASP);
 
 	instance:__Init();
