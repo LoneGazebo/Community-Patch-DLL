@@ -42,7 +42,46 @@ function LeaderMessageHandler( iPlayer, iDiploUIState, szLeaderMessage, iAnimati
 	local strTitleText = GameplayUtilities.GetLocalizedLeaderTitle(player);
 	Controls.TitleText:SetText(strTitleText);
 	
-	playerLeaderInfo = GameInfo.Leaders[player:GetLeaderType()];
+	local playerLeaderInfo = GameInfo.Leaders[player:GetLeaderType()];
+	-- Leader head fix for more than 22 civs DLL...
+	
+	if iPlayer > 21 then
+		print ("LeaderMessageHandler: Player ID > 21")
+		local backupTexture = "loadingbasegame_9.dds"
+		if playerLeaderInfo.StaticArtFile then
+			backupTexture = playerLeaderInfo.StaticArtFile
+		end
+
+		-- get screen and texture size to set the texture on full screen
+
+		Controls.BackupTexture:SetTexture( backupTexture )
+		local screenW, screenH = Controls.BackupTexture:GetSizeVal() -- works, but maybe there is a direct way to get screen size ?
+			
+		Controls.BackupTexture:SetTextureAndResize( backupTexture )
+		local textureW, textureH = Controls.BackupTexture:GetSizeVal()	
+		
+		print ("Screen Width = " .. tostring(screenW) .. ", Screen Height = " .. tostring(screenH) .. ", Texture Width = " .. tostring(textureW) .. ", Texture Height = " .. tostring(textureH))
+
+		local ratioW = screenW / textureW
+		local ratioH = screenH / textureH
+		
+		print ("Width ratio = " .. tostring(ratioW) .. ", Height ratio = " .. tostring(ratioH))
+
+		local ratio = ratioW
+		if ratioH > ratioW then
+			ratio = ratioH
+		end
+		Controls.BackupTexture:SetSizeVal( math.floor(textureW * ratio), math.floor(textureH * ratio) )
+
+		Controls.BackupTexture:SetHide( false )
+	else
+		
+		Controls.BackupTexture:UnloadTexture()
+		Controls.BackupTexture:SetHide( true )
+
+	end
+	-- End of leader head fix
+	
 	
 	-- Mood
 	local iApproach = pActivePlayer:GetApproachTowardsUsGuess(g_iAIPlayer);
