@@ -771,27 +771,30 @@ function Plot_GetFertility(plot, yieldID, ignoreStrategics)
 	return value;
 end
 
+-- Cache the index of the rainfall option
 local iRainfallOption;
 
 --- Value of the map script's rainfall option, or nil if it has none.
 --- The option's index differs between map scripts.
 --- @return integer|nil
 local function GetRainfallOption()
-	if not iRainfallOption then
-		iRainfallOption = -1;
-		local tMapInfo = GetMapScriptInfo();
-		if not tMapInfo.CustomOptions then
-			return nil;
-		end
+	if iRainfallOption then
+		return Map.GetCustomOption(iRainfallOption);
+	end
 
-		for i, tOption in ipairs(tMapInfo.CustomOptions) do
-			if tOption.Name == "TXT_KEY_MAP_OPTION_RAINFALL" then
-				iRainfallOption = i;
-				break;
-			end
+	-- This should only run once
+	iRainfallOption = -1;
+	local tMapInfo = GetMapScriptInfo();
+	if not tMapInfo.CustomOptions then
+		return nil;
+	end
+
+	for i, tOption in ipairs(tMapInfo.CustomOptions) do
+		if tOption.Name == "TXT_KEY_MAP_OPTION_RAINFALL" then
+			iRainfallOption = i;
+			return Map.GetCustomOption(iRainfallOption);
 		end
 	end
-	return iRainfallOption ~= -1 and Map.GetCustomOption(iRainfallOption) or nil;
 end
 
 --- Determine whether the given y-coordinate belongs to the tropical region.
