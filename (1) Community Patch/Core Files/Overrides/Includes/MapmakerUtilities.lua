@@ -700,11 +700,26 @@ end
 --- @param plot Plot
 --- @param range integer
 --- @param yieldID YieldType? # If not specified, all 6 primary yields is considered
+--- @param tPlotFertility table<integer, number>? # Optional cache of Plot_GetFertility by plot index, filled in as plots are scored.<br>
+--- Share one table only between calls with the same yieldID while no plot changes.
 --- @return number
-function Plot_GetFertilityInRange(plot, range, yieldID)
+function Plot_GetFertilityInRange(plot, range, yieldID, tPlotFertility)
 	local value = 0;
 	for nearPlot, distance in Plot_GetPlotsInCircle(plot, range) do
-		value = value + Plot_GetFertility(nearPlot, yieldID) / math.max(1, distance);
+		local fertility;
+
+		if tPlotFertility then
+			local iPlotIndex = nearPlot:GetIndex();
+			fertility = tPlotFertility[iPlotIndex];
+			if not fertility then
+				fertility = Plot_GetFertility(nearPlot, yieldID);
+				tPlotFertility[iPlotIndex] = fertility;
+			end
+		else
+			fertility = Plot_GetFertility(nearPlot, yieldID);
+		end
+
+		value = value + fertility / math.max(1, distance);
 	end
 	return value;
 end

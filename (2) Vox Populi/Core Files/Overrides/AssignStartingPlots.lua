@@ -3835,12 +3835,14 @@ function ASP:ExaminePlotForNaturalWondersEligibility(x, y)
 			bHasLand = true;
 		end
 	end
+
 	if not bHasLand then
 		return false, false;
 	end
 
 	-- Must be a decent city site
-	local fFertility = Plot_GetFertilityInRange(pPlot, 3);
+	-- GenerateCandidatePlotListsForSpecificNW sets the cache: the map does not change while it scans, so each plot is scored once
+	local fFertility = Plot_GetFertilityInRange(pPlot, 3, nil, self.tNaturalWonderPlotFertility);
 	if fFertility < 20 then
 		return false, false;
 	elseif fFertility < 28 then
@@ -4287,6 +4289,7 @@ function ASP:GenerateCandidatePlotListsForSpecificNW()
 	for i = 0, NUM_NATURAL_WONDERS - 1 do
 		tEligibilityLists[i] = {};
 	end
+	self.tNaturalWonderPlotFertility = {};
 	for y = 0, iH - 1 do
 		for x = 0, iW - 1 do
 			local landEligibility, seaEligibility = self:ExaminePlotForNaturalWondersEligibility(x, y);
@@ -4309,6 +4312,7 @@ function ASP:GenerateCandidatePlotListsForSpecificNW()
 			end
 		end
 	end
+	self.tNaturalWonderPlotFertility = nil;
 	return tEligibilityLists;
 end
 ------------------------------------------------------------------------------
