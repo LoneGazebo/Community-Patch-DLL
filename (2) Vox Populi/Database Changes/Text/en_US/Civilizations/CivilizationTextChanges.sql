@@ -71,7 +71,7 @@ SET Text = 'Killing enemy Units grants 150% of their [ICON_STRENGTH] Strength as
 WHERE Tag = 'TXT_KEY_TRAIT_CULTURE_FROM_KILLS';
 
 UPDATE Language_en_US
-SET Text = 'The Jaguar has a large bonus when attacking units at or below 50% health which combined with the large healing after defeating an enemy unit makes them perfect for finishing off wounded enemies on the frontline. Therefore, they benefit a lot from ranged units softening up their targets first. The lack of [ICON_RES_IRON] Iron requirement allows you to mass produce Jaguars to overwhelm your enemies and trigger your Unique Ability to generate yields from killing Units and trigger [ICON_GOLDEN_AGE] Golden Ages by winning wars.'
+SET Text = 'The Jaguar has a large bonus when attacking units at or below 50% health. Combined with the large healing after defeating an enemy unit, it makes them perfect for finishing off wounded enemies on the frontline. Therefore, they benefit a lot from ranged units softening up their targets first. The lack of [ICON_RES_IRON] Iron requirement allows you to mass produce Jaguars to overwhelm your enemies and trigger your Unique Ability to generate yields from killing Units and trigger [ICON_GOLDEN_AGE] Golden Ages by winning wars.'
 WHERE Tag = 'TXT_KEY_UNIT_AZTEC_JAGUAR_STRATEGY';
 
 --------------------
