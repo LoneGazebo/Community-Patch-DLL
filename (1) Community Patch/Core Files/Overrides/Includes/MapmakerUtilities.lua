@@ -624,60 +624,85 @@ function GetCoordinatesFromLuaPlotIndex(iPlotIndex)
 	return x, y;
 end
 
-local tAdjustmentForEvenY = {{0, 1}, {1, 0}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
-local tAdjustmentForOddY = {{1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, 0}, {0, 1}};
+local tAdjustmentForEvenY = {
+	{0, 1}, {1, 0}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1},
+};
+local tAdjustmentForOddY = {
+	{1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, 0}, {0, 1},
+};
 
+--- Shared by Plot_GetPlotsInCircle and Plot_GetPlotCoordinatesInCircle.<br>
+--- Each ring starts at the plot due West of `pPlot` and moves its radius
+--- number of steps in each of the six directions.
 --- @param pPlot Plot
 --- @param iMinR integer
 --- @param iMaxR integer?
---- @param bReturnPlots true
---- @return fun(): Plot, integer
---- @overload fun(pPlot: Plot, iMinR: integer, iMaxR: integer?, bReturnPlots: false): fun(): integer, integer, integer
-local function Plot_GetPlotsOrCoordinatesInCircle(pPlot, iMinR, iMaxR, bReturnPlots)
+--- @param bReturnPlots boolean
+--- @return function
+local function Plot_GetPlotsOrCoordinatesInCircle(
+	pPlot, iMinR, iMaxR, bReturnPlots
+)
 	if not iMaxR then
 		iMinR, iMaxR = 1, iMinR;
 	end
 
+	-- The grid and its wrapping do not change during map generation:
+	-- read them once per circle, not once per step
 	local iMapW, iMapH = Map.GetGridSize();
-	local iX = pPlot:GetX();
-	local iY = pPlot:GetY();
+	local bWrapX, bWrapY = Map.IsWrapX(), Map.IsWrapY();
+	local iX, iY = pPlot:GetX(), pPlot:GetY();
 
-	return coroutine.wrap(function ()
-		for iRadius = iMinR, iMaxR do
-			-- Locate the plot within this ring that is due West of the center plot
-			local iCurrentX = iX - iRadius;
-			local iCurrentY = iY;
+	-- Position of the walk, kept between calls of the iterator
+	local iRadius, iDirection, iStep = iMinR, 1, 0;
+	local iCurX, iCurY = iX - iRadius, iY;
 
-			-- Now loop through the six directions, moving iRadius number of times per direction.
-			-- This effectively goes through all plots on the ring.
-			for iDirection = 1, 6 do
-				for _ = 1, iRadius do
-					-- Must account for hex factor.
-					local adjustment;
-				 	if iCurrentY % 2 ~= 0 then
-						adjustment = tAdjustmentForOddY[iDirection];
-					else
-						adjustment = tAdjustmentForEvenY[iDirection];
+	return function ()
+		while iRadius <= iMaxR do
+			if iStep + 1 > iRadius then
+				-- Direction done; after the sixth, start the next ring
+				iDirection, iStep = iDirection + 1, 0;
+				if iDirection > 6 then
+					iRadius, iDirection = iRadius + 1, 1;
+					iCurX, iCurY = iX - iRadius, iY;
+				end
+			else
+				iStep = iStep + 1;
+
+				-- Must account for hex factor
+				local tAdjustment = tAdjustmentForEvenY[iDirection];
+				if iCurY % 2 ~= 0 then
+					tAdjustment = tAdjustmentForOddY[iDirection];
+				end
+
+				iCurX = iCurX + tAdjustment[1];
+				iCurY = iCurY + tAdjustment[2];
+				if bWrapX then
+					iCurX = iCurX % iMapW;
+				end
+				if bWrapY then
+					iCurY = iCurY % iMapH;
+				end
+
+				-- Skip plots off the map
+				local bOnMap = iCurX >= 0 and iCurX < iMapW
+					and iCurY >= 0 and iCurY < iMapH;
+				if bOnMap then
+					if bReturnPlots then
+						return Map.GetPlot(iCurX, iCurY), iRadius;
 					end
-
-					iCurrentX, iCurrentY = ApplyHexAdjustment(iCurrentX, iCurrentY, adjustment);
-
-					-- Make sure the plot exists
-					if iCurrentX >= 0 and iCurrentX < iMapW and iCurrentY >= 0 and iCurrentY < iMapH then
-						if bReturnPlots then
-							coroutine.yield(Map.GetPlot(iCurrentX, iCurrentY), iRadius);
-						else
-							coroutine.yield(iCurrentX, iCurrentY, iRadius);
-						end
-					end
+					return iCurX, iCurY, iRadius;
 				end
 			end
 		end
-	end);
+	end;
 end
 
---- Generate an iterator that loops through all plots that are `iMinR` to `iMaxR` tiles (inclusive) from `pPlot`.<br>
---- If `iMaxR` is not passed, the range is 1 to `iMinR` inclusive instead.
+--- Generate an iterator over the plots on the rings `iMinR` to `iMaxR`
+--- (inclusive) around `pPlot`, ring by ring, with the ring of each.<br>
+--- If `iMaxR` is not passed, the range is 1 to `iMinR` inclusive instead.<br>
+--- Ring 0 is empty: `pPlot` itself is never returned.<br>
+--- Plots off the map are skipped. On a wrapping map, a ring as wide as the
+--- map comes back around and returns some plots more than once.
 --- @param pPlot Plot
 --- @param iMinR integer
 --- @param iMaxR integer?
@@ -686,8 +711,8 @@ function Plot_GetPlotsInCircle(pPlot, iMinR, iMaxR)
 	return Plot_GetPlotsOrCoordinatesInCircle(pPlot, iMinR, iMaxR, true);
 end
 
---- Generate an iterator that loops through the coordinates of all plots that are `iMinR` to `iMaxR` tiles (inclusive) from `pPlot`.<br>
---- If `iMaxR` is not passed, the range is 1 to `iMinR` inclusive instead.
+--- Same as Plot_GetPlotsInCircle, with the coordinates of each plot instead
+--- of the plot.
 --- @param pPlot Plot
 --- @param iMinR integer
 --- @param iMaxR integer?
