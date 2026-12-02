@@ -5816,8 +5816,14 @@ function ASP:PlaceSpecificNumberOfResources(resource_ID, quantity, amount, ratio
 	local bIsLuxury = (Game.GetResourceUsageType(resource_ID) == ResourceUsageTypes.RESOURCEUSAGE_LUXURY);
 
 	-- Main loop
+	-- A plot skipped here stays skipped for the rest of this call: resources are only added, and impact values never go back to 0.
+	-- So each placement continues from where the previous one stopped, instead of scanning the list from the start.
+	local iNextIndex = 1;
 	for _ = 1, iNumResources do
-		for _, plotIndex in ipairs(plot_list) do
+		local bPlaced = false;
+		while not bPlaced and plot_list[iNextIndex] do
+			local plotIndex = plot_list[iNextIndex];
+			iNextIndex = iNextIndex + 1;
 			if not bCheckImpact or impact_table[plotIndex] == 0 then
 				local x, y = GetCoordinatesFromLuaPlotIndex(plotIndex);
 				local res_plot = Map.GetPlot(x, y);
@@ -5852,10 +5858,14 @@ function ASP:PlaceSpecificNumberOfResources(resource_ID, quantity, amount, ratio
 							local radius = GetRandomFromRangeInclusive(min_radius, max_radius);
 							self:PlaceResourceImpact(x, y, impact_table_number, radius);
 						end
-						break;
+						bPlaced = true;
 					end
 				end
 			end
+		end
+		if not bPlaced then
+			-- The whole list has been checked
+			break;
 		end
 	end
 	return iNumLeftToPlace;
