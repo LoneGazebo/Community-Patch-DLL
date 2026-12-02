@@ -23,7 +23,7 @@ public:
 	void Reset();
 
 	void BuildCounselList(PlayerTypes ePlayer);
-	bool SetCounselEntry(uint uiIndex, AdvisorTypes eAdvisor, const char* strAdvisorCounsel, int iValue);
+	void AddCounselEntry(AdvisorTypes eAdvisor, const char* strAdvisorCounsel, int iValue);
 
 	struct Counsel
 	{
