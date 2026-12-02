@@ -103,8 +103,6 @@ function FeatureGenerator.Create(args)
 		iClumpHeight = iClumpHeight,
 		fMarshPercent = fMarshPercent,
 		iOasisPercent = iOasisPercent,
-		iLakeSaltPercent = args.iLakeSaltPercent,
-		iMaxLakeSaltSize = args.iMaxLakeSaltSize,
 
 		jungle_grain = jungle_grain,
 		forest_grain = forest_grain,
@@ -188,7 +186,7 @@ function FeatureGenerator:AddFeatures(allow_mountains_on_coast)
 		end
 	end
 
-	FeatureGenerator.AddLakeSalt(self.iLakeSaltPercent, self.iMaxLakeSaltSize); -- Turns some lakes into Salt Lakes
+	FeatureGenerator.AddLakeSalt(); -- Turns some lakes into Salt Lakes
 
 	self:AdjustTerrainTypes(); -- Sets terrain under jungles and softens arctic rivers
 end
@@ -312,22 +310,20 @@ function FeatureGenerator:AdjustTerrainTypes()
 end
 
 ------------------------------------------------------------------------------
-function FeatureGenerator.AddLakeSalt(iLakeSaltPercent, iMaxLakeSaltSize)
+function FeatureGenerator.AddLakeSalt()
 	-- Picks iLakeSaltPercent of the lakes at random and covers every tile of them with Salt Lake.
 	-- Only lakes of up to iMaxLakeSaltSize tiles are picked.
 	-- Needs no generator: map scripts that don't call FeatureGenerator:AddFeatures() should call this after adding their own features.
-	iLakeSaltPercent = iLakeSaltPercent or 15;
-	if not iMaxLakeSaltSize then
-		local tMaxLakeSaltSize = {
-			[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = 1,
-			[GameInfo.Worlds.WORLDSIZE_TINY.ID] = 1,
-			[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = 2,
-			[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = 2,
-			[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = 3,
-			[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = 3,
-		};
-		iMaxLakeSaltSize = tMaxLakeSaltSize[Map.GetWorldSize()] or 3;
-	end
+	local iLakeSaltPercent = 15;
+	local tMaxLakeSaltSize = {
+		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = 1,
+		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = 1,
+		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = 2,
+		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = 2,
+		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = 3,
+		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = 3,
+	};
+	local iMaxLakeSaltSize = tMaxLakeSaltSize[Map.GetWorldSize()] or 3;
 	local eFeatureLakeSalt = GameInfoTypes.FEATURE_LAKE_SALT;
 
 	-- IsLake() and GetLandmass() read the landmasses, which AddLakes() leaves stale (it only recalculates areas)
