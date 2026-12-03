@@ -8430,6 +8430,11 @@ void CvGame::removeGreatPersonBornName(const CvString& szName)
 //	--------------------------------------------------------------------------------
 void CvGame::doTurn()
 {
+#ifdef WIN32
+	// Copy what the logs gained during the last turn (only with KeepLogs set).
+	CopyLogsToArchive(false);
+#endif
+
 	if (MOD_UNIT_KILL_STATS)
 		GC.getMap().DoKillCountDecay();
 

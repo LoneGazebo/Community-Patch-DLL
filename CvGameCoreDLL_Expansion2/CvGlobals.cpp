@@ -2392,6 +2392,291 @@ static void ReadCrashLogDir(const wchar_t* wszIniPath)
 	OutputDebugStringA(szMsg);
 }
 
+static bool IsLogsArchiveFolderName(const wchar_t* wszName)
+{
+	// "YYYY-MM-DD_HH-MM-SS": only folders with this exact form are ever deleted.
+	static const wchar_t* const wszForm = L"0000-00-00_00-00-00";
+	if (wcslen(wszName) != wcslen(wszForm))
+		return false;
+	for (size_t i = 0; wszForm[i] != L'\0'; ++i)
+	{
+		if (wszForm[i] == L'0' ? (wszName[i] < L'0' || wszName[i] > L'9') : wszName[i] != wszForm[i])
+			return false;
+	}
+	return true;
+}
+
+static void DeleteLogsArchiveFolder(const wchar_t* wszArchiveRoot, const wchar_t* wszName)
+{
+	wchar_t wszFolder[MAX_PATH];
+	wchar_t wszPattern[MAX_PATH];
+	if (_snwprintf_s(wszFolder, _countof(wszFolder), _TRUNCATE, L"%s\\%s", wszArchiveRoot, wszName) < 0
+		|| _snwprintf_s(wszPattern, _countof(wszPattern), _TRUNCATE, L"%s\\*", wszFolder) < 0)
+		return;
+
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW(wszPattern, &kFind);
+	if (hFind != INVALID_HANDLE_VALUE)
+	{
+		do
+		{
+			if (!(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+			{
+				wchar_t wszFile[MAX_PATH];
+				if (_snwprintf_s(wszFile, _countof(wszFile), _TRUNCATE, L"%s\\%s", wszFolder, kFind.cFileName) >= 0)
+					DeleteFileW(wszFile);
+			}
+		} while (FindNextFileW(hFind, &kFind));
+		FindClose(hFind);
+	}
+	RemoveDirectoryW(wszFolder);
+}
+
+// Copies of the log files, kept per game session, so that a bug report can
+// still include them after the game was started again: the game empties most
+// of its log files at startup, before any mod is loaded, so only the session
+// that wrote them can save them. Opt in with [Vox Populi] KeepLogs = N in the
+// user's config.ini (N = sessions to keep; 0, the default, = off). Each game
+// session gets a folder next to Logs:
+//   My Games\Sid Meier's Civilization 5\LogsArchive\<session start time>\
+// Each copy pass appends what the log files gained since the previous pass, so
+// it costs about as much disk writing as the logging itself. Passes run when
+// the DLL loads, at the start of every turn, when the DLL unloads, and after a
+// crash; a game that hangs or is killed keeps everything up to its last turn.
+static wchar_t g_wszLogsDir[MAX_PATH] = L"";
+static wchar_t g_wszLogsArchiveDir[MAX_PATH] = L""; // this session's folder; empty = off
+static FILETIME g_ftSessionStart;
+// One pass at a time: the thread running a pass, else 0.
+static volatile LONG g_lLogsCopyThread = 0;
+static char g_aLogsCopyBuffer[64 * 1024];
+
+// One file in Logs. Both handles stay open for the whole session: opening a
+// file that changed since it was last opened can make a virus scanner read all
+// of it again, which made every pass over a late game's logs take seconds.
+struct LogCopy
+{
+	std::wstring strName;
+	HANDLE hSource; // shares reading, writing and deleting: the game's own writes and recreations are unaffected
+	HANDLE hCopy;   // INVALID_HANDLE_VALUE until the file is written in this session
+};
+static std::vector<LogCopy> g_aLogCopies; // sorted by name, case-insensitive
+
+static bool LogCopyNameLess(const LogCopy& kCopy, const wchar_t* wszName)
+{
+	return _wcsicmp(kCopy.strName.c_str(), wszName) < 0;
+}
+
+static HANDLE OpenLogFile(const wchar_t* wszFolder, const wchar_t* wszName, bool bCopy)
+{
+	wchar_t wszPath[MAX_PATH];
+	if (_snwprintf_s(wszPath, _countof(wszPath), _TRUNCATE, L"%s\\%s", wszFolder, wszName) < 0)
+		return INVALID_HANDLE_VALUE;
+	if (bCopy)
+		return CreateFileW(wszPath, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+	return CreateFileW(wszPath, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+}
+
+// Makes the copy match the source: appends what the source gained, or copies
+// it again from the start if it was emptied or recreated meanwhile.
+static void CopyNewLogData(HANDLE hSource, HANDLE hCopy)
+{
+	LARGE_INTEGER iSourceSize, iCopySize;
+	if (!GetFileSizeEx(hSource, &iSourceSize) || !GetFileSizeEx(hCopy, &iCopySize) || iSourceSize.QuadPart == iCopySize.QuadPart)
+		return;
+
+	LONGLONG iStart = iCopySize.QuadPart;
+	if (iSourceSize.QuadPart < iCopySize.QuadPart)
+		iStart = 0;
+	else if (iCopySize.QuadPart > 0)
+	{
+		// A recreated file that grew past the old copy: its first bytes differ.
+		char aSourceHead[64], aCopyHead[64];
+		DWORD dwHead = (DWORD)(iCopySize.QuadPart < 64 ? iCopySize.QuadPart : 64);
+		DWORD dwRead1 = 0, dwRead2 = 0;
+		LARGE_INTEGER iZero;
+		iZero.QuadPart = 0;
+		if (!SetFilePointerEx(hSource, iZero, NULL, FILE_BEGIN) || !SetFilePointerEx(hCopy, iZero, NULL, FILE_BEGIN)
+			|| !ReadFile(hSource, aSourceHead, dwHead, &dwRead1, NULL) || !ReadFile(hCopy, aCopyHead, dwHead, &dwRead2, NULL)
+			|| dwRead1 != dwHead || dwRead2 != dwHead || memcmp(aSourceHead, aCopyHead, dwHead) != 0)
+			iStart = 0;
+	}
+
+	LARGE_INTEGER iPos;
+	iPos.QuadPart = iStart;
+	if (!SetFilePointerEx(hSource, iPos, NULL, FILE_BEGIN) || !SetFilePointerEx(hCopy, iPos, NULL, FILE_BEGIN))
+		return;
+	LONGLONG iLeft = iSourceSize.QuadPart - iStart;
+	while (iLeft > 0)
+	{
+		DWORD dwRead = 0, dwWritten = 0;
+		DWORD dwWant = (DWORD)(iLeft < (LONGLONG)sizeof(g_aLogsCopyBuffer) ? iLeft : (LONGLONG)sizeof(g_aLogsCopyBuffer));
+		if (!ReadFile(hSource, g_aLogsCopyBuffer, dwWant, &dwRead, NULL) || dwRead == 0)
+			break;
+		if (!WriteFile(hCopy, g_aLogsCopyBuffer, dwRead, &dwWritten, NULL) || dwWritten != dwRead)
+			break;
+		iLeft -= dwRead;
+	}
+	SetEndOfFile(hCopy);
+}
+
+// Copies one file if it was written in this session (files not written since
+// the session started belong to an earlier one). Opens the copy when needed.
+static void CopyLogFile(HANDLE hSource, HANDLE& hCopy, const wchar_t* wszName)
+{
+	if (hCopy == INVALID_HANDLE_VALUE)
+	{
+		FILETIME ftWrite;
+		if (!GetFileTime(hSource, NULL, NULL, &ftWrite) || CompareFileTime(&ftWrite, &g_ftSessionStart) < 0)
+			return;
+		hCopy = OpenLogFile(g_wszLogsArchiveDir, wszName, true);
+		if (hCopy == INVALID_HANDLE_VALUE)
+			return;
+	}
+	CopyNewLogData(hSource, hCopy);
+}
+
+// One copy pass over the Logs folder (see ReadKeepLogs). bFinal (crash, DLL
+// unload): wait up to 2 s for a pass running on another thread instead of
+// skipping this one, and allocate nothing: files seen for the first time get
+// handles that are closed again right away.
+void CopyLogsToArchive(bool bFinal)
+{
+	wchar_t wszPattern[MAX_PATH];
+	if (g_wszLogsArchiveDir[0] == L'\0' || _snwprintf_s(wszPattern, _countof(wszPattern), _TRUNCATE, L"%s\\*", g_wszLogsDir) < 0)
+		return;
+
+	const LONG lThread = (LONG)GetCurrentThreadId();
+	LONG lOwner = InterlockedCompareExchange(&g_lLogsCopyThread, lThread, 0);
+	for (int iTry = 0; lOwner != 0 && lOwner != lThread && bFinal && iTry < 200; ++iTry)
+	{
+		Sleep(10);
+		lOwner = InterlockedCompareExchange(&g_lLogsCopyThread, lThread, 0);
+	}
+	if (lOwner != 0 && lOwner != lThread)
+		return;
+
+	for (size_t i = 0; i < g_aLogCopies.size(); ++i)
+		CopyLogFile(g_aLogCopies[i].hSource, g_aLogCopies[i].hCopy, g_aLogCopies[i].strName.c_str());
+
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW(wszPattern, &kFind);
+	if (hFind != INVALID_HANDLE_VALUE)
+	{
+		do
+		{
+			if (kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+				continue;
+			std::vector<LogCopy>::iterator it = std::lower_bound(g_aLogCopies.begin(), g_aLogCopies.end(), kFind.cFileName, LogCopyNameLess);
+			if (it != g_aLogCopies.end() && _wcsicmp(it->strName.c_str(), kFind.cFileName) == 0)
+				continue;
+			HANDLE hSource = OpenLogFile(g_wszLogsDir, kFind.cFileName, false);
+			if (hSource == INVALID_HANDLE_VALUE)
+				continue;
+			HANDLE hCopy = INVALID_HANDLE_VALUE;
+			CopyLogFile(hSource, hCopy, kFind.cFileName);
+			if (bFinal)
+			{
+				if (hCopy != INVALID_HANDLE_VALUE)
+					CloseHandle(hCopy);
+				CloseHandle(hSource);
+			}
+			else
+			{
+				LogCopy kCopy;
+				kCopy.strName = kFind.cFileName;
+				kCopy.hSource = hSource;
+				kCopy.hCopy = hCopy;
+				g_aLogCopies.insert(it, kCopy);
+			}
+		} while (FindNextFileW(hFind, &kFind));
+		FindClose(hFind);
+	}
+
+	if (lOwner == 0)
+		InterlockedExchange(&g_lLogsCopyThread, 0);
+}
+
+// Last pass, then closes every handle: when the DLL unloads (after its last
+// log lines) and before KeepLogs is read again.
+void CloseLogsArchive()
+{
+	if (g_wszLogsArchiveDir[0] == L'\0')
+		return;
+	CopyLogsToArchive(true);
+	for (size_t i = 0; i < g_aLogCopies.size(); ++i)
+	{
+		if (g_aLogCopies[i].hCopy != INVALID_HANDLE_VALUE)
+			CloseHandle(g_aLogCopies[i].hCopy);
+		CloseHandle(g_aLogCopies[i].hSource);
+	}
+	g_aLogCopies.clear();
+	g_wszLogsArchiveDir[0] = L'\0';
+}
+
+// Reads [Vox Populi] KeepLogs, creates this session's folder, deletes the
+// oldest session folders beyond KeepLogs and makes the first copy pass.
+// Runs at every DLL load; a game session is one game process, so a DLL loaded
+// again in the same process (mods changed) keeps adding to the same folder.
+static void ReadKeepLogs(const wchar_t* wszIniPath)
+{
+	CloseLogsArchive();
+	int iKeepLogs = (wszIniPath[0] != L'\0') ? (int)GetPrivateProfileIntW(OPT_OUT_INI_SECTION, L"KeepLogs", 0, wszIniPath) : 0;
+	if (iKeepLogs <= 0)
+		return;
+	if (iKeepLogs > 100)
+		iKeepLogs = 100;
+
+	// Logs and LogsArchive sit next to config.ini.
+	wchar_t wszBase[MAX_PATH];
+	if (wcscpy_s(wszBase, _countof(wszBase), wszIniPath) != 0)
+		return;
+	wchar_t* pSlash = wcsrchr(wszBase, L'\\');
+	if (!pSlash)
+		return;
+	*pSlash = L'\0';
+
+	FILETIME ftExit, ftKernel, ftUser, ftLocal;
+	SYSTEMTIME kStart;
+	if (!GetProcessTimes(GetCurrentProcess(), &g_ftSessionStart, &ftExit, &ftKernel, &ftUser)
+		|| !FileTimeToLocalFileTime(&g_ftSessionStart, &ftLocal) || !FileTimeToSystemTime(&ftLocal, &kStart))
+		return;
+
+	wchar_t wszArchiveRoot[MAX_PATH], wszSession[MAX_PATH], wszPattern[MAX_PATH];
+	if (_snwprintf_s(g_wszLogsDir, _countof(g_wszLogsDir), _TRUNCATE, L"%s\\Logs", wszBase) < 0
+		|| _snwprintf_s(wszArchiveRoot, _countof(wszArchiveRoot), _TRUNCATE, L"%s\\LogsArchive", wszBase) < 0
+		|| _snwprintf_s(wszSession, _countof(wszSession), _TRUNCATE, L"%s\\%04u-%02u-%02u_%02u-%02u-%02u", wszArchiveRoot,
+			kStart.wYear, kStart.wMonth, kStart.wDay, kStart.wHour, kStart.wMinute, kStart.wSecond) < 0
+		|| _snwprintf_s(wszPattern, _countof(wszPattern), _TRUNCATE, L"%s\\*", wszArchiveRoot) < 0)
+		return;
+	CreateDirectoryW(wszArchiveRoot, NULL);
+	CreateDirectoryW(wszSession, NULL);
+	DWORD dwAttributes = GetFileAttributesW(wszSession);
+	if (dwAttributes == INVALID_FILE_ATTRIBUTES || !(dwAttributes & FILE_ATTRIBUTE_DIRECTORY))
+		return;
+
+	// Keep the newest KeepLogs session folders, this one included. The names
+	// sort by time, and FindFirstFile returns NTFS folders sorted by name, but
+	// sort anyway (other file systems).
+	std::vector<std::wstring> aFolders;
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW(wszPattern, &kFind);
+	if (hFind != INVALID_HANDLE_VALUE)
+	{
+		do
+		{
+			if ((kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && IsLogsArchiveFolderName(kFind.cFileName))
+				aFolders.push_back(kFind.cFileName);
+		} while (FindNextFileW(hFind, &kFind));
+		FindClose(hFind);
+	}
+	std::sort(aFolders.begin(), aFolders.end());
+	for (size_t i = 0; i + (size_t)iKeepLogs < aFolders.size(); ++i)
+		DeleteLogsArchiveFolder(wszArchiveRoot, aFolders[i].c_str());
+
+	wcscpy_s(g_wszLogsArchiveDir, _countof(g_wszLogsArchiveDir), wszSession);
+	CopyLogsToArchive(false);
+}
+
 static void ReadCrashOptOuts()
 {
 	wchar_t wszIniPath[MAX_PATH * 2];
@@ -2399,6 +2684,7 @@ static void ReadCrashOptOuts()
 
 	// The crash log folder is resolved here too, from the same config.ini.
 	ReadCrashLogDir(wszIniPath);
+	ReadKeepLogs(wszIniPath);
 
 	g_bMiniDumpDisabledByUser = FindOptOutSource("crashlogs\\nodumps.please", "VP_CRASH_MINIDUMPS", "CrashMiniDumps", wszIniPath,
 		g_szMiniDumpOptOutSource, _countof(g_szMiniDumpOptOutSource));
@@ -3206,12 +3492,24 @@ LONG WINAPI CustomFilter(EXCEPTION_POINTERS* ExceptionInfo)
 		szExeName
 	);
 
+	// Save this session's logs before the game is started again (KeepLogs).
+	char szLogsArchiveLine[MAX_PATH + 64];
+	szLogsArchiveLine[0] = '\0';
+	if (g_wszLogsArchiveDir[0] != L'\0')
+	{
+		CopyLogsToArchive(true);
+		char szDir[MAX_PATH];
+		if (WideCharToMultiByte(CP_ACP, 0, g_wszLogsArchiveDir, -1, szDir, _countof(szDir), NULL, NULL) > 0)
+			_snprintf_s(szLogsArchiveLine, _countof(szLogsArchiveLine), _TRUNCATE, "Logs copied to: %s\n", szDir);
+	}
+
 	char szCrashesLogPath[MAX_PATH];
 	_snprintf_s(szCrashesLogPath, _countof(szCrashesLogPath), _TRUNCATE, "%s\\crashes.log", g_szCrashLogDir);
 	HANDLE hCrashlogs = CreateFileA(szCrashesLogPath, FILE_APPEND_DATA, 0, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
 	if( hCrashlogs != INVALID_HANDLE_VALUE )
 	{
 		WriteFile(hCrashlogs, szCrashInfo, strlen(szCrashInfo), NULL, NULL);
+		WriteFile(hCrashlogs, szLogsArchiveLine, strlen(szLogsArchiveLine), NULL, NULL);
 		// full stack scan goes to the log only - the popup gets a capped
 		// excerpt below so its height stays bounded on small screens
 		WriteFile(hCrashlogs, szStackTrace, strlen(szStackTrace), NULL, NULL);
@@ -3564,6 +3862,10 @@ void CvGlobals::uninit()
 	m_pathFinder=NULL;
 	m_interfacePathFinder=NULL;
 	m_stepFinder=NULL;
+
+#ifdef WIN32
+	CopyLogsToArchive(true);
+#endif
 }
 
 //------------------------------------------------------------------------------

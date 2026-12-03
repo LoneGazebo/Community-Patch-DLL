@@ -15,6 +15,7 @@ A minidump (crash dump) is a diagnostic file that captures the state of the game
   - [Using WinDbg](#using-windbg)
 - [Submitting Minidumps](#submitting-minidumps)
 - [Disabling Minidumps](#disabling-minidumps)
+- [Keeping the logs of earlier games](#keeping-the-logs-of-earlier-games)
 - [Additional Resources](#additional-resources)
 
 ## What are Minidumps?
@@ -285,6 +286,7 @@ When reporting a crash:
 5. **Attach to your bug report** on the forum or GitHub
 6. **Zip your Logs folder** from `My Games\Sid Meier's Civilization 5\Logs` and include it as well
    - See [DEVELOPMENT.md](../DEVELOPMENT.md#to-enable-logging-for-bug-reports) for how to enable logging
+   - The game empties the Logs folder when it starts. If you started it again after the crash, zip the crashed game's folder in `LogsArchive` instead (only there with `KeepLogs` set, see below); `crashes.log` names it in a `Logs copied to:` line
 
 **Important:**
 - Debug dumps can be very large (100MB-1GB+) - check if developers need Debug or Release dump
@@ -341,6 +343,18 @@ If you're modifying the minidump system:
 - Review SDK 7.0A compatibility in [`CvGameCoreDLLUtil/include/CvGlobals.h`](../CvGameCoreDLLUtil/include/CvGlobals.h) for flag definitions
 - Check release tagging instructions in [`NEW RELEASE INSTRUCTIONS.txt`](../NEW%20RELEASE%20INSTRUCTIONS.txt)
 - Ensure dbghelp.dll version compatibility when adding new minidump flags
+
+## Keeping the logs of earlier games
+
+The game empties its log files every time it starts, before any mod is loaded, so the logs of a crashed game are lost once the game is started again. To keep copies, add this to the `[Vox Populi]` section of your `config.ini`:
+
+```ini
+[Vox Populi]
+; Number of games whose logs are kept (0 = off, the default)
+KeepLogs = 3
+```
+
+Each time the game is started, it then gets a folder `My Games\Sid Meier's Civilization 5\LogsArchive\<date and time the game was started>` with copies of its log files. They are brought up to date when the mods are loaded, at the start of every turn, when the game closes and after a crash, so a game that freezes or is closed from the Task Manager keeps everything up to its last turn. The oldest folders are deleted when the game is started again, leaving the newest `KeepLogs`. Each folder takes as much disk space as the Logs folder did (a few MB, or several hundred MB for a long game with the AI logs on). `LogsArchive` stays next to `Logs` when `CrashLogPath` or `VP_CRASHLOG_PATH` moves the crash output; after a crash, the `Logs copied to:` line in `crashes.log` names the folder.
 
 ## Additional Resources
 

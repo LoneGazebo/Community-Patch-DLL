@@ -42,6 +42,13 @@ bool AreErrorPopupsSuppressed();
 // directory), or an absolute folder from config.ini [Vox Populi] CrashLogPath
 // or the environment (VP_CRASHLOG_PATH), resolved once at CvGlobals::init.
 const char* GetCrashLogDir();
+
+// Copies of the log files per game session, opted in with [Vox Populi]
+// KeepLogs = N in config.ini (see CvGlobals.cpp). The folder is empty when off.
+// CopyLogsToArchive appends what the logs gained since the last copy; bFinal
+// for the crash handler (waits for another thread's pass, allocates nothing).
+void CopyLogsToArchive(bool bFinal);
+void CloseLogsArchive();
 #endif
 
 inline int sqrti(int input)

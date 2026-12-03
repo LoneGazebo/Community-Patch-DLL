@@ -38,6 +38,12 @@
   * `AIPerfLog`
   * `BuilderAILog`
   * `PlayerAndCityAILogSplit`
+* To keep the logs of your last games, add these lines at the end of the same file (3 = the number of games to keep):
+  ```ini
+  [Vox Populi]
+  KeepLogs = 3
+  ```
+  The game empties its log files every time it starts, so without this the logs of a game are lost once the game is started again. With it, each game's logs are also copied to `My Games\Sid Meier's Civilization 5\LogsArchive\<date and time the game was started>`, including after a crash.
 * Make sure to save your changes! Enabling logging only needs to be done once every time the game is installed.
 * The log files will now be written to `My Games\Sid Meier's Civilization 5\Logs`
   * Place them in a `.zip` file and attach them to your bug report!
