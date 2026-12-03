@@ -1193,7 +1193,7 @@ int CvLuaGame::lGetNumWorldWonders(lua_State* L)
 int CvLuaGame::lIsWorldWonderClass(lua_State* L)
 {
 	bool bResult = false;
-	const BuildingClassTypes iIndex = luaEx_to<BuildingClassTypes>(L, 2);
+	const BuildingClassTypes iIndex = luaEx_to<BuildingClassTypes>(L, 1);
 	if(iIndex != NO_BUILDINGCLASS)
 	{
 		CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(iIndex);
