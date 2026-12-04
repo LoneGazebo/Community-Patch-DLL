@@ -79,7 +79,7 @@ Delete your cache folder, if it is present (typical location on Windows is Docum
 
 
 [STEP 6]
-Make sure you have enabled logging. See here for instructions: https://github.com/LoneGazebo/Community-Patch-DLL#to-enable-logging-for-bug-reports
+Make sure you have enabled logging. See here for instructions: https://github.com/VoxPopuliTeam/Vox-Populi/blob/master/DEVELOPMENT.md#to-enable-logging-for-bug-reports
 
 
 [STEP 7]
@@ -89,4 +89,4 @@ If you modified the database, it is always a good idea to check database.log to 
 
 If you modified Lua files, Lua.log will generate runtime errors which indicate the line number if there are any bugged function calls.
 
-If you modified the DLL, some tips can be found here: https://github.com/LoneGazebo/Community-Patch-DLL#to-debug-the-gamecoredll
+If you modified the DLL, some tips can be found here: https://github.com/VoxPopuliTeam/Vox-Populi/blob/master/DEVELOPMENT.md#to-debug-the-gamecoredll

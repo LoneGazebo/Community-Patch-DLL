@@ -150,7 +150,7 @@ Symbol files (`.pdb`) are essential for meaningful minidump analysis. Without ma
 
 | Source | Contains | How to Get |
 |--------|----------|------------|
-| **Debug.zip** (GitHub Release) | Release and Debug DLL+PDB for Standard and 43 Civ variants | Download from the [Releases page](https://github.com/LoneGazebo/Community-Patch-DLL/releases). The `Release/` subfolder has the PDB matching the installer DLL. |
+| **Debug.zip** (GitHub Release) | Release and Debug DLL+PDB for Standard and 43 Civ variants | Download from the [Releases page](https://github.com/VoxPopuliTeam/Vox-Populi/releases). The `Release/` subfolder has the PDB matching the installer DLL. |
 | **CI Artifacts** | Release and Debug DLL+PDB for Clang and MSVC builds | Download from the GitHub Actions build for the specific commit (e.g. `VP_Clang_Release_*`). Note: CI artifacts are built from the final tagged commit and may not match the DLL shipped in the installer (see below). |
 | **Local Build** | PDB for your build | `BuildOutput\Release\` (MSVC) or `clang-output\Release\` (Clang) after building |
 
@@ -347,7 +347,7 @@ If you're modifying the minidump system:
 ### Documentation
 - [DEVELOPMENT.md](../DEVELOPMENT.md) - How to build and debug the DLL
 - [GeneralsGameCode Crashdumps Wiki](https://github.com/TheSuperHackers/GeneralsGameCode/wiki/crashdumps) - Another excellent crash dump guide
-- [Original Minidump Workflow Guide Issue](https://github.com/LoneGazebo/Community-Patch-DLL/issues/6459)
+- [Original Minidump Workflow Guide Issue](https://github.com/VoxPopuliTeam/Vox-Populi/issues/6459)
 
 ### External References
 - [Effective Minidumps](http://www.debuginfo.com/articles/effminidumps.html) - Technical article on minidump types

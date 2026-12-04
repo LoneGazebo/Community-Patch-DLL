@@ -13,7 +13,7 @@
 * If you encounter an "unexpected precompiler header error", install [this hotfix](http://thehotfixshare.net/board/index.php?autocom=downloads&showfile=11640)
 * A tutorial with visual aids has been posted [here](https://forums.civfanatics.com/threads/how-to-compile-the-vox-populi-dll.665916/), courtesy of ASCII Guy
 * To build the 43 Civ version of the DLL:
-  * Open the file `Community-Patch-DLL\CvGameCoreDLLUtil\include\CustomModsGlobal.h`
+  * Open the file `CvGameCoreDLLUtil\include\CustomModsGlobal.h`
   * Remove everything **before** the `#` in this line: `// #define MOD_GLOBAL_MAX_MAJOR_CIVS (43)`
   * Save the file.
 * Release builds use Whole Program Optimization: after pass 1 the linker generates all the code on one core, which takes several minutes while link.exe grows to about 700 MB. That is normal, so let it finish; there is no need to turn Whole Program Optimization off (the released DLL is built with it).
