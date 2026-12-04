@@ -204,7 +204,6 @@ CPP = [
     'CvGameCoreDLL_Expansion2\\CvEspionageClasses.cpp',
     'CvGameCoreDLL_Expansion2\\CvEventLog.cpp',
     'CvGameCoreDLL_Expansion2\\CvFlavorManager.cpp',
-    'CvGameCoreDLL_Expansion2\\CvFractal.cpp',
     'CvGameCoreDLL_Expansion2\\CvGame.cpp',
     'CvGameCoreDLL_Expansion2\\CvGameCoreDLL.cpp',
     'CvGameCoreDLL_Expansion2\\CvGameCoreEnumSerialization.cpp',

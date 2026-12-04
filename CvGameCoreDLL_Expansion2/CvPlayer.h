@@ -22,6 +22,7 @@
 #include "TContainer.h"
 #include "CvMinorCivAI.h"
 #include "CvSerialize.h"
+#include "Lua/!CvScriptingUID.h"
 
 class CvPlayerPolicies;
 class CvEconomicAI;
@@ -166,18 +167,25 @@ struct SAreaEffectUnitInfo
 	}
 };
 
-class CvPlayer
+class CvPlayer : public UIDSystem::UIDObject<CvPlayerAI>
 {
 	friend class CvPlayerPolicies;
 private:
 	CvPlayer(const CvPlayer&); //hide copy constructor
 	CvPlayer& operator=(const CvPlayer&); //hide assignment operator
-
-public:
-	typedef std::map<unsigned int, int> TurnData;
-
+	
+	// Schnetziomi5: Formally ensure that only CvPlayerAI instances can exist.
+	// The gamecore does implicitly assume so at too many places anyway
+	// CvPlayer and CvPlayerAI shall be merged at some point during cleanup
+	friend class CvPlayerAI;
 	CvPlayer();
 	virtual ~CvPlayer();
+
+public:
+	static const char* getTypeName() { return "Player"; }
+	
+	typedef std::map<unsigned int, int> TurnData;
+
 
 	void init(PlayerTypes eID);
 	void setupGraphical();
@@ -3889,8 +3897,6 @@ protected:
 
 	friend FDataStream& operator>>(FDataStream&, CvPlayer::ConqueredByBoolField&);
 	friend FDataStream& operator<<(FDataStream&, const CvPlayer::ConqueredByBoolField&);
-public:
-	AutoInvalidatedPointerList m_PointerList;
 };
 
 inline FDataStream& operator>>(FDataStream& stream, CvPlayer::ConqueredByBoolField& bfEverConqueredBy)

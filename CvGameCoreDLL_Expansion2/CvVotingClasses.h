@@ -11,6 +11,8 @@
 #ifndef CIV5_VOTING_CLASSES_H
 #define CIV5_VOTING_CLASSES_H
 
+#include "Lua/!CvScriptingUID.h"
+
 #define DEBUG_LEAGUES false
 
 
@@ -471,12 +473,13 @@ typedef vector<CvRepealProposal> RepealProposalList;
 //!  - Tracks members and their statuses
 //!  - Queried for certain effects of active Resolutions by other game classes
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-class CvLeague
+class CvLeague : public UIDSystem::UIDObject<CvLeague>
 {
 public:
 	CvLeague(void);
 	CvLeague(LeagueTypes eID);
 	~CvLeague(void);
+	static const char* getTypeName() { return "League"; }
 
 	struct Member {
 		Member(void);
@@ -760,8 +763,6 @@ private:
 	// Accessors
 	Member* GetMember(PlayerTypes ePlayer);
 	Project* GetProject(LeagueProjectTypes eLeagueProject);
-public:
-	AutoInvalidatedPointerList m_PointerList;
 };
 
 FDataStream& operator>>(FDataStream&, CvLeague::Project&);
