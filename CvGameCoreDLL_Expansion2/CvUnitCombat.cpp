@@ -2515,11 +2515,9 @@ void CvUnitCombat::GenerateNuclearCombatInfo(CvUnit& kAttacker, CvPlot& plot, Cv
 uint CvUnitCombat::ApplyNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDamageLevel, CvUnit* /* pkAttacker = NULL*/)
 {
 	std::vector<CvCombatMemberEntry> vDamageMembers(CountNuclearExplosionVictims(pkTargetPlot));
-	if (vDamageMembers.empty())
-		return 0;
-
-	int iDamageMembers = GenerateNuclearExplosionDamage(pkTargetPlot, iDamageLevel, NULL, &vDamageMembers[0], (int)vDamageMembers.size());
-	return ApplyNuclearExplosionDamage(&vDamageMembers[0], iDamageMembers, NULL, pkTargetPlot, iDamageLevel);
+	CvCombatMemberEntry* pkDamageMembers = vDamageMembers.empty() ? NULL : &vDamageMembers[0];
+	int iDamageMembers = pkDamageMembers ? GenerateNuclearExplosionDamage(pkTargetPlot, iDamageLevel, NULL, pkDamageMembers, (int)vDamageMembers.size()) : 0;
+	return ApplyNuclearExplosionDamage(pkDamageMembers, iDamageMembers, NULL, pkTargetPlot, iDamageLevel);
 }
 
 //	-------------------------------------------------------------------------------------
@@ -2963,7 +2961,7 @@ void CvUnitCombat::ResolveNuclearCombat(const CvCombatInfo& kCombatInfo, uint ui
 			// The members the engine was shown, then the rest of the blast (GenerateNuclearCombatInfo)
 			std::vector<CvCombatMemberEntry> vDamageMembers(kCombatInfo.getDamageMembers(), kCombatInfo.getDamageMembers() + kCombatInfo.getDamageMemberCount());
 			vDamageMembers.insert(vDamageMembers.end(), kCombatInfo.getExtraDamageMembers().begin(), kCombatInfo.getExtraDamageMembers().end());
-			if(!vDamageMembers.empty() && ApplyNuclearExplosionDamage(&vDamageMembers[0], (int)vDamageMembers.size(), pkAttacker, pkTargetPlot, kCombatInfo.getAttackNuclearLevel() - 1) > 0)
+			if(ApplyNuclearExplosionDamage(vDamageMembers.empty() ? NULL : &vDamageMembers[0], (int)vDamageMembers.size(), pkAttacker, pkTargetPlot, kCombatInfo.getAttackNuclearLevel() - 1) > 0)
 			{
 				if (MOD_ENABLE_ACHIEVEMENTS && pkAttacker->getOwner() == GC.getGame().getActivePlayer())
 				{
