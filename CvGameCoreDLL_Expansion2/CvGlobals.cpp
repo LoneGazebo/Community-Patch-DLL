@@ -3550,6 +3550,7 @@ void CvGlobals::uninit()
 	SAFE_DELETE(m_pAchievements);
 	SAFE_DELETE(m_pImprovements); // player uses the improvement count in deallocating.
 	SAFE_DELETE(m_pTechs);        // improvements uses tech to deallocate. arrghh!
+	Lazy2DArray::FreeZeroTables(); // every database entry is gone now
 
 	m_kGlobalDefinesLookup.Release();
 

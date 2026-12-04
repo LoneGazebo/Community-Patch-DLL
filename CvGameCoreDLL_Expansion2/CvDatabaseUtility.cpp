@@ -417,6 +417,71 @@ void CvDatabaseUtility::SafeDelete2DArray(int**& pArray)
 }
 
 //------------------------------------------------------------------------------
+void CvDatabaseUtility::Initialize2DArray(Lazy2DArray& kArray, const char* szTable1Name, const char* szTable2Name)
+{
+	kArray.Init(MaxRows(szTable1Name), MaxRows(szTable2Name));
+}
+//------------------------------------------------------------------------------
+void CvDatabaseUtility::Initialize2DArray(Lazy2DArray& kArray, size_t iCount1, size_t iCount2)
+{
+	kArray.Init(iCount1, iCount2);
+}
+
+//------------------------------------------------------------------------------
+// The shared zero tables by shape. Held by pointer because CvGlobals::uninit, which
+// frees them, also runs from the CvGlobals destructor during static destruction.
+typedef std::map<std::pair<size_t, size_t>, int**> ZeroTableMap;
+static ZeroTableMap* s_pZeroTables = NULL;
+//------------------------------------------------------------------------------
+Lazy2DArray::~Lazy2DArray()
+{
+	CvDatabaseUtility::SafeDelete2DArray(m_ppOwnArray);
+}
+//------------------------------------------------------------------------------
+void Lazy2DArray::Init(size_t iCount1, size_t iCount2)
+{
+	if(s_pZeroTables == NULL)
+		s_pZeroTables = new ZeroTableMap;
+
+	int**& ppZeroTable = (*s_pZeroTables)[std::make_pair(iCount1, iCount2)];
+	if(ppZeroTable == NULL)
+		CvDatabaseUtility::Initialize2DArray(ppZeroTable, iCount1, iCount2);
+
+	CvDatabaseUtility::SafeDelete2DArray(m_ppOwnArray);
+	m_ppArray = ppZeroTable;
+	m_iCount1 = iCount1;
+	m_iCount2 = iCount2;
+}
+//------------------------------------------------------------------------------
+void Lazy2DArray::Set(int i, int j, int iValue)
+{
+	if(m_ppOwnArray == NULL)
+	{
+		if(iValue == 0)
+			return;
+		CvDatabaseUtility::Initialize2DArray(m_ppOwnArray, m_iCount1, m_iCount2);
+		m_ppArray = m_ppOwnArray;
+	}
+	m_ppOwnArray[i][j] = iValue;
+}
+//------------------------------------------------------------------------------
+void Lazy2DArray::Add(int i, int j, int iValue)
+{
+	Set(i, j, m_ppArray[i][j] + iValue);
+}
+//------------------------------------------------------------------------------
+void Lazy2DArray::FreeZeroTables()
+{
+	if(s_pZeroTables == NULL)
+		return;
+
+	for(ZeroTableMap::iterator it = s_pZeroTables->begin(); it != s_pZeroTables->end(); ++it)
+		CvDatabaseUtility::SafeDelete2DArray(it->second);
+	delete s_pZeroTables;
+	s_pZeroTables = NULL;
+}
+
+//------------------------------------------------------------------------------
 bool CvDatabaseUtility::PopulateArrayByExistence(bool*& pArray, const char* szTypeTableName, const char* szDataTableName, const char* szTypeColumn, const char* szFilterColumn, const char* szFilterValue, int iMinArraySize)
 {
 	int iSize = MaxRows(szTypeTableName);

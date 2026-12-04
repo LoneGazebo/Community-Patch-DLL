@@ -213,9 +213,9 @@ public:
 	bool GetBuildingClassPurchaseRequireds(int i) const;
 	int GetEraCombatStrength(int i) const;
 	int GetUnitNewEraCombatType(int i, int j) const;
-	int* GetUnitNewEraCombatTypeChangesArray(int i);
+	const int* GetUnitNewEraCombatTypeChangesArray(int i);
 	int GetUnitNewEraPromotions(int i, int j) const;
-	int* GetUnitNewEraPromotionsChangesArray(int i);
+	const int* GetUnitNewEraPromotionsChangesArray(int i);
 
 	int GetResourceQuantityTotal(int i) const;
 	void CacheResourceQuantityCheckIDs();
@@ -414,8 +414,8 @@ private:
 	set<int> m_siBuildOnFound;
 	bool* m_pbBuildingClassPurchaseRequireds;
 	int* m_piEraCombatStrength;
-	int** m_ppiEraUnitCombatType;
-	int** m_ppiEraUnitPromotions;
+	Lazy2DArray m_ppiEraUnitCombatType;
+	Lazy2DArray m_ppiEraUnitPromotions;
 
 	std::map<int, int> m_piResourceQuantityTotals;
 	std::vector<int> m_viResourceQuantityCheckIDs;
