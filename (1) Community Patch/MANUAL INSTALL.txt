@@ -10,3 +10,5 @@ NOTE: You can instead move the MinorCivSounds_VoxPopuli.xml file in the main dir
 Note that Community Patch Only isn't compatible with EUI.
 
 If you downloaded this mod manually and you are also playing with the full (2) Vox Populi mod, see INSTRUCTIONS.txt in (2) Vox Populi for instructions on how to do a correct installation.
+
+If you play with Terrain Detail set to "Minimum" in DirectX 11, open GraphicsSettingsDX11.ini in Documents\My Games\Sid Meier's Civilization 5 and set Terrain64Chunks under [GraphicsDetailSettings] to 2048 or lower (the installer does this for you). With 4096, the value the game writes there on most current graphics cards, large maps can run out of texture slots, and city banners and icons then show the wrong picture or turn black. The game reads this setting when it starts.
