@@ -17,8 +17,8 @@
 class CvLuaLeague : public CvLuaDynamicInstance<CvLuaLeague, CvLeague>
 {
 public:
-	//! Push CvLeague methods into table t
-	static void CreateFunctable(lua_State* L);
+	//! Registers the Lua functions into kType.
+	static void Register(ScriptingApiCollection::Object& kType);
 
 protected:
 

@@ -26,8 +26,8 @@ class CvLuaMap : public CvLuaStaticInstance<CvLuaMap, CvMap>
 public:
 	//! Returns the static instance.
 	static CvMap* GetStaticInstance();
-	//! Registers member methods with instance.
-	static void CreateFunctable(lua_State* L);
+	//! Registers the Lua functions into kType.
+	static void Register(ScriptingApiCollection::Object& kType);
 
 protected:
 

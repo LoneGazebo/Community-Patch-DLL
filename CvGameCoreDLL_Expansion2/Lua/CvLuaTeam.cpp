@@ -19,13 +19,14 @@
 #pragma warning(disable:4800 ) //forcing value to bool 'true' or 'false'
 
 //Utility macro for registering methods
-#define Method(Name) lua_pushcclosure(L, l##Name, 0); lua_setfield(L, 1, #Name);
+#define Method(Name) kType.registerFunction(#Name, &l##Name);
 
 //------------------------------------------------------------------------------
-void CvLuaTeam::CreateFunctable(lua_State* L)
+void CvLuaTeam::Register(ScriptingApiCollection::Object& kType)
 {
-	lua_createtable(L,0,200);
-	
+	// static
+	Method(GetByID);
+
 	Method(IsNone);
 
 	Method(AddTeam);
@@ -243,12 +244,25 @@ void CvLuaTeam::CreateFunctable(lua_State* L)
 	Method(IsCorporationsEnabled);
 }
 //------------------------------------------------------------------------------
+// static: Team.GetByID(iTeam) - returns the team, or nil if iTeam is out of range
+int CvLuaTeam::lGetByID(lua_State* L)
+{
+	const int iTeam = luaL_checkint(L, 1);
+	if (iTeam < 0 || iTeam >= MAX_TEAMS)
+	{
+		lua_pushnil(L);
+		return 1;
+	}
+	Push(L, &GET_TEAM((TeamTypes)iTeam));
+	return 1;
+}
+//------------------------------------------------------------------------------
 // Lua Methods
 //------------------------------------------------------------------------------
 //bool isNone();
 int CvLuaTeam::lIsNone(lua_State* L)
 {
-	const bool bDoesNotExist = (GetInstance(L, false) == NULL);
+	const bool bDoesNotExist = (GetInstance(L, 1, false) == NULL);
 	lua_pushboolean(L, bDoesNotExist);
 
 	return 1;
@@ -1549,3 +1563,4 @@ int CvLuaTeam::lIsCorporationsEnabled(lua_State *L)
 }
 
 LuaTypes_DefineInstanced( CvTeam, CvLuaTeam );
+REGISTER_SCRIPTING_LIBRARY(Team, CvLuaTeam::RegisterType);

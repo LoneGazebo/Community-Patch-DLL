@@ -16,22 +16,22 @@
 #include "../CvGameCoreDLLPCH.h"
 #include "CvLuaMap.h"
 
-#include "../CvFractal.h"
 #include "../CvMap.h"
 #include "../CvGameCoreUtils.h"
 
 #pragma warning(disable:4800 ) //forcing value to bool 'true' or 'false'
 
-#define Method(func) lua_pushcclosure(L, l##func, 0); lua_setfield(L, 1, #func)
+#define Method(func) kType.registerFunction(#func, &l##func);
+//Registers an iterator; its Aux function is stored once as upvalue 1 of the main function
+#define MethodWithAux(Name) kType.registerFunctionWithAux(#Name, &l##Name, &l##Name##Aux);
 
 //------------------------------------------------------------------------------
 CvMap* CvLuaMap::GetStaticInstance() { return &GC.getMap(); }
 //------------------------------------------------------------------------------
-void CvLuaMap::CreateFunctable(lua_State* L)
+void CvLuaMap::Register(ScriptingApiCollection::Object& kType)
 {
-	lua_createtable(L,0,40);
 	
-	Method(Areas);
+	MethodWithAux(Areas);
 	Method(FindBiggestArea);
 	Method(FindBiggestLandmassID);
 	Method(FindWater);
@@ -73,7 +73,7 @@ void CvLuaMap::CreateFunctable(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaMap::lAreas(lua_State* L)
 {
-	lua_pushcclosure(L, CvLuaMap::lAreasAux, 0);
+	luaEx_pushAux(L);
 	return 1;
 }
 //------------------------------------------------------------------------------
@@ -146,15 +146,15 @@ int CvLuaMap::lGetClimate(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaMap::lGetFractalFlags(lua_State* L)
 {
-	int flags = GC.getMap().getMapFractalFlags();
+	const CvMap& kMap = GC.getMap();
 	lua_createtable(L, 0, 2);
-	if((flags & CvFractal::FRAC_WRAP_X) != 0)
+	if(kMap.isWrapX())
 	{
 		lua_pushboolean(L, TRUE);
 		lua_setfield(L, -2, "FRAC_WRAP_X");
 	}
 
-	if((flags & CvFractal::FRAC_WRAP_Y) != 0)
+	if(kMap.isWrapY())
 	{
 		lua_pushboolean(L, TRUE);
 		lua_setfield(L, -2, "FRAC_WRAP_Y");
@@ -463,3 +463,4 @@ int CvLuaMap::lGetNumTilesOfLandmass(lua_State* L)
 }
 
 LuaTypes_DefineStatic( CvMap, CvLuaMap );
+REGISTER_SCRIPTING_LIBRARY(Map, CvLuaMap::RegisterType);

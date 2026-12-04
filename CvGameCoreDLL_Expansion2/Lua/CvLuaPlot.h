@@ -21,8 +21,8 @@
 class CvLuaPlot : public CvLuaDynamicInstance<CvLuaPlot, CvPlot>
 {
 public:
-	//! Push CvPlot methods into table t
-	static void CreateFunctable(lua_State* L);
+	//! Registers the Lua functions into kType.
+	static void Register(ScriptingApiCollection::Object& kType);
 
 protected:
 

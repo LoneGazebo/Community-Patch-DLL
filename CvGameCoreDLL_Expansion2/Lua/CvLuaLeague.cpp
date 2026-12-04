@@ -13,15 +13,14 @@
 #pragma warning(disable:4800 ) //forcing value to bool 'true' or 'false'
 
 //Utility macro for registering methods
-#define Method(Name) lua_pushcclosure(L, l##Name, 0); lua_setfield(L, 1, #Name)
+#define Method(Name) kType.registerFunction(#Name, &l##Name);
 
 // ================================================================================
 //			CvLuaLeague
 // ================================================================================
 //------------------------------------------------------------------------------
-void CvLuaLeague::CreateFunctable(lua_State* L)
+void CvLuaLeague::Register(ScriptingApiCollection::Object& kType)
 {
-	lua_createtable(L,0,70);
 	
 	Method(IsNone);
 	
@@ -99,7 +98,7 @@ void CvLuaLeague::CreateFunctable(lua_State* L)
 //bool IsNone();
 int CvLuaLeague::lIsNone(lua_State* L)
 {
-	const bool bDoesNotExist = (GetInstance(L, false) == NULL);
+	const bool bDoesNotExist = (GetInstance(L, 1, false) == NULL);
 	lua_pushboolean(L, bDoesNotExist);
 	return 1;
 }
@@ -909,3 +908,4 @@ int CvLuaLeague::lProposalTableHelper(lua_State* L, const int iTop, CvProposal &
 }
 
 LuaTypes_DefineInstanced( CvLeague, CvLuaLeague );
+REGISTER_SCRIPTING_LIBRARY(League, CvLuaLeague::RegisterType);

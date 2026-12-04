@@ -22,29 +22,12 @@
 class CvLuaPlayer : public CvLuaDynamicInstance<CvLuaPlayer, CvPlayerAI>
 {
 public:
-	//! Push CvPlayerAI methods into table t
-	static void CreateFunctable(lua_State* L);
-	//! Push all player instances to Lua
-	static void CustomRegister(lua_State* L) {
-		
-		lua_newtable(L);
-		lua_pushvalue(L, -1);
-		lua_setglobal(L, "Players");
-
-		for(int i = 0; i < MAX_PLAYERS; ++i)
-		{
-			CvPlayerAI* pkPlayer = &(GET_PLAYER((PlayerTypes)i));
-			CvLuaPlayer::Push(L, pkPlayer);
-			lua_rawseti(L, -2, i);
-		}
-		
-		lua_pop(L, 1);
-	}
+	//! Registers the Lua functions into kType.
+	static void Register(ScriptingApiCollection::Object& kType);
 	static void Push(lua_State* L,CvPlayer* inst);
 protected:
+	static int lGetByID(lua_State* L);
 
-	//! Protected Lua call to register all player instances.
-	static int pRegister(lua_State* L);
 
 	static int lInitCity(lua_State* L);
 	static int lAcquireCity(lua_State* L);

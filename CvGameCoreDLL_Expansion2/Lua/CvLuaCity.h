@@ -15,7 +15,7 @@
 class CvLuaCity : public CvLuaDynamicInstance<CvLuaCity, CvCity>
 {
 public:
-	static void CreateFunctable(lua_State* L);
+	static void Register(ScriptingApiCollection::Object& kType);
 
 protected:
 

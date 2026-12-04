@@ -35,13 +35,16 @@
 #include "LintFree.h"
 
 //Utility macro for registering methods
-#define Method(Name) lua_pushcclosure(L, l##Name, 0); lua_setfield(L, 1, #Name);
+#define Method(Name) kType.registerFunction(#Name, &l##Name);
+//Registers an iterator; its Aux function is stored once as upvalue 1 of the main function
+#define MethodWithAux(Name) kType.registerFunctionWithAux(#Name, &l##Name, &l##Name##Aux);
 
 //------------------------------------------------------------------------------
-void CvLuaPlayer::CreateFunctable(lua_State* L)
+void CvLuaPlayer::Register(ScriptingApiCollection::Object& kType)
 {
-	lua_createtable(L,0,1500);
-	
+	// static
+	Method(GetByID);
+
 	Method(InitCity);
 	Method(AcquireCity);
 	Method(CanLiberatePlayer);
@@ -908,13 +911,13 @@ void CvLuaPlayer::CreateFunctable(lua_State* L)
 	Method(GetNumCityNames);
 	Method(GetCityName);
 
-	Method(Cities);
+	MethodWithAux(Cities);
 	Method(GetNumCities);
 	Method(GetCityByID);
 	Method(GetNumPuppetCities);
 
-	Method(Units);
-	Method(UnitsInSquad);
+	MethodWithAux(Units);
+	MethodWithAux(UnitsInSquad);
 	Method(GetNumUnits);
 	Method(GetNumUnitsToSupply);
 	Method(GetNumUnitsOfType);
@@ -1527,6 +1530,19 @@ void CvLuaPlayer::CreateFunctable(lua_State* L)
 	Method(SetEconomicStrategies);
 	Method(GetMilitaryStrategies);
 	Method(SetMilitaryStrategies);
+}
+//------------------------------------------------------------------------------
+// static: Player.GetByID(iPlayer) - returns the player, or nil if iPlayer is out of range
+int CvLuaPlayer::lGetByID(lua_State* L)
+{
+	const int iPlayer = luaL_checkint(L, 1);
+	if (iPlayer < 0 || iPlayer >= MAX_PLAYERS)
+	{
+		lua_pushnil(L);
+		return 1;
+	}
+	Push(L, &GET_PLAYER((PlayerTypes)iPlayer));
+	return 1;
 }
 //------------------------------------------------------------------------------
 static DomainTypes LuaToTradeDomain(lua_State* L, int index)
@@ -10838,38 +10854,27 @@ int CvLuaPlayer::lCitiesAux(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	CvCity* pkCity = NULL;
-
-	int i = -1;
-	lua_pushvalue(L, lua_upvalueindex(1));
-	int t = lua_gettop(L);
-
-	lua_rawgeti(L, t, 1);
-	if(!lua_isnil(L, -1))
+	
+	if( lua_isnoneornil(L,2) )
 	{
-		i = lua_tointeger(L, -1);
+		int why;
+		pkCity = pkPlayer->firstCity(&why);
 	}
-	lua_pop(L, 1);
-
-	pkCity = (i == -1)? pkPlayer->firstCity(&i) : pkPlayer->nextCity(&i);
-
-	lua_pushinteger(L, i);
-	lua_rawseti(L, t, 1);
-
-	if(pkCity)
+	else 
 	{
-		luaEx_pushCity(L, pkCity);
-		return 1;
+		pkCity = luaEx_toCity(L,2,true);//Don't allow NULL
+		pkCity = pkPlayer->nextCity(pkCity);
 	}
 
-	return 0;
+	luaEx_pushCity(L, pkCity);
+	return 1;
 }
 //------------------------------------------------------------------------------
 // Method for iterating through cities (behaves like pairs)
 int CvLuaPlayer::lCities(lua_State* L)
 {
-	lua_createtable(L, 1, 0);
-	lua_pushcclosure(L, lCitiesAux, 1);		/* generator, */
-	lua_pushvalue(L, 1);					/* state (self) */
+	luaEx_pushAux(L);
+	lua_pushvalue(L, 1); //Player
 	return 2;
 }
 //------------------------------------------------------------------------------
@@ -10915,82 +10920,63 @@ int CvLuaPlayer::lUnitsAux(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	CvUnit* pkUnit = NULL;
-
-	lua_pushvalue(L, lua_upvalueindex(1));
-	int t = lua_gettop(L);
-
-	lua_rawgeti(L, t, 1);
-	int i = -1;
-	if(!lua_isnil(L, -1))
+	
+	if( lua_isnoneornil(L,2) )
 	{
-		i = lua_tointeger(L, -1);
+		int why;
+		pkUnit = pkPlayer->firstUnit(&why);
 	}
-	lua_pop(L, 1);
-
-	pkUnit = (i == -1)? pkPlayer->firstUnit(&i) : pkPlayer->nextUnit(&i);
-
-	lua_pushinteger(L, i);
-	lua_rawseti(L, t, 1);
-
-	if(pkUnit)
+	else 
 	{
-		luaEx_pushUnit(L, pkUnit);
-		return 1;
+		pkUnit = luaEx_toUnit(L,2,true);//Don't allow NULL
+		pkUnit = pkPlayer->nextUnit(pkUnit,false);
 	}
 
-	return 0;
+	luaEx_pushUnit(L, pkUnit);
+	return 1;
 }
 //------------------------------------------------------------------------------
 // Method for iterating through units (behaves like pairs)
 int CvLuaPlayer::lUnits(lua_State* L)
 {
-	lua_createtable(L, 1, 0);
-	lua_pushcclosure(L, lUnitsAux, 1);		/* generator, */
-	lua_pushvalue(L, 1);					/* state (self)*/
+	luaEx_pushAux(L);
+	lua_pushvalue(L, 1); //Player
 	return 2;
 }
 //------------------------------------------------------------------------------
 // Method for iterating through units in a squad (behaves like pairs)
 int CvLuaPlayer::lUnitsInSquad(lua_State* L)
 {
-	lua_createtable(L, 1, 0);
-	lua_pushvalue(L, 2);
-	lua_pushcclosure(L, lUnitsInSquadAux, 2);		/* generator, */
-	lua_pushvalue(L, 1);					/* state (self)*/
-	return 2;
+	luaEx_pushAux(L);
+	lua_createtable(L, 3, 0);
+	lua_pushvalue(L, 1);
+	lua_rawseti(L,-2,1);
+	lua_pushvalue(L,2);
+	lua_rawseti(L,-2,2);
+	lua_pushinteger(L,-1);
+	lua_rawseti(L,-2,3);
+	
+	return 2; // Lua: return Aux, { Player, iSquadNumber, -1 } ;
 }
 //------------------------------------------------------------------------------
 // Aux Method used by lUnits.
-int CvLuaPlayer::lUnitsInSquadAux(lua_State* L)
+int CvLuaPlayer::lUnitsInSquadAux(lua_State* L) // aux( {Player,iSquadNumber,iLastUnit}, pLastUnit )
 {
-	CvPlayerAI* pkPlayer = GetInstance(L);
-	CvUnit* pkUnit = NULL;
-
-	int iSquadNumber = lua_tointeger(L, lua_upvalueindex(2));
-
-	lua_pushvalue(L, lua_upvalueindex(1));
-	int t = lua_gettop(L);
-
-	lua_rawgeti(L, t, 1);
-	int i = -1;
-	if (!lua_isnil(L, -1))
-	{
-		i = lua_tointeger(L, -1);
-	}
-	lua_pop(L, 1);
-
-	pkUnit = (i == -1) ? pkPlayer->firstUnitInSquad(&i, iSquadNumber) : pkPlayer->nextUnitInSquad(&i, iSquadNumber);
+	lua_rawgeti(L,1,1);
+	lua_rawgeti(L,1,2);
+	lua_rawgeti(L,1,3);
+	
+	CvPlayerAI* pkPlayer = GetInstance(L,3);
+	int iSquadNumber = lua_tointeger(L,4);
+	int i = lua_tointeger(L,5);
+	
+	CvUnit* pkUnit = (i == -1) ? pkPlayer->firstUnitInSquad(&i, iSquadNumber) : pkPlayer->nextUnitInSquad(&i, iSquadNumber);
 
 	lua_pushinteger(L, i);
-	lua_rawseti(L, t, 1);
+	lua_rawseti(L, 1, 3);
 
-	if (pkUnit)
-	{
-		luaEx_pushUnit(L, pkUnit);
-		return 1;
-	}
-
-	return 0;
+	luaEx_pushUnit(L, pkUnit);
+	return 1;
 }
 //------------------------------------------------------------------------------
 //CvUnit GetUnitByID();
@@ -19820,3 +19806,4 @@ void CvLuaPlayer::Push(lua_State* L, CvPlayer* inst) { CvLuaDynamicInstance<CvLu
 
 LuaTypes_DefineInstanced( CvPlayer, CvLuaPlayer );
 LuaTypes_DefineInstanced( CvPlayerAI, CvLuaPlayer );
+REGISTER_SCRIPTING_LIBRARY(Player, CvLuaPlayer::RegisterType);
