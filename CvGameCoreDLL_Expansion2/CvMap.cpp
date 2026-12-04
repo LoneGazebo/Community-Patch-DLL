@@ -17,7 +17,6 @@
 #include "CvEconomicAI.h"
 #include "CvRandom.h"
 #include "CvGameCoreUtils.h"
-#include "CvFractal.h"
 #include "CvPlot.h"
 #include "CvGameCoreUtils.h"
 #include "CvMap.h"
@@ -1825,25 +1824,6 @@ CvLandmass* CvMap::findBiggestLandmass(bool bWater)
 	}
 
 	return pBestLandmass;
-}
-
-
-//	--------------------------------------------------------------------------------
-int CvMap::getMapFractalFlags()
-{
-	int wrapX = 0;
-	if(isWrapX())
-	{
-		wrapX = (int)CvFractal::FRAC_WRAP_X;
-	}
-
-	int wrapY = 0;
-	if(isWrapY())
-	{
-		wrapY = (int)CvFractal::FRAC_WRAP_Y;
-	}
-
-	return (wrapX | wrapY);
 }
 
 
