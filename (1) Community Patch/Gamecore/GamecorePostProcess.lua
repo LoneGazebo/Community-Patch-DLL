@@ -3,6 +3,21 @@ function do_gamecore_post( core, vpreg )
 	
 	print("POSTPROCESS!") ;
 	
+	for k,v in pairs(core["gamecore-statics"]) do
+		core[k] = v;
+	end
+	for k,v in pairs(core["LuaTypes"]) do
+		core[k] = v;
+	end
+	
+	core.Players = {};
+	core.Teams = {};
+	
+	for i = 0, 63 do
+		core.Players[i] = core.LuaTypes.Player.GetByID(i);
+		core.Teams[i] = core.LuaTypes.Team.GetByID(i);
+	end
+	
 	local iterators = { 
 		__EVER_CREATED = 0;
 		countActiveOrLost = function(tt) return tt.__EVER_CREATED - #tt end;
@@ -39,7 +54,7 @@ function do_gamecore_post( core, vpreg )
 	
 	(function()
 	
-		local mttPlayer = vpreg.Player.__meta ;
+		local mttPlayer = debug.getmetatable(core.Players[0]) ;
 		mttPlayer.__tostring = function(p) return string.format("Player#%u(%s)",p:GetID(),p:GetName()) end ;
 		mttPlayer.__len = function(p) return p:GetID() end ;
 		
