@@ -469,7 +469,7 @@ protected:
 	vector<int> m_vVisibilityScratchpad;
 	vector<int> m_vKnownVisibilityScratchpad;
 
-	uint8* m_pYields;
+	uint16* m_pYields;
 	uint8* m_pPlayerCityRadiusCount;
 	uint8* m_pVisibilityCount;				//actual vis count
 	uint8* m_pVisibilityCountThisTurnMax;	//maximum vis count this turn

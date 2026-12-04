@@ -980,8 +980,8 @@ void CvMap::InitPlots()
 	const int iNumPlayers = MAX_PLAYERS;
 
 	//allocate all the memory we need up front
-	m_pYields = FNEW(uint8[NUM_YIELD_TYPES*iNumPlots], c_eCiv5GameplayDLL, 0);
-	memset(m_pYields, 0, NUM_YIELD_TYPES*iNumPlots*sizeof(uint8));
+	m_pYields = FNEW(uint16[NUM_YIELD_TYPES*iNumPlots], c_eCiv5GameplayDLL, 0);
+	memset(m_pYields, 0, NUM_YIELD_TYPES*iNumPlots*sizeof(uint16));
 	m_pPlayerCityRadiusCount = FNEW(uint8[iNumTeams*iNumPlots], c_eCiv5GameplayDLL, 0);
 	memset(m_pPlayerCityRadiusCount, 0, iNumTeams*iNumPlots*sizeof(uint8));
 	m_pVisibilityCount = FNEW(uint8[iNumTeams*iNumPlots], c_eCiv5GameplayDLL, 0);
@@ -1009,7 +1009,7 @@ void CvMap::InitPlots()
 	m_pIsStrategic = FNEW(bool[iNumTeams*iNumPlots], c_eCiv5GameplayDLL, 0);
 	memset(m_pIsStrategic, 0, iNumTeams*iNumPlots *sizeof(bool));
 
-	uint8* pYields = m_pYields;
+	uint16* pYields = m_pYields;
 	uint8* pPlayerCityRadiusCount = m_pPlayerCityRadiusCount;
 	uint8* pVisibilityCount = m_pVisibilityCount;
 	uint8* pVisibilityCountThisTurnMax = m_pVisibilityCountThisTurnMax;

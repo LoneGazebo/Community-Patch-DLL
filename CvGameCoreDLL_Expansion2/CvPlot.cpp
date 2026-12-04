@@ -11466,12 +11466,13 @@ void CvPlot::updateYieldFast(CvCity* pWorkingCity, const CvReligion* pMajorityRe
 		if (eYield > YIELD_CULTURE_LOCAL && !MOD_BALANCE_CORE_JFD)
 			continue;
 
-		int iNewYield = calculateYieldFast(eYield,false,pWorkingCity,pMajorityReligion,pSecondaryPantheon,pPlayerPantheon);
+		// Keep the yield within what m_aiYield holds, so the change given to the city below is the change in the stored yield
+		int iNewYield = range(calculateYieldFast(eYield,false,pWorkingCity,pMajorityReligion,pSecondaryPantheon,pPlayerPantheon), 0, USHRT_MAX);
 
 		if(getYield(eYield) != iNewYield)
 		{
 			int iOldYield = getYield(eYield);
-			m_aiYield[iI] = max(0, iNewYield);
+			m_aiYield[iI] = static_cast<uint16>(iNewYield);
 
 			if(pWorkingCity != NULL && pWorkingCity->GetCityCitizens()->IsWorkingPlot(this))
 			{

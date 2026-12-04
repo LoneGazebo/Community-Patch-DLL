@@ -890,7 +890,7 @@ protected:
 
 	//external memory allocated by CvMap
 	friend class CvMap;
-	uint8* m_aiYield;
+	uint16* m_aiYield;
 	uint8* m_aiPlayerCityRadiusCount;
 	uint8* m_aiVisibilityCount;
 	uint8* m_aiVisibilityCountThisTurnMax;
