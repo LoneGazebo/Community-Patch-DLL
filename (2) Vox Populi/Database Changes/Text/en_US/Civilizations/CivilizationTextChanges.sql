@@ -60,7 +60,7 @@ SET Text = '+50% rewards from [COLOR_POSITIVE_TEXT]Quests[ENDCOLOR]. May arrange
 WHERE Tag = 'TXT_KEY_TRAIT_ANNEX_CITY_STATE';
 
 UPDATE Language_en_US
-SET Text = 'The {TXT_KEY_UNIT_AUSTRIAN_HUSSAR} is the Austrian unique unit, replacing the {TXT_KEY_UNIT_CUIRASSIER}. It is faster, can see further, and can ignore Zone of Control. It also has a slight attack bonus.'
+SET Text = 'The Hussar has bonus movement and ignores Zone of Control, thanks to the [COLOR_POSITIVE_TEXT]Lightning Warfare[ENDCOLOR] Promotion. This makes it an incredible flanking unit as it can reach just about any empty tile adjacent to an Enemy Unit and still retreat. Look to pair them with Mounted Units that have bonus flanking damage from Promotions.'
 WHERE Tag = 'TXT_KEY_UNIT_AUSTRIAN_HUSSAR_STRATEGY';
 
 --------------------

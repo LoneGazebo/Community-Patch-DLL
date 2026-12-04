@@ -160,7 +160,7 @@
 			<Text>The Standschützen were originally rifle guilds and companies that had been formed in the 15th and 16th centuries within the Austrian county of Tyrol. A Standschütze was an enrolled member of a Schützenstand ("shooting club"), which automatically committed him to the voluntary military protection of the state of Tyrol and Vorarlberg. In effect this made Standschützen a Tyrolean local militia and home guard.[NEWLINE][NEWLINE]The Standschützen were periodically called upon to defend their homeland from rebellions and invasions, but their actions in World War I were particularly distinguished. Italy entered late into the war against Austria and opened a new front through the Alpine passes of Tyrol. The Austrians had already committed battalions of Tyrolean recruits elsewhere upon the war's initial outbreak, so the Standschützen consisting of young, elderly, and injured men were called upon to defend their province with little notice or material support. Despite this, the Standschützen fought valiantly in defense of their homes and repulsed the Italians for weeks until regular troops could arrive. It is without a doubt that the actions of the Standschützen saved Autria a devastating loss against a fresh invasion by an opportunistic foe.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_SCHUTZENSTAND_STRATEGY">
-			<Text></Text>
+			<Text>The Schutzenstand provides a Combat Strength bonus for each active Marriage, synergizing with Austria's Unique Ability. It also benefits Gunpowder units by providing bonus starting Experience and a production bonus when producing them which synergizes with the Grenzer.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_BALLHAUSPLATZ">
@@ -173,7 +173,7 @@
 			<Text>Ballhausplatz is a square in central Vienna containing the building (with the address Ballhausplatz 2) that for over two hundred years has been the official residence of the most senior Austrian Cabinet Minister, the State Chancellor, today the Chancellor of Austria (Prime Minister). As a result, Ballhausplatz is often used as shorthand for the Austrian Federal Chancellery. Until 1918 the Foreign Ministry of Austria-Hungary was also housed here. Similar to Downing Street or the Hotel Matignon, the word Ballhausplatz (or Ballplatz for short) is a synecdoche for the seat of power.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_BALLHAUSPLATZ_STRATEGY">
-			<Text></Text>
+			<Text>The Ballhausplatz synergizes with Austria's Unique Ability by providing an increase in [ICON_GREAT_PEOPLE] Great Person rate per active [ICON_RES_MARRIAGE] Marriage. This usually means you want to build it in your Capital or whatever city is generating the most [ICON_GREAT_PEOPLE] Great People Points. It also provides a bonus to all Chanceries which should be prioritized in all Cities.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_GRENZER">
@@ -186,7 +186,7 @@
 			<Text>The Habsburgs' military frontier were composed of a diverse array of client duchies, soldier-settlers, and refugees. These border-men, or Grenzers, developed a fearsome reputation for vigilance, tenacity, and fieldcraft after generations defending their lands from Ottoman raids. When the Muslim threat subsided in the 18th century, the Grenzers became a mainstay of Austro-Hungarian forces in their European conflicts, distinguishing themselves as flexible and reliable infantry in the Napoleonic Wars.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GRENZER_STRATEGY">
-			<Text></Text>
+			<Text>The Grenzer has the [COLOR_POSITIVE_TEXT]Frontiersman[ENDCOLOR] Promotion providing it a large combat bonus when on border tiles so try to position them there as much as possible. They also have [COLOR_POSITIVE_TEXT]Ignore Terrain Cost[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Can Move After Attacking[ENDCOLOR] giving them a lot of flexibility in rough terrain and allowing for potentially 2 rows of Grenzers to attack in a turn by attacking then retreating, a bit like Mounted Units.</Text>
 		</Row>
 
 		<!-- Aztec -->
