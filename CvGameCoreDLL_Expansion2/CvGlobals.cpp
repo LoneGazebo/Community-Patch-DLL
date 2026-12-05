@@ -3250,7 +3250,7 @@ LONG WINAPI CustomFilter(EXCEPTION_POINTERS* ExceptionInfo)
 	if (bFromDLL)
 	{
 		szBaseMsg = ""
-			"The game has crashed due to a code error in the gamecore dll. Please report the issue at https://github.com/LoneGazebo/Community-Patch-DLL/issues so it can be fixed.\n"
+			"The game has crashed due to a code error in the gamecore dll. Please report the issue at https://github.com/VoxPopuliTeam/Vox-Populi/issues so it can be fixed.\n"
 			"\n"
 			"Please provide the VP version number, the list of other mods in use, the minidump if one was created, crashes.log, CvAssert.log if present, and a screenshot of this message. If possible, attach a savegame from immediately before the crash.\n"
 			"Minidumps, crashes.log and CvAssert.log are located in %s\n"
@@ -3260,7 +3260,7 @@ LONG WINAPI CustomFilter(EXCEPTION_POINTERS* ExceptionInfo)
 	else
 	{
 		szBaseMsg = ""
-			"The game has crashed for an unknown reason. If you see this popup repeatedly please create a report at https://github.com/LoneGazebo/Community-Patch-DLL/issues.\n"
+			"The game has crashed for an unknown reason. If you see this popup repeatedly please create a report at https://github.com/VoxPopuliTeam/Vox-Populi/issues.\n"
 			"\n"
 			"When creating a report, please provide the VP version number, the list of other mods in use, any minidumps created, crashes.log, CvAssert.log if present, and a screenshot of this message. If possible, attach a savegame from immediately before the crash.\n"
 			"Minidumps, crashes.log and CvAssert.log are located in %s\n"
