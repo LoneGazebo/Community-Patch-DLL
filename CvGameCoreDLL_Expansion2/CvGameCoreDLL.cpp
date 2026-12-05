@@ -51,6 +51,7 @@ BOOL APIENTRY DllMain(HANDLE hModule,
 		LuaSupport::NotifyDllUnload(lpReserved != NULL); // non-NULL: the process is exiting
 		CvDllGameContext::DestroySingleton();
 		GC.setDLLIFace(NULL);
+		CloseLogsArchive(); // after the DLL's last log lines
 		break;
 	}
 
