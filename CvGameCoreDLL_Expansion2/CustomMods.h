@@ -1239,7 +1239,7 @@ const char* ShortenFilePath(const char* szFile);
 // Pairs of event names and (optional) parameter types
 //    iii means three int params
 //    ibi means an int, then a bool, then a final int
-//    s means a string (char*) and is only allowed as the last parameter
+//    s means a string (char*)
 #define GAMEEVENT_AiOverrideChooseNextTech		"AiOverrideChooseNextTech",		"ib"
 #define GAMEEVENT_AreaCanHaveAnyResource		"AreaCanHaveAnyResource",		"ii"
 #define GAMEEVENT_BarbariansCanFoundCamp		"BarbariansCanFoundCamp",		"ii"
@@ -1295,7 +1295,7 @@ const char* ShortenFilePath(const char* szFile);
 #define GAMEEVENT_EspionageResult				"EspionageResult",				"iiiii"
 #define GAMEEVENT_ElectionResultSuccess			"ElectionResultSuccess",		"iiiii"
 #define GAMEEVENT_ElectionResultFailure			"ElectionResultFailure",		"iiiii"
-#define GAMEEVENT_EspionageNotificationData		"EspionageNotificationData",	"iiiiiiiibiibi"
+#define GAMEEVENT_EspionageNotificationData		"EspionageNotificationData",	"iiiiiii"
 #define GAMEEVENT_EspionageState				"EspionageState",				"iiiii"
 #define GAMEEVENT_GetDiploModifier				"GetDiploModifier",				"iii"
 #define GAMEEVENT_GetBombardRange				"GetBombardRange",				"ii"
@@ -1450,7 +1450,7 @@ const char* ShortenFilePath(const char* szFile);
 #define GAMEEVENT_EventUnitCreated			"EventUnitCreated", "iii"
 #define GAMEEVENT_CityFlipped				"CityFlipped", "iii"
 #define GAMEEVENT_CityFlipChance			"CityFlipChance", "ii"
-#define GAMEEVENT_CityFlipRecipientChance	"CityFlipChance", "iii"
+#define GAMEEVENT_CityFlipRecipientChance	"CityFlipRecipientChance", "iii"
 #define GAMEEVENT_PlayerAnarchy				"PlayerAnarchyBegins", "iii"
 
 // Serialization wrappers

@@ -191,25 +191,25 @@ public:
 	fraction GetYieldPerXAdjacentTerrain(YieldTypes eYield, TerrainTypes eTerrain) const;
 	bool IsYieldPerXAdjacentTerrain(YieldTypes eYield = NO_YIELD) const;
 	int GetAdjacentResourceYieldChanges(int i, int j) const;
-	int* GetAdjacentResourceYieldChangesArray (int i);
+	const int* GetAdjacentResourceYieldChangesArray (int i);
 	int GetAdjacentTerrainYieldChanges(int i, int j) const;
-	int* GetAdjacentTerrainYieldChangesArray(int i);
+	const int* GetAdjacentTerrainYieldChangesArray(int i);
 	int GetAdjacentFeatureYieldChanges(int i, int j) const;
-	int* GetAdjacentFeatureYieldChangesArray(int i);
+	const int* GetAdjacentFeatureYieldChangesArray(int i);
 
 	int GetFeatureYieldChanges(int i, int j) const;
-	int* GetFeatureYieldChangesArray(int i);
+	const int* GetFeatureYieldChangesArray(int i);
 
 	int GetTechYieldChanges(int i, int j) const;
-	int* GetTechYieldChangesArray(int i);
+	const int* GetTechYieldChangesArray(int i);
 	int GetTechNoFreshWaterYieldChanges(int i, int j) const;
-	int* GetTechNoFreshWaterYieldChangesArray(int i);
+	const int* GetTechNoFreshWaterYieldChangesArray(int i);
 	int GetTechFreshWaterYieldChanges(int i, int j) const;
-	int* GetTechFreshWaterYieldChangesArray(int i);
+	const int* GetTechFreshWaterYieldChangesArray(int i);
 	int GetRouteYieldChanges(int i, int j) const;
-	int* GetRouteYieldChangesArray(int i);				// For Moose - CvWidgetData XXX
+	const int* GetRouteYieldChangesArray(int i);				// For Moose - CvWidgetData XXX
 	int GetAccomplishmentYieldChanges(int i, int j) const;
-	int* GetAccomplishmentYieldChangesArray(int i);
+	const int* GetAccomplishmentYieldChangesArray(int i);
 
 	int  GetImprovementResourceYield(int i, int j) const;
 	bool IsImprovementResourceMakesValid(int i) const;
@@ -354,16 +354,16 @@ protected:
 	bool* m_pbImprovementMakesValid;
 	map<YieldTypes, map<ImprovementTypes, fraction>> m_YieldPerXAdjacentImprovement;
 	map<YieldTypes, map<TerrainTypes, fraction>> m_YieldPerXAdjacentTerrain;
-	int** m_ppiAdjacentTerrainYieldChanges;
-	int** m_ppiAdjacentResourceYieldChanges;
-	int** m_ppiAdjacentFeatureYieldChanges;
-	int** m_ppiFeatureYieldChanges;
+	Lazy2DArray m_ppiAdjacentTerrainYieldChanges;
+	Lazy2DArray m_ppiAdjacentResourceYieldChanges;
+	Lazy2DArray m_ppiAdjacentFeatureYieldChanges;
+	Lazy2DArray m_ppiFeatureYieldChanges;
 
-	int** m_ppiTechYieldChanges;
-	int** m_ppiTechNoFreshWaterYieldChanges;
-	int** m_ppiTechFreshWaterYieldChanges;
-	int** m_ppiRouteYieldChanges;
-	int** m_ppiAccomplishmentYieldChanges;
+	Lazy2DArray m_ppiTechYieldChanges;
+	Lazy2DArray m_ppiTechNoFreshWaterYieldChanges;
+	Lazy2DArray m_ppiTechFreshWaterYieldChanges;
+	Lazy2DArray m_ppiRouteYieldChanges;
+	Lazy2DArray m_ppiAccomplishmentYieldChanges;
 
 	CvImprovementResourceInfo* m_paImprovementResource;
 

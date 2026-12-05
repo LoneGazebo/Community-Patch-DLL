@@ -115,7 +115,7 @@ body:
 
         You MUST have enabled logging BEFORE experiencing the issue or your logs will be useless.
 
-        See https://github.com/LoneGazebo/Community-Patch-DLL/blob/master/DEVELOPMENT.md#to-enable-logging-for-bug-reports
+        See https://github.com/VoxPopuliTeam/Vox-Populi/blob/master/DEVELOPMENT.md#to-enable-logging-for-bug-reports
       placeholder: Zip your Logs folder and drag and drop it here, or provide a link
     validations:
       required: false

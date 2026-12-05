@@ -160,7 +160,7 @@ private:
 	int* m_piPrereqOrTechs;
 	int* m_piPrereqAndTechs;
 	bool* m_pabFreePromotion;
-	int** m_ppiTechYieldChanges;
+	Lazy2DArray m_ppiTechYieldChanges;
 	int m_iHappiness;
 	bool m_bCorporationsEnabled;
 	int m_iEurekaPerMillion;
