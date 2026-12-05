@@ -240,7 +240,7 @@
 			<Text>The Babylonians were descended from semi-nomadic Amorite and Akkadian tribes from upper Mesopotamia. With the collapse of the Sumerian and Akkadian kingdoms, these Amorite tribes poured into Mesopotamia unopposed and established new dynasties. While in many respects these conquerors assimilated into Sumerian culture, their armies retained the toughness of their nomadic roots.[NEWLINE][NEWLINE]The Sabum Kibitum were the heavy troops of the Babylonians and one of the earliest examples of career soldiers in history. Assembled from the royal guard and city residents, Sabum Kibitum were armed with long and short spears, javelins and bows to form a disciplined and flexible fighting force.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_SABUM_KIBITUM_STRATEGY">
-			<Text></Text>
+			<Text>The Sabum Kibitum starts with the [COLOR_POSITIVE_TEXT]Spear Wall[ENDCOLOR] Promotion, which deals Damage to adjacent Enemy Units every turn, and even more if this Unit is Fortified. Position them aggressively to force enemies to either take passive Damage or retreat.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_ETEMENANKI">
@@ -253,7 +253,7 @@
 			<Text>Etemenanki was the Ziggurat of Marduk, god of storms and head of the Babylonian pantheon. Ziggurats were religious temples erected in Mesopotamian cities as the literal homes for the city's patron god. It was believed that the gods originally lived in the high mountains, so Ziggurats took the form of artificial mountains inside the city to make their resident god feel more comfortable.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_ETEMENANKI_STRATEGY">
-			<Text></Text>
+			<Text>The Etemenanki generates [ICON_FOOD] Food and [ICON_RESEARCH] Science when purchasing/investing with [ICON_GOLD] Gold in any City. This makes [ICON_GOLD] Gold more valuable for Babylon and synergizes with their Unique Ability where investing [ICON_GOLD] Gold in Buildings further reduces their [ICON_PRODUCTION] Production cost. Note that the [ICON_FOOD] Food goes to the City where this is built regardless of where the [ICON_GOLD] Gold is spent, so make sure you build it in a City with the best tiles or the most Specialist slots, usually the [ICON_CAPITAL] Capital.[NEWLINE][NEWLINE]It also provides bonus yields for Monuments and Shrines in all Cities, which are already prioritized buildings. Babylon should expand aggressively early game to make use of this.</Text>
 		</Row>
 
 		<!-- Brazil -->
