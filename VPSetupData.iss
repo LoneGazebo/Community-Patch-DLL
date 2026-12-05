@@ -154,18 +154,70 @@ begin
   SetPreviousData(PreviousDataKey, 'CIVDir', CIVDirPage.Values[0]);
 end;
  *)
+function IsCIVDir(Dir: String): Boolean;
+begin
+  Result := (Dir <> '') and DirExists(AddBackslash(Dir) + 'Assets\DLC');
+end;
+
+function FindCIVDirInSteamLibraries(): String;
+var
+  SteamDir, Line, Dir: String;
+  Lines: TArrayOfString;
+  I: Integer;
+begin
+  // Steam lists its library folders in steamapps\libraryfolders.vdf, one "path" line each
+  Result := '';
+  if not RegQueryStringValue(HKCU, 'SOFTWARE\Valve\Steam', 'SteamPath', SteamDir) then
+    if not RegQueryStringValue(HKLM32, 'SOFTWARE\Valve\Steam', 'InstallPath', SteamDir) then
+      Exit;
+  StringChangeEx(SteamDir, '/', '\', True);
+  if not LoadStringsFromFile(AddBackslash(SteamDir) + 'steamapps\libraryfolders.vdf', Lines) then
+    Exit;
+  for I := 0 to GetArrayLength(Lines) - 1 do
+  begin
+    Line := Trim(Lines[I]);
+    if CompareText(Copy(Line, 1, 6), '"path"') = 0 then
+    begin
+      Line := Trim(Copy(Line, 7, Length(Line)));
+      if (Length(Line) > 2) and (Line[1] = '"') and (Line[Length(Line)] = '"') then
+      begin
+        Dir := Copy(Line, 2, Length(Line) - 2);
+        StringChangeEx(Dir, '\\', '\', True);
+        Dir := AddBackslash(Dir) + 'steamapps\common\Sid Meier''s Civilization V';
+        if IsCIVDir(Dir) then
+        begin
+          Result := Dir;
+          Exit;
+        end;
+      end;
+    end;
+  end;
+end;
+
+function FindCIVDir(): String;
+var
+  Dir: String;
+begin
+  // The folder the game last ran from, then the default Steam folder, then the other Steam library folders
+  if RegQueryStringValue(HKCU, 'SOFTWARE\Firaxis\Civilization5', 'LastKnownPath', Dir) and IsCIVDir(Dir) then
+    Result := RemoveBackslashUnlessRoot(Dir)
+  else if IsCIVDir(ExpandConstant('{commonpf32}\Steam\steamapps\common\Sid Meier''s Civilization V')) then
+    Result := ExpandConstant('{commonpf32}\Steam\steamapps\common\Sid Meier''s Civilization V')
+  else
+    Result := FindCIVDirInSteamLibraries();
+end;
+
 function NextButtonClick(CurPageID: Integer): Boolean;
 var
   MissingFolders: TStringList;
   BaseDir: string;
 begin
-  // Set default folder if empty. Don't select a default folder if the game isn't installed in the default location
+  // Set default folder if empty. Leave it empty if no Civilization V folder is found
   if CIVDirPage.Values[0] = '' then
-    if DirExists(ExpandConstant('{commonpf}\Steam\steamapps\common\Sid Meier''s Civilization V\Assets\DLC')) then
-      CIVDirPage.Values[0] := ExpandConstant('{reg:HKCU\SOFTWARE\Firaxis\Civilization5,LastKnownPath|{commonpf}\Steam\steamapps\common\Sid Meier''s Civilization V}');
+    CIVDirPage.Values[0] := FindCIVDir();
   Result := not (CurPageID = CIVDirPage.ID) or DirExists(CIVDirPage.Values[0] + '\Assets\DLC');
   if Result = False then
-    MsgBox('You did not provide the correct path to the Civ 5 folder. To locate the folder, right-click on Civilization V in Steam and select "Show local files".', mbInformation, MB_OK)
+    SuppressibleMsgBox('You did not provide the correct path to the Civ 5 folder. To locate the folder, right-click on Civilization V in Steam and select "Show local files".', mbInformation, MB_OK, IDOK)
   else if CurPageID = CIVDirPage.ID then
   begin
     // check if all required DLC are installed
@@ -195,7 +247,7 @@ begin
 
     if MissingFolders.Count > 0 then
     begin
-      MsgBox('You don''t have all required DLCs installed. The following DLC are missing:' + #13#10 + #13#10 + MissingFolders.Text + #13#10 + #13#10 + 'Vox Populi can''t be installed if DLCs are missing.', mbInformation, MB_OK);
+      SuppressibleMsgBox('You don''t have all required DLCs installed. The following DLC are missing:' + #13#10 + #13#10 + MissingFolders.Text + #13#10 + #13#10 + 'Vox Populi can''t be installed if DLCs are missing.', mbInformation, MB_OK, IDOK);
       Result := False;
     end
     else
