@@ -25,6 +25,38 @@
 #pragma warning( disable: 4251 )		// needs to have dll-interface to be used by clients of class
 #pragma warning( disable: 4127 )
 
+//------------------------------------------------------------------------------
+// A [rows][columns] table of a database entry, filled by CacheResults and read like an
+// int** (table[i][j]). Most of these tables stay all zero, so CvDatabaseUtility::Initialize2DArray
+// points a table at a zero table shared by every table of its shape; the first non-zero Set
+// gives it its own copy (laid out as by Initialize2DArray), which the destructor frees.
+// Defined in CvDatabaseUtility.cpp.
+//------------------------------------------------------------------------------
+class Lazy2DArray
+{
+public:
+	Lazy2DArray() : m_ppArray(NULL), m_ppOwnArray(NULL), m_iCount1(0), m_iCount2(0) {}
+	~Lazy2DArray();
+
+	void Init(size_t iCount1, size_t iCount2);
+	void Set(int i, int j, int iValue);
+	void Add(int i, int j, int iValue);
+	operator const int* const*() const { return m_ppArray; }
+
+	//! Frees the shared zero tables; call once no table is read any more
+	static void FreeZeroTables();
+
+private:
+	// Not copyable: each table frees its own copy (declared, never defined)
+	Lazy2DArray(const Lazy2DArray&);
+	Lazy2DArray& operator=(const Lazy2DArray&);
+
+	const int* const* m_ppArray;
+	int** m_ppOwnArray; // NULL while m_ppArray is the shared zero table
+	size_t m_iCount1;
+	size_t m_iCount2;
+};
+
 struct ResourceMonopolyCombatModifier
 {
 	int m_iDomain;
@@ -2070,7 +2102,7 @@ protected:
 	int* m_piHillsYieldChange;
 	int* m_piCoastalLandYieldChange;
 	int* m_piFreshWaterChange;
-	int** m_ppiTechYieldChanges;
+	Lazy2DArray m_ppiTechYieldChanges;
 	int* m_piEraYieldChange;
 	int* m_pi3DAudioScriptFootstepIndex;
 	bool* m_pbTerrain;
@@ -2212,7 +2244,7 @@ protected:
 	int* m_piHillsYieldChange;
 	int* m_piCoastalLandYieldChange;
 	int* m_piFreshWaterChange;
-	int** m_ppiTechYieldChanges;
+	Lazy2DArray m_ppiTechYieldChanges;
 	int* m_pi3DAudioScriptFootstepIndex;
 
 	CvString m_strEffectTypeTag;		// Effect type for effect macros
@@ -3231,15 +3263,15 @@ protected:
 	int m_iRandomBarbs;
 	int* m_piNumFreeUnits;
 	int* m_piNumFreeSpecificUnits;
-	int** m_ppiBuildingClassYield;
-	int** m_ppiBuildingClassYieldModifier;
+	Lazy2DArray m_ppiBuildingClassYield;
+	Lazy2DArray m_ppiBuildingClassYieldModifier;
 	int m_iPlayerHappiness;
 	int m_iCityHappinessGlobal;
-	int** m_ppiTerrainYield;
-	int** m_ppiFeatureYield;
-	int** m_ppiImprovementYield;
-	int** m_ppiResourceYield;
-	int** m_ppiSpecialistYield;
+	Lazy2DArray m_ppiTerrainYield;
+	Lazy2DArray m_ppiFeatureYield;
+	Lazy2DArray m_ppiImprovementYield;
+	Lazy2DArray m_ppiResourceYield;
+	Lazy2DArray m_ppiSpecialistYield;
 	int m_iBasicNeedsMedianModifierGlobal;
 	int m_iGoldMedianModifierGlobal;
 	int m_iScienceMedianModifierGlobal;
@@ -3742,13 +3774,13 @@ protected:
 	CvString m_strEventChoiceSoundEffect;
 	int* m_piCityYield;
 	int* m_piCityYieldModifier;
-	int** m_ppiBuildingClassYield;
-	int** m_ppiBuildingClassYieldModifier;
-	int** m_ppiTerrainYield;
-	int** m_ppiFeatureYield;
-	int ** m_ppiSpecialistYield;
-	int** m_ppiImprovementYield;
-	int** m_ppiResourceYield;
+	Lazy2DArray m_ppiBuildingClassYield;
+	Lazy2DArray m_ppiBuildingClassYieldModifier;
+	Lazy2DArray m_ppiTerrainYield;
+	Lazy2DArray m_ppiFeatureYield;
+	Lazy2DArray m_ppiSpecialistYield;
+	Lazy2DArray m_ppiImprovementYield;
+	Lazy2DArray m_ppiResourceYield;
 	bool* m_pbParentEventIDs;
 	int m_iCityWideDestructionChance;
 	int m_iCityStrategicResourcePillage;

@@ -715,6 +715,18 @@ void CvGame::InitPlayers()
 					}
 				}
 
+				// With more major slots than civilizations (MOD_GLOBAL_MAX_MAJOR_CIVS above the number of civilizations) every civilization
+				// can be in use. This slot only observes, so take the civilization and leader of another major slot
+				for (int iJ = 0; iJ < MAX_MAJOR_CIVS && eAssignedCiv == NO_CIVILIZATION; iJ++)
+				{
+					const PlayerTypes eOtherPlayer = static_cast<PlayerTypes>(iJ);
+					if (iJ != iI && CvPreGame::civilization(eOtherPlayer) != NO_CIVILIZATION && CvPreGame::leaderHead(eOtherPlayer) != NO_LEADER)
+					{
+						eAssignedCiv = CvPreGame::civilization(eOtherPlayer);
+						eAssignedLeader = CvPreGame::leaderHead(eOtherPlayer);
+					}
+				}
+
 				if (eAssignedCiv != NO_CIVILIZATION && eAssignedLeader != NO_LEADER)
 				{
 					CvPreGame::setCivilization(eLoopPlayer, eAssignedCiv);
@@ -815,7 +827,8 @@ void CvGame::InitPlayers()
 			CvPreGame::setLeaderHead(eLoopPlayer, eBarbLeader);
 			CvPreGame::setMinorCiv(eLoopPlayer, true);
 			MinorCivTypes minorCivType = CvPreGame::minorCivType(eLoopPlayer);
-			CvMinorCivInfo* pkCityState = GC.getMinorCivInfo(minorCivType);
+			// Check the type before the lookup: getMinorCivInfo stops the game on an invalid type, and the fallback below would never run
+			CvMinorCivInfo* pkCityState = (minorCivType > NO_MINORCIV && minorCivType < GC.getNumMinorCivInfos()) ? GC.getMinorCivInfo(minorCivType) : NULL;
 
 			// No valid City-State specified in pregame. Default to the first valid index and close the slot.
 			if (minorCivType == NO_MINORCIV || !pkCityState)

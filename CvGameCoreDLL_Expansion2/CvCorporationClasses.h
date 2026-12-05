@@ -39,12 +39,12 @@ public:
 	int GetTradeRouteCityMod(int i) const;
 
 	int GetResourceYieldChange(int i, int j) const;
-	int* GetResourceYieldChangeArray(int i) const;
+	const int* GetResourceYieldChangeArray(int i) const;
 
 	int GetBuildingClassYieldChange(int i, int j) const;
 
 	int GetSpecialistYieldChange(int i, int j) const;
-	int* GetSpecialistYieldChangeArray(int i) const;
+	const int* GetSpecialistYieldChangeArray(int i) const;
 
 	CvString GetOfficeBenefitHelper() const;
 	CvString GetTradeRouteBenefitHelper() const;
@@ -74,9 +74,9 @@ protected:
 	int* m_piTradeRouteMod;
 	int* m_piTradeRouteCityMod;
 
-	int** m_ppiBuildingClassYieldChanges;
-	int** m_ppaiSpecialistYieldChange;
-	int** m_ppaiResourceYieldChange;
+	Lazy2DArray m_ppiBuildingClassYieldChanges;
+	Lazy2DArray m_ppaiSpecialistYieldChange;
+	Lazy2DArray m_ppaiResourceYieldChange;
 
 	CvString m_strOfficeBenefitHelper;
 

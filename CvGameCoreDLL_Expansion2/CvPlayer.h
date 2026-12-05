@@ -398,6 +398,7 @@ public:
 	void disband(CvCity* pCity);
 
 	bool canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit);
+	bool IsGoodyTechAllowed(TechTypes eTech);
 	void receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit);
 	void doGoody(CvPlot* pPlot, CvUnit* pUnit);
 
