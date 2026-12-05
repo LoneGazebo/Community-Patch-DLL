@@ -135,7 +135,7 @@ SET Text = '+100 [ICON_GOLD] Gold and +25 [ICON_RESEARCH] Science when your all-
 WHERE Tag = 'TXT_KEY_TRAIT_PHOENICIAN_HERITAGE';
 
 UPDATE Language_en_US
-SET Text = 'The Quinquereme has arguably the strongest Promotions that ships of Classical or Medieval era can get, with Pincer. Make sure to surround enemy ships as much as possible to exploit your enhanced flanking bonus. It should be easy thanks to ingnoring Zone of Control. Combined with higher combat strength and +25% bonus when attacking, enemy ships should not be a challenge. Likewise, attacking Cities, especially before they build a Castle, is incentivized thanks to +50% bonus when attacking them. It is recommended to aim for the Boarding Party Promotion line, to reach Blitz Promotion as it allows moving after attack and hence attacking a City with many ships in a single turn. Alternatively, picking Hull promotions leading to Vanguard is also a good choice.'
+SET Text = 'The Quinquereme has arguably the strongest Promotion that ships of Classical or Medieval era can get, with Pincer. Make sure to surround enemy ships as much as possible to exploit your enhanced flanking bonus which should be easier thanks to ignoring Zone of Control. Attacking Cities, especially before they have built a Castle, is incentivized thanks to bonus Combat Strength when attacking them.'
 WHERE Tag = 'TXT_KEY_UNIT_CARTHAGINIAN_QUINQUEREME_STRATEGY';
 
 UPDATE Language_en_US
@@ -143,7 +143,7 @@ SET Text = 'Atlas Elephant'
 WHERE Tag = 'TXT_KEY_UNIT_CARTHAGINIAN_FOREST_ELEPHANT';
 
 UPDATE Language_en_US
-SET Text = 'Atlas Elephant should be the main force of your early army, because it''s as strong as Swordsman, but is available earlier, requires no strategic resources and is faster. It is one of the strongest Ancient/Classical Era units, and since it''s available at Trade, you can delay researching military technologies in favor of Trade, Writing, and Sailing to focus on economic development of your Cities. The ability to cross Mountains allows for creative surprise attacks, so try to fight near Mountain chains if they exist on your map. As this ability and the +20 HP bonus stays on upgrade, you can maintain a strong mounted army into the later stages of the game. However, you should claim many Horse Resources in advance, to be able to upgrade them into Knights and Lancers.'
+SET Text = 'Atlas Elephant should be the main force of your early army as it has high Combat Strength, requires no strategic resources, and is faster than Melee Units. It is one of the strongest Ancient/Classical Era units, and since it''s available at Trade, you can delay researching military technologies in favor of Trade, Writing, and Sailing to focus on economic development of your Cities.[NEWLINE][NEWLINE]The ability to cross Mountains allows for creative surprise attacks, so try to fight near Mountain chains if possible. As this ability and the bonus HP stays on upgrade, you can maintain a strong mounted army into the later stages of the game. However, you should look to acquire many [ICON_RES_HORSE] Horse Resources in advance, to be able to upgrade them into Knights and Lancers.'
 WHERE Tag = 'TXT_KEY_UNIT_CARTHAGINIAN_FOREST_ELEPHANT_STRATEGY';
 
 UPDATE Language_en_US
