@@ -24,11 +24,14 @@ void CustomMods::parseVariableArgs(CvLuaArgsHandle &args, const char* p, va_list
 		} else if (*it == 'i') {
 			// Handle integer arguments.
 			args->Push(va_arg(vl, int));
-		} else {
-			// Assume it's a string argument.
-			char* s = va_arg(vl, char*);
+		} else if (*it == 's') {
+			// Handle string arguments.
+			const char* s = va_arg(vl, const char*);
 			args->Push(s, strlen(s));
-			break; // Exit after processing the first string argument.
+		} else {
+			// The size of an unknown argument type is not known, so the arguments after it cannot be read.
+			ASSERT(false, "Unknown argument type in a game event's parameter types");
+			break;
 		}
 	}
 }
