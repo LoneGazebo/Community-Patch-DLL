@@ -1623,6 +1623,8 @@ public:
 	bool isRepair() const;
 	bool IsRemoveRoute() const;
 	bool IsWater() const;
+	bool IsLakeOnly() const;
+	bool IsSeaOnly() const;
 	bool IsCanBeEmbarked() const;
 
 	// Arrays
@@ -1657,6 +1659,8 @@ protected:
 	bool m_bRepair;
 	bool m_bRemoveRoute;
 	bool m_bWater;
+	bool m_bLakeOnly;
+	bool m_bSeaOnly;
 	bool m_bCanBeEmbarked;
 
 	// Arrays

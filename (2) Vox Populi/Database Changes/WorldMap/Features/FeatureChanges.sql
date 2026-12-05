@@ -27,3 +27,9 @@ SET
 	Movement = 4,
 	SeeThrough = 1
 WHERE Type = 'FEATURE_ATOLL';
+
+-- Salt Lake appears on lakes
+INSERT INTO Feature_TerrainBooleans
+	(FeatureType, TerrainType)
+VALUES
+	('FEATURE_LAKE_SALT', 'TERRAIN_COAST');

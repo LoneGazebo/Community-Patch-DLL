@@ -23,6 +23,19 @@
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MOUNTAIN_CITY</ArtDefineTag>
 			<GraphicalOnly>true</GraphicalOnly>
 		</Row>
+		<!-- Salt Lake improvement -->
+		<Row>
+			<Type>IMPROVEMENT_SALTWORKS</Type>
+			<Description>TXT_KEY_IMPROVEMENT_SALTWORKS</Description>
+			<Civilopedia>TXT_KEY_IMPROVEMENT_SALTWORKS_TEXT</Civilopedia>
+			<Help>TXT_KEY_IMPROVEMENT_SALTWORKS_HELP</Help>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_SALTWORKS</ArtDefineTag>
+			<Water>true</Water>
+			<RequiresFeature>true</RequiresFeature>
+			<DestroyedWhenPillaged>true</DestroyedWhenPillaged>
+			<IconAtlas>IMPROVEMENT_ATLAS_VP</IconAtlas>
+			<PortraitIndex>18</PortraitIndex>
+		</Row>
 		<!--
 			Unique Improvements
 			Basic properties only. Gameplay properties should be added in respective Civilization sql files.

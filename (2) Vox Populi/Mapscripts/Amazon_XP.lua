@@ -443,6 +443,8 @@ function AddFeatures()
 			end
 		end
 	end
+
+	FeatureGenerator.AddLakeSalt();
 end
 ------------------------------------------------------------------------------
 

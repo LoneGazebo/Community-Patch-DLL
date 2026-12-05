@@ -188,6 +188,18 @@
 			<LandResource>true</LandResource>
 			<PlantResource>true</PlantResource>
 		</Row>
+		<Row>
+			<Type>RESOURCE_LAKE_FISH</Type>
+			<Description>TXT_KEY_RESOURCE_LAKE_FISH</Description>
+			<Civilopedia>TXT_KEY_CIV5_RESOURCE_LAKE_FISH_TEXT</Civilopedia>
+			<ResourceClassType>RESOURCECLASS_BONUS</ResourceClassType>
+			<ArtDefineTag>ART_DEF_RESOURCE_LAKE_FISH</ArtDefineTag>
+			<IconString>[ICON_RES_LAKE_FISH]</IconString>
+			<IconAtlas>RESOURCE_ATLAS_VP</IconAtlas>
+			<PortraitIndex>20</PortraitIndex>
+			<SeaResource>true</SeaResource>
+			<AnimalResource>true</AnimalResource>
+		</Row>
 		<!-- New strategic resources -->
 		<Row>
 			<Type>RESOURCE_PAPER</Type>

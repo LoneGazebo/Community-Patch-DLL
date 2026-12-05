@@ -140,6 +140,7 @@ GetNatureString = (function()
 		GameInfoTypes.FEATURE_MARSH,
 		GameInfoTypes.FEATURE_OASIS,
 		GameInfoTypes.FEATURE_ICE,
+		GameInfoTypes.FEATURE_LAKE_SALT,
 	})
 
 	local is_wonder = {}

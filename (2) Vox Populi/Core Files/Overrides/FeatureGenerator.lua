@@ -186,6 +186,8 @@ function FeatureGenerator:AddFeatures(allow_mountains_on_coast)
 		end
 	end
 
+	FeatureGenerator.AddLakeSalt(); -- Turns some lakes into Salt Lakes
+
 	self:AdjustTerrainTypes(); -- Sets terrain under jungles and softens arctic rivers
 end
 
@@ -302,6 +304,58 @@ function FeatureGenerator:AdjustTerrainTypes()
 				elseif terrainType == self.terrainIce then
 					plot:SetTerrainType(self.terrainTundra, false, true);
 				end
+			end
+		end
+	end
+end
+
+------------------------------------------------------------------------------
+function FeatureGenerator.AddLakeSalt()
+	-- Picks iLakeSaltPercent of the lakes at random and covers every tile of them with Salt Lake.
+	-- Only lakes of up to iMaxLakeSaltSize tiles are picked.
+	-- Needs no generator: map scripts that don't call FeatureGenerator:AddFeatures() should call this after adding their own features.
+	local iLakeSaltPercent = 15;
+	local tMaxLakeSaltSize = {
+		[GameInfo.Worlds.WORLDSIZE_DUEL.ID] = 1,
+		[GameInfo.Worlds.WORLDSIZE_TINY.ID] = 1,
+		[GameInfo.Worlds.WORLDSIZE_SMALL.ID] = 2,
+		[GameInfo.Worlds.WORLDSIZE_STANDARD.ID] = 2,
+		[GameInfo.Worlds.WORLDSIZE_LARGE.ID] = 3,
+		[GameInfo.Worlds.WORLDSIZE_HUGE.ID] = 3,
+	};
+	local iMaxLakeSaltSize = tMaxLakeSaltSize[Map.GetWorldSize()] or 3;
+	local eFeatureLakeSalt = GameInfoTypes.FEATURE_LAKE_SALT;
+
+	-- IsLake() and GetLandmass() read the landmasses, which AddLakes() leaves stale (it only recalculates areas)
+	Map.RecalculateAreas();
+
+	-- Group the lake plots by lake. Each lake is its own landmass.
+	local tLakePlots = {};
+	local tLakeIds = {};
+	for _, plot in Plots() do
+		if plot:IsLake() then
+			local iLandmass = plot:GetLandmass();
+			if not tLakePlots[iLandmass] then
+				tLakePlots[iLandmass] = {};
+				table.insert(tLakeIds, iLandmass);
+			end
+			table.insert(tLakePlots[iLandmass], plot);
+		end
+	end
+
+	local tSmallLakeIds = {};
+	for _, iLandmass in ipairs(tLakeIds) do
+		if #tLakePlots[iLandmass] <= iMaxLakeSaltSize then
+			table.insert(tSmallLakeIds, iLandmass);
+		end
+	end
+
+	local iNumSaltLakes = math.min(#tSmallLakeIds, math.floor(#tLakeIds * iLakeSaltPercent / 100 + 0.5));
+	Shuffle(tSmallLakeIds);
+	for i = 1, iNumSaltLakes do
+		for _, plot in ipairs(tLakePlots[tSmallLakeIds[i]]) do
+			if plot:CanHaveFeature(eFeatureLakeSalt) then
+				plot:SetFeatureType(eFeatureLakeSalt);
 			end
 		end
 	end

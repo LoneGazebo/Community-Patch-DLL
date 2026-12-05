@@ -98,6 +98,7 @@ local g_specialFeatures = {
 --	[FeatureTypes.FEATURE_MARSH or -1] = true,
 --	[FeatureTypes.FEATURE_OASIS or -1] = true,
 	[FeatureTypes.FEATURE_ICE or -1] = true,
+	[GameInfoTypes.FEATURE_LAKE_SALT or -1] = true,
 --	[FeatureTypes.FEATURE_FLOOD_PLAINS or -1] = true,
 } g_specialFeatures[-1] = nil
 local g_miasmaBurb = Map_GetPlot(0,0).HasMiasma and (GameInfo.Features[FeatureTypes.FEATURE_MIASMA] or {}).Description

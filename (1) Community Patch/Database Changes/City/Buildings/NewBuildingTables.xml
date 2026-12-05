@@ -375,6 +375,11 @@
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" notnull="true"/>
 		<Column name="FeatureType" type="text" reference="Features(Type)" notnull="true"/>
 	</Table>
+	<!-- BUILDINGS: The city must own a tile with one of these (unpillaged) improvements. Shares the OR with Building_LocalResourceOrs: having one of either is enough. -->
+	<Table name="Building_LocalImprovementOrs">
+		<Column name="BuildingType" type="text" reference="Buildings(Type)" notnull="true"/>
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" notnull="true"/>
+	</Table>
 	<!--BUILDINGS: Allows a building to improve the working quality of an improvement around the city where it is built-->
 	<Table name="Building_ImprovementYieldChanges">
 		<Column name="BuildingType" type="text" reference="Buildings(Type)" notnull="true"/>

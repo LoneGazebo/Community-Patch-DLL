@@ -143,7 +143,8 @@ SELECT
 	'BELIEF_ANIMISM', f.Type, y.Type, 1
 FROM Features f, Yields y
 WHERE y.Type IN ('YIELD_FOOD', 'YIELD_CULTURE')
-AND f.NaturalWonder = 0;
+AND f.NaturalWonder = 0
+AND f.Type <> 'FEATURE_LAKE_SALT'; -- already a Lake
 
 -- some natural wonders can be improved in modmods
 INSERT INTO Belief_FeatureYieldChanges

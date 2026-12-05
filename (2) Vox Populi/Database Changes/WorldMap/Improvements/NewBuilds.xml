@@ -207,6 +207,41 @@
 			<IconIndex>17</IconIndex>
 		</Row>
 		<Row>
+			<Type>BUILD_SALTWORKS</Type>
+			<ImprovementType>IMPROVEMENT_SALTWORKS</ImprovementType>
+			<Description>TXT_KEY_BUILD_SALTWORKS</Description>
+			<Help>TXT_KEY_BUILD_SALTWORKS_HELP</Help>
+			<Recommendation>TXT_KEY_BUILD_SALTWORKS_REC</Recommendation>
+			<PrereqTech>TECH_MASONRY</PrereqTech>
+			<Time>500</Time>
+			<Water>true</Water>
+			<LakeOnly>true</LakeOnly>
+			<CanBeEmbarked>true</CanBeEmbarked>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<HotKey>KB_E</HotKey>
+			<OrderPriority>97</OrderPriority>
+			<IconAtlas>BUILD_ATLAS_VP</IconAtlas>
+			<IconIndex>18</IconIndex>
+		</Row>
+		<Row>
+			<Type>BUILD_FISHING_BOATS_LAKE</Type>
+			<ImprovementType>IMPROVEMENT_FISHING_BOATS</ImprovementType>
+			<Description>TXT_KEY_BUILD_FISHING_BOATS</Description>
+			<PrereqTech>TECH_SAILING</PrereqTech>
+			<Time>500</Time>
+			<Water>true</Water>
+			<LakeOnly>true</LakeOnly>
+			<CanBeEmbarked>true</CanBeEmbarked>
+			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
+			<HotKey>KB_F</HotKey>
+			<HotKeyPriority>1</HotKeyPriority>
+			<OrderPriority>98</OrderPriority>
+			<IconAtlas>UNIT_ACTION_ATLAS</IconAtlas>
+			<IconIndex>35</IconIndex>
+			<ShowInPedia>false</ShowInPedia>
+			<ShowInTechTree>false</ShowInTechTree>
+		</Row>
+		<Row>
 			<Type>BUILD_POLDER_WATER</Type>
 			<ImprovementType>IMPROVEMENT_POLDER_WATER</ImprovementType>
 			<Description>TXT_KEY_BUILD_POLDER</Description>

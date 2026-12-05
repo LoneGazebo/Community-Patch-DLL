@@ -5198,6 +5198,8 @@ CvBuildInfo::CvBuildInfo() :
 	m_bRepair(false),
 	m_bRemoveRoute(false),
 	m_bWater(false),
+	m_bLakeOnly(false),
+	m_bSeaOnly(false),
 	m_bCanBeEmbarked(false),
 	m_paiFeatureTech(NULL),
 	m_paiFeatureTime(NULL),
@@ -5311,6 +5313,16 @@ bool CvBuildInfo::IsWater() const
 	return m_bWater;
 }
 //------------------------------------------------------------------------------
+bool CvBuildInfo::IsLakeOnly() const
+{
+	return m_bLakeOnly;
+}
+//------------------------------------------------------------------------------
+bool CvBuildInfo::IsSeaOnly() const
+{
+	return m_bSeaOnly;
+}
+//------------------------------------------------------------------------------
 bool CvBuildInfo::IsCanBeEmbarked() const
 {
 	return m_bCanBeEmbarked;
@@ -5388,6 +5400,8 @@ bool CvBuildInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_bRepair = kResults.GetBool("Repair");
 	m_bRemoveRoute = kResults.GetBool("RemoveRoute");
 	m_bWater = kResults.GetBool("Water");
+	m_bLakeOnly = kResults.GetBool("LakeOnly");
+	m_bSeaOnly = kResults.GetBool("SeaOnly");
 	m_bCanBeEmbarked = kResults.GetBool("CanBeEmbarked");
 
 	const char* szPrereqTech = kResults.GetText("PrereqTech");

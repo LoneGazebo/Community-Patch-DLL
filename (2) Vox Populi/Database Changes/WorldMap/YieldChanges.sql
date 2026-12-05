@@ -12,9 +12,9 @@ UPDATE Yields
 SET MinCityHillFreshWater = 1, MinCityHillNoFreshWater = 1, MinCityMountainNoFreshWater = 1
 WHERE Type = 'YIELD_PRODUCTION';
 
--- Lake: +1 Food/Prod over Coast
+-- Lake: same Food as Coast (the base game gives +1), +1 Prod over Coast
 UPDATE Yields
-SET LakeChange = 1
+SET LakeChange = 0
 WHERE Type = 'YIELD_FOOD';
 
 UPDATE Yields

@@ -1521,6 +1521,12 @@
 		<Row Tag="TXT_KEY_PRODUCTION_BUILDING_LOCAL_RESOURCE_OR">
 			<Text>One of the following Resources must be connected to this City: {1_Resources}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_PRODUCTION_BUILDING_LOCAL_IMPROVEMENT_OR">
+			<Text>City must own a Tile with one of the following Improvements: [COLOR_PLAYER_DARK_GREEN_TEXT]{1_Improvements}[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PRODUCTION_BUILDING_LOCAL_RESOURCE_OR_IMPROVEMENT_OR">
+			<Text>One of the following Resources must be connected to this City: {1_Resources}, or the City must own a Tile with one of the following Improvements: [COLOR_PLAYER_DARK_GREEN_TEXT]{2_Improvements}[ENDCOLOR]</Text>
+		</Row>
 		<Row Tag="TXT_KEY_PRODUCTION_BUILDING_LOCAL_RESOURCE_AND">
 			<Text>All of the following Resources must be connected to this City: {1_Resources}</Text>
 		</Row>
@@ -2284,6 +2290,9 @@
 		</Row>
 		<Row Tag="TXT_KEY_NO_ACTION_BUILDING_LOCAL_FEATURE">
 			<Text>[NEWLINE]Requires {1_FeatureName:textkey} near this City.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NO_ACTION_BUILDING_LOCAL_IMPROVEMENT">
+			<Text>[NEWLINE]Requires {1_ImprovementName:textkey} near this City.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NO_ACTION_BUILDING_NEED_MONOPOLY">
 			<Text>[NEWLINE]Requires a [ICON_MONOPOLY] Global Monopoly of {2_ResourceIcon} {1_ResourceName:textkey}. You currently control {3_Percent}%.</Text>

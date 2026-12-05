@@ -918,6 +918,7 @@ function MapGlobals:New()
 
 			-- modified by azum4roll: PlaceFish only depends on fishTargetFertility now
 			local tPlotList = ASP.global_resource_plot_lists;
+			ASP:PlaceLakeFish(4 * resMultiplier, tPlotList[PlotListTypes.LAKE]);
 			ASP:PlaceFish();
 			ASP:PlaceSexyBonusAtCivStarts();
 			ASP:AddExtraBonusesToHillsRegions();
@@ -1235,8 +1236,8 @@ end
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level = GetCoreMapOptions();
 	return {
-		Name = "Communitu_79a v3.2.0",
-		Description = "Communitas mapscript for Vox Populi (version 4.5+)",
+		Name = "Communitu_79a v3.3.0",
+		Description = "Communitas mapscript for Vox Populi (version 6.0+)",
 		IsAdvancedMap = false,
 		SupportsMultiplayer = true,
 		IconIndex = 1,
@@ -3816,6 +3817,8 @@ function AddFeatures()
 	end
 
 	Map.RecalculateAreas();
+
+	FeatureGenerator.AddLakeSalt();
 end
 
 function Plot_AddMainFeatures(plot, zeroTreesThreshold, jungleThreshold)
