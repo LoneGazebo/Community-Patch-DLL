@@ -1239,7 +1239,7 @@ const char* ShortenFilePath(const char* szFile);
 // Pairs of event names and (optional) parameter types
 //    iii means three int params
 //    ibi means an int, then a bool, then a final int
-//    s means a string (char*) and is only allowed as the last parameter
+//    s means a string (char*)
 #define GAMEEVENT_AiOverrideChooseNextTech		"AiOverrideChooseNextTech",		"ib"
 #define GAMEEVENT_AreaCanHaveAnyResource		"AreaCanHaveAnyResource",		"ii"
 #define GAMEEVENT_BarbariansCanFoundCamp		"BarbariansCanFoundCamp",		"ii"
