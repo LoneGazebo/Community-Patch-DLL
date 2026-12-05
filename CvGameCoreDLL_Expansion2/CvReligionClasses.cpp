@@ -339,7 +339,8 @@ void CvGameReligions::Init()
 
 	//extremely important, this vector should never be reallocated
 	//because we cache pointers to its entries in CvCityReligions!
-	m_CurrentReligions.reserve(MAX_CIV_PLAYERS);
+	//room for a pantheon for every player plus every religion
+	m_CurrentReligions.reserve(MAX_CIV_PLAYERS + GC.getNumReligionInfos());
 }
 
 /// Handle turn-by-turn religious updates
