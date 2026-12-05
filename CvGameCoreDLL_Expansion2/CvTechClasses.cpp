@@ -68,7 +68,6 @@ CvTechEntry::CvTechEntry(void):
 	m_piPrereqOrTechs(NULL),
 	m_piPrereqAndTechs(NULL),
 	m_pabFreePromotion(NULL),
-	m_ppiTechYieldChanges(NULL),
 	m_iHappiness(0),
 	m_bCorporationsEnabled(false),
 	m_iEurekaPerMillion(0),
@@ -85,7 +84,6 @@ CvTechEntry::~CvTechEntry(void)
 	SAFE_DELETE_ARRAY(m_piPrereqOrTechs);
 	SAFE_DELETE_ARRAY(m_piPrereqAndTechs);
 	SAFE_DELETE_ARRAY(m_pabFreePromotion);
-	CvDatabaseUtility::SafeDelete2DArray(m_ppiTechYieldChanges);
 }
 
 bool CvTechEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& kUtility)
@@ -230,7 +228,7 @@ bool CvTechEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 			const int YieldID = pResults->GetInt(1);
 			const int yield = pResults->GetInt(2);
 
-			m_ppiTechYieldChanges[SpecialistID][YieldID] = yield;
+			m_ppiTechYieldChanges.Set(SpecialistID, YieldID, yield);
 		}
 	}
 	return true;

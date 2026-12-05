@@ -665,9 +665,9 @@ public:
 	int GetInstantReligionPressure() const;
 	int GetDefensePerXWonder() const;
 	int GetResourceYieldChange(int i, int j) const;
-	int* GetResourceYieldChangeArray(int i) const;
+	const int* GetResourceYieldChangeArray(int i) const;
 	int GetFeatureYieldChange(int i, int j) const;
-	int* GetFeatureYieldChangeArray(int i) const;
+	const int* GetFeatureYieldChangeArray(int i) const;
 	int GetResourceYieldChangeGlobal(int iResource, int iYieldType) const;
 	std::map<int, std::map<int, int>> GetTechEnhancedYields() const;
 	const std::map<int, std::vector<AccomplishmentBonusInfo>>& GetBonusFromAccomplishments() const;
@@ -675,30 +675,30 @@ public:
 	const std::map<int, std::map<int, int>>& GetYieldModifiersFromAccomplishments() const;
 	std::map<pair<GreatPersonTypes, EraTypes>, int> GetGreatPersonPointFromConstruction() const;
 	int GetImprovementYieldChange(int i, int j) const;
-	int* GetImprovementYieldChangeArray(int i) const;
+	const int* GetImprovementYieldChangeArray(int i) const;
 
 	int GetImprovementYieldChangeGlobal(int i, int j) const;
-	int* GetImprovementYieldChangeGlobalArray(int i) const;
+	const int* GetImprovementYieldChangeGlobalArray(int i) const;
 	int GetSpecialistYieldChangeLocal(int i, int j) const;
-	int* GetSpecialistYieldChangeLocalArray(int i) const;
+	const int* GetSpecialistYieldChangeLocalArray(int i) const;
 	int GetSpecialistYieldChange(int i, int j) const;
-	int* GetSpecialistYieldChangeArray(int i) const;
+	const int* GetSpecialistYieldChangeArray(int i) const;
 	int GetResourceYieldModifier(int i, int j) const;
-	int* GetResourceYieldModifierArray(int i) const;
+	const int* GetResourceYieldModifierArray(int i) const;
 	int GetTerrainYieldChange(int i, int j) const;
-	int* GetTerrainYieldChangeArray(int i) const;
+	const int* GetTerrainYieldChangeArray(int i) const;
 
 	int GetYieldPerXTerrain(int i, int j) const;
-	int* GetYieldPerXTerrainArray(int i) const;
+	const int* GetYieldPerXTerrainArray(int i) const;
 
 	int GetYieldPerXFeature(int i, int j) const;
-	int* GetYieldPerXFeatureArray(int i) const;
+	const int* GetYieldPerXFeatureArray(int i) const;
 
 	fraction GetYieldPerXImprovementLocal(ImprovementTypes eImprovementType, YieldTypes eYieldType) const;
 	fraction GetYieldPerXImprovementGlobal(ImprovementTypes eImprovementType, YieldTypes eYieldType) const;
 
 	int GetPlotYieldChange(int i, int j) const;
-	int* GetPlotYieldChangeArray(int i) const;
+	const int* GetPlotYieldChangeArray(int i) const;
 
 	int GetBuildingClassYieldChange(int i, int j) const;
 	int GetBuildingClassYieldModifier(int i, int j) const;
@@ -1136,8 +1136,8 @@ private:
 	
 	int* m_piNumFreeUnits;
 
-	int** m_ppaiResourceYieldChange;
-	int** m_ppaiFeatureYieldChange;
+	Lazy2DArray m_ppaiResourceYieldChange;
+	Lazy2DArray m_ppaiFeatureYieldChange;
 	std::map<int, std::map<int, int>> m_ppiResourceYieldChangeGlobal;
 	std::map<int, std::map<int, int>> m_miTechEnhancedYields;
 	std::map<int, std::vector<AccomplishmentBonusInfo>> m_miBonusFromAccomplishments;
@@ -1146,20 +1146,20 @@ private:
 	std::map<pair<GreatPersonTypes, EraTypes>, int> m_miGreatPersonPointFromConstruction;
 	CvDoubleYieldInfo* m_paYieldFromYield;
 	CvDoubleYieldInfo* m_paYieldFromYieldGlobal;
-	int** m_ppaiImprovementYieldChange;
-	int** m_ppaiImprovementYieldChangeGlobal;
-	int** m_ppaiSpecialistYieldChangeLocal;
-	int** m_ppaiSpecialistYieldChange;
-	int** m_ppaiResourceYieldModifier;
-	int** m_ppaiTerrainYieldChange;
-	int** m_ppaiYieldPerXTerrain;
-	int** m_ppaiYieldPerXFeature;
+	Lazy2DArray m_ppaiImprovementYieldChange;
+	Lazy2DArray m_ppaiImprovementYieldChangeGlobal;
+	Lazy2DArray m_ppaiSpecialistYieldChangeLocal;
+	Lazy2DArray m_ppaiSpecialistYieldChange;
+	Lazy2DArray m_ppaiResourceYieldModifier;
+	Lazy2DArray m_ppaiTerrainYieldChange;
+	Lazy2DArray m_ppaiYieldPerXTerrain;
+	Lazy2DArray m_ppaiYieldPerXFeature;
 	std::map<ImprovementTypes, std::map<YieldTypes, fraction>> m_ppYieldPerXImprovementLocal;
 	std::map<ImprovementTypes, std::map<YieldTypes, fraction>> m_ppYieldPerXImprovementGlobal;
-	int** m_ppaiPlotYieldChange;
-	int** m_ppiBuildingClassYieldChanges;
-	int** m_ppiBuildingClassYieldModifiers;
-	int** m_ppiBuildingClassLocalYieldChanges;
+	Lazy2DArray m_ppaiPlotYieldChange;
+	Lazy2DArray m_ppiBuildingClassYieldChanges;
+	Lazy2DArray m_ppiBuildingClassYieldModifiers;
+	Lazy2DArray m_ppiBuildingClassLocalYieldChanges;
 	int* m_paiBuildingClassLocalHappiness;
 	int* m_paiSpecificGreatPersonRateModifier;
 	int* m_paiResourceHappinessChange;

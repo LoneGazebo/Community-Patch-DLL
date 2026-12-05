@@ -24,7 +24,7 @@ Check out the [forum](https://forums.civfanatics.com/forums/community-patch-proj
 
 * You need the latest version of Civilization V (1.0.3.279) with all expansions and DLC.
 * [This thread](https://forums.civfanatics.com/threads/community-patch-how-to-install.528034/) on CivFanatics contains a link to the latest release, along with installation instructions.
-* You may also download the automatic installer for your desired version from the [Releases page](https://github.com/LoneGazebo/Community-Patch-DLL/releases).
+* You may also download the automatic installer for your desired version from the [Releases page](https://github.com/VoxPopuliTeam/Vox-Populi/releases).
 
 ## Development and debugging
 

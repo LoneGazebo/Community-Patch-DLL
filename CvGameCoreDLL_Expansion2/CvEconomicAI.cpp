@@ -3151,7 +3151,7 @@ void CvEconomicAI::DoHurry()
 	if (MOD_BALANCE_VP && m_pPlayer->HasMetValidMinorCiv() && GC.getGame().isVictoryValid((VictoryTypes)GC.getInfoTypeForString("VICTORY_DIPLOMATIC", true)))
 	{
 		ResourceTypes ePaper = (ResourceTypes)GC.getInfoTypeForString("RESOURCE_PAPER", true);
-		if (m_pPlayer->getNumResourceAvailable(ePaper) > 0)
+		if (ePaper != NO_RESOURCE && m_pPlayer->getNumResourceAvailable(ePaper) > 0)
 		{
 			UnitTypes eDiplomatUnit = NO_UNIT;
 			int iNumPaperPerDiplomat = 0;

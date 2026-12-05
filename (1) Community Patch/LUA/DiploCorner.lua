@@ -559,7 +559,6 @@ function UpdateForceResyncButton()
 	Controls.ForceResyncButton:SetHide( not bShowForceResync );
 	Controls.ForceResyncButton:SetDisabled(false);
 end
-GameEvents.PlayerDoTurn.Add(UpdateForceResyncButton);
 Events.MultiplayerGamePlayerUpdated.Add(UpdateForceResyncButton);
 
 -- Outside multiplayer the key is left to others. A refusal is shown only
@@ -664,6 +663,7 @@ end
 function OnActivePlayerTurnStart()
 	CheckEspionageStarted();
 	CheckVassalageStarted();
+	UpdateForceResyncButton();
 end
 Events.ActivePlayerTurnStart.Add(OnActivePlayerTurnStart);
 

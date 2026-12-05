@@ -1,0 +1,3 @@
+describe: $Format:%(describe:tags)$
+commit: $Format:%h$
+Filled in by git archive (export-subst in .gitattributes) for builds from a source download; see update_commit_id.bat.
