@@ -91,3 +91,11 @@ WHERE LeaderType <> 'LEADER_BARBARIAN'; -- Barbarian flavors are replaced in Cor
 
 DROP TABLE Leader_Flavors;
 ALTER TABLE Leader_Flavors_NEW RENAME TO Leader_Flavors;
+
+----------------------------------
+-- Leader static art (>21 leader-picture fallback)
+----------------------------------
+-- Players past the 22nd have no 3D leader scene, so the leader, trade and
+-- discussion screens show this picture instead. A modded leader can set its
+-- own; without one the generic backup is used. Filled in CoreLeaderArtChanges.sql.
+ALTER TABLE Leaders ADD COLUMN StaticArtFile text;
