@@ -16,6 +16,7 @@
 
 #include "CvDiplomacyRequests.h"
 #include "CvMinorCivAI.h"
+#include "CvGameCoreUtils.h"
 
 
 CvDllPlayer::CvDllPlayer(CvPlayerAI* pPlayer)
@@ -350,7 +351,9 @@ void CvDllPlayer::Read(FDataStream& kStream)
 //------------------------------------------------------------------------------
 void CvDllPlayer::Write(FDataStream& kStream) const
 {
-	m_pPlayer->Write(kStream);
+	CvBufferedWriteStream kBuffered(kStream);
+	m_pPlayer->Write(kBuffered);
+	kBuffered.Flush();
 }
 //------------------------------------------------------------------------------
 FAutoArchive& CvDllPlayer::GetSyncArchive()

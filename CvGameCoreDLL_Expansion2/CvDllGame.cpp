@@ -17,6 +17,7 @@
 #include "CvDllCity.h"
 
 #include "CvGameTextMgr.h"
+#include "CvGameCoreUtils.h"
 #include "Exe/CvExe.h"
 
 CvDllGame::CvDllGame(CvGame* pGame)
@@ -514,7 +515,9 @@ void CvDllGame::Read(FDataStream& kStream)
 //------------------------------------------------------------------------------
 void CvDllGame::Write(FDataStream& kStream) const
 {
-	m_pGame->Write(kStream);
+	CvBufferedWriteStream kBuffered(kStream);
+	m_pGame->Write(kBuffered);
+	kBuffered.Flush();
 #ifdef EA_EVENT_GAME_SAVE // Paz - set m_bSavedOnce = true AFTER the first save
 	m_pGame->SetGameEventsSaveGame(true);
 #endif
@@ -527,12 +530,16 @@ void CvDllGame::ReadSupportingClassData(FDataStream& kStream)
 //------------------------------------------------------------------------------
 void CvDllGame::WriteSupportingClassData(FDataStream& kStream) const
 {
-	m_pGame->WriteSupportingClassData(kStream);
+	CvBufferedWriteStream kBuffered(kStream);
+	m_pGame->WriteSupportingClassData(kBuffered);
+	kBuffered.Flush();
 }
 //------------------------------------------------------------------------------
 void CvDllGame::WriteReplay(FDataStream& kStream) const
 {
-	m_pGame->writeReplay(kStream);
+	CvBufferedWriteStream kBuffered(kStream);
+	m_pGame->writeReplay(kBuffered);
+	kBuffered.Flush();
 }
 //------------------------------------------------------------------------------
 bool CvDllGame::CanMoveUnitTo(ICvUnit1* pUnit, ICvPlot1* pPlot) const

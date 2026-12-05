@@ -27,6 +27,77 @@
 
 // must be included after all other headers
 #include "LintFree.h"
+// 64 KB: the compressor gets most of its speed-up by then, and one buffer of this size per save section is
+// small next to the game's memory use.
+static const unsigned int BUFFERED_WRITE_STREAM_SIZE = 64 * 1024;
+
+CvBufferedWriteStream::CvBufferedWriteStream(FDataStream& kTarget) :
+	m_kTarget(kTarget),
+	m_pBuffer(FNEW(char[BUFFERED_WRITE_STREAM_SIZE], c_eCiv5GameplayDLL, 0)),
+	m_uiUsed(0)
+{
+	SetDesiredEndianNess(kTarget.GetDesiredEndianNess());
+}
+
+CvBufferedWriteStream::~CvBufferedWriteStream()
+{
+	// Callers flush at the end of the section; bytes left here belong to a save that failed part way.
+	SAFE_DELETE_ARRAY(m_pBuffer);
+}
+
+unsigned int CvBufferedWriteStream::WriteIt(unsigned int byteCount, const void* buffer)
+{
+	if (m_uiUsed + byteCount > BUFFERED_WRITE_STREAM_SIZE)
+	{
+		Flush();
+		if (byteCount >= BUFFERED_WRITE_STREAM_SIZE)
+			return m_kTarget.WriteIt(byteCount, buffer);
+	}
+	memcpy(m_pBuffer + m_uiUsed, buffer, byteCount);
+	m_uiUsed += byteCount;
+	return byteCount;
+}
+
+void CvBufferedWriteStream::Flush()
+{
+	if (m_uiUsed > 0)
+	{
+		m_kTarget.WriteIt(m_uiUsed, m_pBuffer);
+		m_uiUsed = 0;
+	}
+}
+
+unsigned int CvBufferedWriteStream::ReadIt(unsigned int, void*)
+{
+	ASSERT(false, "CvBufferedWriteStream is write-only");
+	return 0;
+}
+
+void CvBufferedWriteStream::Skip(unsigned int)
+{
+	ASSERT(false, "CvBufferedWriteStream is write-only");
+}
+
+void CvBufferedWriteStream::Rewind()
+{
+	ASSERT(false, "CvBufferedWriteStream is write-only");
+}
+
+bool CvBufferedWriteStream::AtEnd() const
+{
+	return true;
+}
+
+void CvBufferedWriteStream::FastFwd()
+{
+	ASSERT(false, "CvBufferedWriteStream is write-only");
+}
+
+void CvBufferedWriteStream::RaiseException(std::exception& kException) const
+{
+	throw kException;
+}
+
 
 // Returns a shortened version of a source file path for display in assertion dialogs.
 // Removes everything before the repository folder: "Vox-Populi", or "Community-Patch-DLL" in clones made before the rename
