@@ -936,7 +936,7 @@ public:
 	void SetSimUnitBlocking(eTactPlotDomain tactDomain) { bSimUnitBlocking[tactDomain] = true; }
 
 	int getNumVisiblePlotsRange2() const { return (int)nVisiblePlotsNearEnemyRange2; }
-	int getNumVisiblePlotsRange3() const { return (int)nVisiblePlotsNearEnemyRange2; }
+	int getNumVisiblePlotsRange3() const { return (int)nVisiblePlotsNearEnemyRange3; }
 	void setNumVisiblePlotsRange2(int count) { nVisiblePlotsNearEnemyRange2 = (unsigned char)count; }
 	void setNumVisiblePlotsRange3(int count) { nVisiblePlotsNearEnemyRange3 = (unsigned char)count; }
 

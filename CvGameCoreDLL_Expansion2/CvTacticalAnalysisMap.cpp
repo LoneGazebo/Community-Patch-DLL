@@ -237,7 +237,7 @@ void CvTacticalDominanceZone::Extend(CvPlot* pPlot)
 		if (m_iAvgY < 0)
 			m_iAvgY += iHalfHeight * 2;
 		if (m_iAvgY > iHalfHeight * 2)
-			m_iAvgY += iHalfHeight * 2;
+			m_iAvgY -= iHalfHeight * 2;
 	}
 }
 

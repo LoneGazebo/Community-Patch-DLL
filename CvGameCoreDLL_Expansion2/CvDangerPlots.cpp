@@ -479,7 +479,7 @@ bool CvDangerPlots::ShouldIgnoreUnit(const CvUnit* pUnit, bool bIgnoreVisibility
 	if (!GET_PLAYER(m_ePlayer).isHuman(ISHUMAN_AI_UNITS))
 	{
 		bIgnoreVisibility |= pUnit->plot()->isCity();
-		bIgnoreVisibility |= pUnit->plot()->getRevealedImprovementType(pUnit->getTeam()) == GD_INT_GET(BARBARIAN_CAMP_IMPROVEMENT);
+		bIgnoreVisibility |= pUnit->plot()->getRevealedImprovementType(GET_PLAYER(m_ePlayer).getTeam()) == GD_INT_GET(BARBARIAN_CAMP_IMPROVEMENT);
 	}
 
 	if(!pUnit->plot()->isVisible(GET_PLAYER(m_ePlayer).getTeam()) && !bIgnoreVisibility)
@@ -689,19 +689,11 @@ int CvDangerPlotContents::GetAirUnitDamage(const CvUnit* pUnit, AirActionType iA
 			iAttackerStrength *= (100 + pAttacker->GetAirSweepCombatModifier());
 			iAttackerStrength /= 100;
 
-			int iDefenderStrength = pUnit->GetMaxRangedCombatStrength(pUnit, /*pCity*/ NULL, false);
-			int iReceiverDamage = 0;
-			iCurrentAirSweepDamage = pUnit->getMeleeCombatDamage(iDefenderStrength, iAttackerStrength, iReceiverDamage,
-				/*bIncludeRand*/ false, pAttacker);
+			int iDefenderStrength = pUnit->GetMaxRangedCombatStrength(pAttacker, /*pCity*/ NULL, false);
+			int iAttackerDamageTaken = 0;
+			iCurrentAirSweepDamage = pAttacker->getMeleeCombatDamage(iAttackerStrength, iDefenderStrength, iAttackerDamageTaken,
+				/*bIncludeRand*/ false, pUnit);
 
-			// It's a slower to have this in the unit loop instead of after the best damage has been calculated, but it's also more accurate
-			if (iCurrentAirSweepDamage >= pAttacker->GetCurrHitPoints() && iReceiverDamage >= pUnit->GetCurrHitPoints())
-			{
-				if (iReceiverDamage + pUnit->getDamage() > iCurrentAirSweepDamage + pAttacker->getDamage())
-				{
-					iCurrentAirSweepDamage = pUnit->GetCurrHitPoints() - 1;
-				}
-			}
 			if (iCurrentAirSweepDamage > iBestAirSweepDamage)
 			{
 				iBestAirSweepDamage = iCurrentAirSweepDamage;
