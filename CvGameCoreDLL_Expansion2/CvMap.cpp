@@ -913,6 +913,7 @@ CvMap::CvMap()
 	, m_iGridSize(0)
 	, m_iLandPlots(0)
 	, m_iOwnedPlots(0)
+	, m_bVisibilityHashesDirty(true)
 	, m_iTopLatitude(0)
 	, m_iBottomLatitude(0)
 	, m_iNumNaturalWonders(0)
@@ -1237,6 +1238,7 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 
 	m_iLandPlots = 0;
 	m_iOwnedPlots = 0;
+	m_bVisibilityHashesDirty = true;
 	m_iNumNaturalWonders = 0;
 
 	if(pInitInfo)
@@ -1324,6 +1326,35 @@ void CvMap::setRevealedPlots(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly)
 	{
 		plotByIndexUnchecked(iI)->setRevealed(eTeam, bNewValue, NULL, bTerrainOnly);
 	}
+}
+
+//	--------------------------------------------------------------------------------
+/// Rebuild every team's visibility hash from the plots (after map init, load or player reset)
+/// The plot writers keep it current incrementally; the hash is not serialized
+void CvMap::RecomputeVisibilityHashes()
+{
+	std::vector<uint> vuiHashes(MAX_TEAMS, 0);
+	for (int iI = 0; iI < numPlots(); iI++)
+	{
+		const CvPlot* pPlot = plotByIndexUnchecked(iI);
+		for (int iTeam = 0; iTeam < MAX_TEAMS; iTeam++)
+			vuiHashes[iTeam] += pPlot->GetVisibilityHash((TeamTypes)iTeam);
+	}
+
+	for (int iTeam = 0; iTeam < MAX_TEAMS; iTeam++)
+		GET_TEAM((TeamTypes)iTeam).SetVisibilityHash(vuiHashes[iTeam]);
+
+	m_bVisibilityHashesDirty = false;
+}
+
+void CvMap::SetVisibilityHashesDirty()
+{
+	m_bVisibilityHashesDirty = true;
+}
+
+bool CvMap::IsVisibilityHashesDirty() const
+{
+	return m_bVisibilityHashesDirty;
 }
 
 

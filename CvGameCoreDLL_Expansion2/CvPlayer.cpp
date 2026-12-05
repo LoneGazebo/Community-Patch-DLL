@@ -78,6 +78,9 @@ void SyncPlayer()
 {
 	if(GC.getGame().isNetworkMultiPlayer())
 	{
+		if (GC.getMap().IsVisibilityHashesDirty())
+			GC.getMap().RecomputeVisibilityHashes();
+
 		PlayerTypes eAuthoritativePlayerID = GC.getGame().getActivePlayer();
 		CvPlayer& authoritativePlayer = GET_PLAYER(eAuthoritativePlayerID);
 		CvSyncArchive<CvPlayer>& archive = authoritativePlayer.getSyncArchive();
@@ -656,6 +659,7 @@ CvPlayer::CvPlayer() :
 	, m_aiWarValueLost()
 	, m_aiWarDamageValue()
 	, m_aiWarWeariness()
+	, m_iTeamVisibilityHash(0)
 	, m_aiMostRecentWarScore()
 	, m_aiNumUnitsBuilt()
 	, m_aiProximityToPlayer()
@@ -1906,6 +1910,9 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 
 	m_aiWarWeariness.clear();
 	m_aiWarWeariness.resize(MAX_MAJOR_CIVS, 0);
+
+	m_iTeamVisibilityHash = 0;
+	GC.getMap().SetVisibilityHashesDirty();
 
 	m_aiMostRecentWarScore.clear();
 	m_aiMostRecentWarScore.resize(MAX_PLAYERS, 0);
@@ -10920,6 +10927,16 @@ void CvPlayer::updateTimers()
 	}
 
 	GetDiplomacyAI()->update();
+}
+
+int CvPlayer::GetTeamVisibilityHash() const
+{
+	return m_iTeamVisibilityHash;
+}
+
+void CvPlayer::SetTeamVisibilityHash(int iValue)
+{
+	m_iTeamVisibilityHash = iValue;
 }
 
 bool CvPlayer::hasPromotableUnit() const
