@@ -115,6 +115,12 @@ Type: filesandordirs; Name: "{userdocs}\My Games\Sid Meier's Civilization 5\MODS
 Type: filesandordirs; Name: "{userdocs}\My Games\Sid Meier's Civilization 5\MODS\(7a) Promotion Icons for VP"
 Type: filesandordirs; Name: "{userdocs}\My Games\Sid Meier's Civilization 5\MODS\(7b) UI - Promotion Tree for VP"
 
+[INI]
+; At Terrain Detail "Minimum", the DirectX 11 game takes Terrain64Chunks from this file (Low and higher use 16). With the value
+; the game writes there itself on most current graphics cards, 4096, large maps can use up its texture slots, and textures it
+; creates after that come out black or as the wrong picture. 2048 is the most the DirectX 9 game uses.
+Filename: "{app}\GraphicsSettingsDX11.ini"; Section: "GraphicsDetailSettings"; Key: "Terrain64Chunks"; String: "2048"; Check: Terrain64ChunksAboveCap; Components: FullEUI FullNoEUI Core Civ43CPOnly Civ43NoEUI Civ43EUI
+
 [Code]
 
 var
@@ -227,4 +233,10 @@ function GetCIVDir(Param: String): String;
 begin
   { Return the selected CIVDir }
   Result := CIVDirPage.Values[0];
+end;
+
+function Terrain64ChunksAboveCap: Boolean;
+begin
+  { Without the key (no file yet), the game writes its own default when it starts: 4096 on most current graphics cards }
+  Result := GetIniInt('GraphicsDetailSettings', 'Terrain64Chunks', 4096, 0, 0, ExpandConstant('{app}\GraphicsSettingsDX11.ini')) > 2048;
 end;
