@@ -27695,107 +27695,40 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 		}
 	}
 
-	// OR prereqs
-	bool bLacksOrPrereq = false;
-
-	PromotionTypes ePromotion1 = (PromotionTypes) pkPromotionInfo->GetPrereqOrPromotion1();
-	if(ePromotion1 != NO_PROMOTION)
+	// OR prerequisites
+	bool bHasOrPrereq = false;
+	bool bMeetsOrPrereq = false;
+	
+	PromotionTypes eOrPromotions[] =
 	{
-		if(!isHasPromotion(ePromotion1))
-			bLacksOrPrereq = true;
+	    (PromotionTypes)pkPromotionInfo->GetPrereqOrPromotion1(),
+	    (PromotionTypes)pkPromotionInfo->GetPrereqOrPromotion2(),
+	    (PromotionTypes)pkPromotionInfo->GetPrereqOrPromotion3(),
+	    (PromotionTypes)pkPromotionInfo->GetPrereqOrPromotion4(),
+	    (PromotionTypes)pkPromotionInfo->GetPrereqOrPromotion5(),
+	    (PromotionTypes)pkPromotionInfo->GetPrereqOrPromotion6(),
+	    (PromotionTypes)pkPromotionInfo->GetPrereqOrPromotion7(),
+	    (PromotionTypes)pkPromotionInfo->GetPrereqOrPromotion8(),
+	    (PromotionTypes)pkPromotionInfo->GetPrereqOrPromotion9()
+	};
+	
+	for(int i = 0; i < 9; i++)
+	{
+	    if(eOrPromotions[i] != NO_PROMOTION)
+	    {
+	        bHasOrPrereq = true;
+	
+	        if(isHasPromotion(eOrPromotions[i]))
+	        {
+	            bMeetsOrPrereq = true;
+	            break;
+	        }
+	    }
 	}
-
-	// OR Promotion 2
-	if(bLacksOrPrereq)
+	
+	if(bHasOrPrereq && !bMeetsOrPrereq)
 	{
-		PromotionTypes ePromotion2 = (PromotionTypes) pkPromotionInfo->GetPrereqOrPromotion2();
-		if(ePromotion2 != NO_PROMOTION)
-		{
-			if(isHasPromotion(ePromotion2))
-				bLacksOrPrereq = false;
-		}
-	}
-
-	// OR Promotion 3
-	if(bLacksOrPrereq)
-	{
-		PromotionTypes ePromotion3 = (PromotionTypes) pkPromotionInfo->GetPrereqOrPromotion3();
-		if(ePromotion3 != NO_PROMOTION)
-		{
-			if(isHasPromotion(ePromotion3))
-				bLacksOrPrereq = false;
-		}
-	}
-
-	// OR Promotion 4
-	if(bLacksOrPrereq)
-	{
-		PromotionTypes ePromotion4 = (PromotionTypes) pkPromotionInfo->GetPrereqOrPromotion4();
-		if(ePromotion4 != NO_PROMOTION)
-		{
-			if(isHasPromotion(ePromotion4))
-				bLacksOrPrereq = false;
-		}
-	}
-
-	// OR Promotion 5
-	if(bLacksOrPrereq)
-	{
-		PromotionTypes ePromotion5 = (PromotionTypes) pkPromotionInfo->GetPrereqOrPromotion5();
-		if(ePromotion5 != NO_PROMOTION)
-		{
-			if(isHasPromotion(ePromotion5))
-				bLacksOrPrereq = false;
-		}
-	}
-
-	// OR Promotion 6
-	if(bLacksOrPrereq)
-	{
-		PromotionTypes ePromotion6 = (PromotionTypes) pkPromotionInfo->GetPrereqOrPromotion6();
-		if(ePromotion6 != NO_PROMOTION)
-		{
-			if(isHasPromotion(ePromotion6))
-				bLacksOrPrereq = false;
-		}
-	}
-
-	// OR Promotion 7
-	if(bLacksOrPrereq)
-	{
-		PromotionTypes ePromotion7 = (PromotionTypes) pkPromotionInfo->GetPrereqOrPromotion7();
-		if(ePromotion7 != NO_PROMOTION)
-		{
-			if(isHasPromotion(ePromotion7))
-				bLacksOrPrereq = false;
-		}
-	}
-
-	// OR Promotion 8
-	if(bLacksOrPrereq)
-	{
-		PromotionTypes ePromotion8 = (PromotionTypes) pkPromotionInfo->GetPrereqOrPromotion8();
-		if(ePromotion8 != NO_PROMOTION)
-		{
-			if(isHasPromotion(ePromotion8))
-				bLacksOrPrereq = false;
-		}
-	}
-
-	// OR Promotion 9
-	if(bLacksOrPrereq)
-	{
-		PromotionTypes ePromotion9 = (PromotionTypes) pkPromotionInfo->GetPrereqOrPromotion9();
-		if(ePromotion9 != NO_PROMOTION)
-		{
-			if(isHasPromotion(ePromotion9))
-				bLacksOrPrereq = false;
-		}
-	}
-
-	if(bLacksOrPrereq)
-	{
-		return false;
+	    return false;
 	}
 
 	if(pkPromotionInfo->GetTechPrereq() != NO_TECH)
