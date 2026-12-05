@@ -1981,9 +1981,61 @@ function ConnectTerraContinents()
 	end
 end
 
+-- Binary min-heap of {sumElevation, elevation, order, plotID} entries for GetPathBetweenAreas
+local function HeapEntryLess(a, b)
+	if a[1] ~= b[1] then
+		return a[1] < b[1];
+	end
+	if a[2] ~= b[2] then
+		return a[2] < b[2];
+	end
+	return a[3] < b[3];
+end
+
+local function HeapPush(heap, entry)
+	local i = #heap + 1;
+	heap[i] = entry;
+	while i > 1 do
+		local parent = math.floor(i / 2);
+		if not HeapEntryLess(heap[i], heap[parent]) then
+			break;
+		end
+		heap[i], heap[parent] = heap[parent], heap[i];
+		i = parent;
+	end
+end
+
+local function HeapPop(heap)
+	local size = #heap;
+	if size == 0 then
+		return nil;
+	end
+	local top = heap[1];
+	heap[1] = heap[size];
+	heap[size] = nil;
+	size = size - 1;
+	local i = 1;
+	while true do
+		local smallest = i;
+		local left, right = 2 * i, 2 * i + 1;
+		if left <= size and HeapEntryLess(heap[left], heap[smallest]) then
+			smallest = left;
+		end
+		if right <= size and HeapEntryLess(heap[right], heap[smallest]) then
+			smallest = right;
+		end
+		if smallest == i then
+			break;
+		end
+		heap[i], heap[smallest] = heap[smallest], heap[i];
+		i = smallest;
+	end
+	return top;
+end
+
 function GetPathBetweenAreas(areaMap, areaA, areaB, findLowest, plotMatchFunc)
 	-- Using Dijkstra's algorithm
-	local mapW, mapH = Map.GetGridSize();
+	local _, mapH = Map.GetGridSize();
 
 	-- Initialize
 	local plots = {};
@@ -2021,27 +2073,32 @@ function GetPathBetweenAreas(areaMap, areaA, areaB, findLowest, plotMatchFunc)
 	end
 
 	-- Main loop
-	local lowestID = -1;
+	-- The next plot is the one with the lowest sumElevation, then the lowest elevation; on a full tie, the one pairs() visits first.
+	-- That is the order a linear scan of the table picked it in. A binary heap finds it in O(log n) instead of O(n).
+	-- pairs() order is fixed here: no key is added to the table from now on, only removed.
+	local queue = {};
+	local order = {};
+	local iOrder = 0;
+	for plotID, plotInfo in pairs(plots) do
+		iOrder = iOrder + 1;
+		order[plotID] = iOrder;
+		HeapPush(queue, {plotInfo.sumElevation, plotInfo.elevation, iOrder, plotID});
+	end
+
 	local lowest;
-	local attempts = 0;
-	while attempts < mapW * mapH do
-		lowestID, lowest = GetBestFromTable(plots,
-			function(a, b)
-				if not a or not b then
-					return a or b;
-				end
-				if a.sumElevation ~= b.sumElevation then
-					return a.sumElevation < b.sumElevation;
-				end
-				return a.elevation < b.elevation;
-			end
-		);
+	while true do
+		-- Skip entries left behind by a later, lower sumElevation for the same plot
+		local entry = HeapPop(queue);
+		while entry and (not plots[entry[4]] or plots[entry[4]].sumElevation ~= entry[1]) do
+			entry = HeapPop(queue);
+		end
+		lowest = entry and plots[entry[4]];
 
 		if not lowest or lowest.sumElevation == math.huge or lowest.areaID == areaB.id then
 			break;
 		end
 
-		plots[lowestID] = nil;
+		plots[entry[4]] = nil;
 		for nearPlot in Plot_GetPlotsInCircle(lowest.plot, 1) do
 			local nearID = Plot_GetID(nearPlot);
 			local nearPlotInfo = plots[nearID];
@@ -2050,6 +2107,7 @@ function GetPathBetweenAreas(areaMap, areaA, areaB, findLowest, plotMatchFunc)
 				if altSumElevation < nearPlotInfo.sumElevation then
 					plots[nearID].sumElevation = altSumElevation;
 					plots[nearID].previous = lowest;
+					HeapPush(queue, {altSumElevation, nearPlotInfo.elevation, order[nearID], nearID});
 				end
 			end
 		end
