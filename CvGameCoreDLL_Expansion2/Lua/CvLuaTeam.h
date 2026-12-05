@@ -21,25 +21,11 @@
 class CvLuaTeam : public CvLuaDynamicInstance<CvLuaTeam, CvTeam>
 {
 public:
-	//! Push all player instances to Lua
-	static void CustomRegister(lua_State* L) {
-		lua_newtable(L);
-		lua_pushvalue(L, -1);
-		lua_setglobal(L, "Teams");
-		for(int i = 0; i < MAX_TEAMS; ++i)
-		{
-			CvTeam* pkTeam = &(GET_TEAM((TeamTypes)i));
-			CvLuaTeam::Push(L, pkTeam);
-			lua_rawseti(L, -2, i);
-		}
-		lua_pop(L, 1);
-	}
-	//! Push CvTeam methods into table t
-	static void CreateFunctable(lua_State* L);
+	//! Registers the Lua functions into kType.
+	static void Register(ScriptingApiCollection::Object& kType);
 protected:
+	static int lGetByID(lua_State* L);
 
-	//! Protected Lua call to register all team instances.
-	static int pRegister(lua_State* L);
 
 	static int lIsNone(lua_State* L);
 

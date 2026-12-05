@@ -12,7 +12,7 @@
 
 #include "CvDiplomacyAIEnums.h"
 #include "CvWeightedVector.h"
-#include "CvStructs.h"
+#include "Lua/!CvScriptingUID.h"
 
 enum CLOSED_ENUM TradeableItems
 {
@@ -85,9 +85,10 @@ typedef vector<CvTradedItem> TradedItemList;
 //!  - These methods to create CvTradedItems have customized parameters so the external caller
 //!    doesn't need to know how the data is stored internally
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-class CvDeal
+class CvDeal : public UIDSystem::UIDObject<CvDeal>
 {
 public:
+	static const char* getTypeName() { return "Deal"; }
 	enum CLOSED_ENUM DealRenewStatus
 	{
 	    DEAL_RENEWABLE,
@@ -123,8 +124,6 @@ public:
 	bool m_bIsGift;
 
 	TradedItemList m_TradedItems;
-
-	AutoInvalidatedPointerList m_PointerList;
 
 	void ClearItems();
 	int GetNumItems();

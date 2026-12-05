@@ -813,6 +813,8 @@ CvPlayer::CvPlayer() :
 }
 CvPlayer::~CvPlayer()
 {
+	SCRIPTING_UID_INVALIDATE_NOW();
+	
 	if (MOD_UNIT_KILL_STATS && isMajorCiv() && GC.getAILogging())
 		GC.getMap().ExportUnitKillCount(GetID());
 
@@ -42560,11 +42562,11 @@ const CvUnit* CvPlayer::nextUnit(const CvUnit* pCurrent, bool bRev) const
 		if (iIdx > 0)
 			iIdx--;
 		else
-			iIdx = m_cities.GetCount() - 1;
+			iIdx = m_units.GetCount() - 1;
 	}
 	else
 	{
-		if (iIdx == m_cities.GetCount() - 1)
+		if (iIdx == m_units.GetCount() - 1)
 			iIdx = 0;
 		else
 			iIdx++;

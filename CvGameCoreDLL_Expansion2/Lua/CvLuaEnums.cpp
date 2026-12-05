@@ -16,19 +16,47 @@
 #include "../CvGameCoreDLLPCH.h"
 #include "../CustomMods.h"
 #include "!CvLuaApi.h"
-#include "CvLuaEnums.h"
+#include "!VpScriptingSupport.h"
 #include <CvEnums.h>
 #include "../CvDiplomacyAI.h"
 #include "../CvMinorCivAI.h"
 
-#define RegisterEnum(e) pRegisterEnum(L, #e, e)
-#define RegisterEnumUInt(e) pRegisterEnumUInt(L, #e, e)
+// Helpers for the flat list below: EnumStart selects the table that the following RegisterEnum calls write to.
+#define EnumStart(name) { ScriptingApiCollection::Object* pEnum = &coll->addGamecoreUtility(name)
+#define EnumEnd() }((void)0)
+#define RegisterEnum(e) pEnum->namedValue(#e, (int)(e))
 
-void CvLuaEnums::RegisterGlobals(lua_State* L)
+namespace CvLuaEnums {
+
+static void RegisterDynamicEnums(ScriptingApiCollection::Object& kEnum, const char* szTableName, const char* szIdField, const char* szNameField, const char* szCountName)
+{
+	Database::Connection& db = *GC.GetGameDatabase();
+	Database::Results kResults;
+
+	char zSQL[256];
+	sprintf_s(zSQL, 255, "select %s, %s from %s", szIdField, szNameField, szTableName);
+
+	if(db.Execute(kResults, zSQL))
+	{
+		while(kResults.Step())
+		{
+			const int value = kResults.GetInt(0);
+			const char* name = kResults.GetText(1);
+			kEnum.namedValue(name, value);
+		}
+	}
+
+	if(szCountName != NULL)
+	{
+		kEnum.namedValue(szCountName, db.Count(szTableName, false));
+	}
+}
+
+static void RegisterEnums(ScriptingApiCollection* coll)
 {
 	// Things from CvDefines.h
 	// Interface Dirty Bits
-	EnumStart(L, "InterfaceDirtyBits");
+	EnumStart("InterfaceDirtyBits");
 	RegisterEnum(SelectionCamera_DIRTY_BIT);
 	RegisterEnum(Fog_DIRTY_BIT);
 	RegisterEnum(Waypoints_DIRTY_BIT);
@@ -64,10 +92,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(Policies_DIRTY_BIT);
 	RegisterEnum(PlotData_DIRTY_BIT);
 	RegisterEnum(NUM_INTERFACE_DIRTY_BITS);
-	EnumEnd(L);
+	EnumEnd();
 
 	// City Update Types
-	EnumStart(L, "CityUpdateTypes");
+	EnumStart("CityUpdateTypes");
 	RegisterEnum(NO_CITY_UPDATE_TYPE);
 	RegisterEnum(CITY_UPDATE_TYPE_BANNER);
 	RegisterEnum(CITY_UPDATE_TYPE_SPECIALISTS);
@@ -75,10 +103,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(CITY_UPDATE_TYPE_ENEMY_IN_RANGE);
 	RegisterEnum(CITY_UPDATE_TYPE_GARRISON);
 	RegisterEnum(NUM_CITY_UPDATE_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	//Button Popup Types
-	EnumStart(L, "ButtonPopupTypes");
+	EnumStart("ButtonPopupTypes");
 	RegisterEnum(BUTTONPOPUP_TEXT);
 	RegisterEnum(BUTTONPOPUP_MAIN_MENU);
 	RegisterEnum(BUTTONPOPUP_CONFIRM_MENU);
@@ -199,11 +227,11 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(BUTTONPOPUP_LEAGUE_SPLASH);
 	RegisterEnum(BUTTONPOPUP_CHOOSE_ADMIRAL_PORT);
 
-	EnumEnd(L);
+	EnumEnd();
 
 
 	//YieldTypes
-	EnumStart(L, "YieldTypes");
+	EnumStart("YieldTypes");
 	RegisterEnum(NO_YIELD);
 	RegisterEnum(YIELD_FOOD);
 	RegisterEnum(YIELD_PRODUCTION);
@@ -218,10 +246,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(YIELD_POPULATION);
 	RegisterEnum(YIELD_CULTURE_LOCAL);
 	RegisterEnum(NUM_YIELD_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	//GameOptionTypes
-	EnumStart(L, "GameOptionTypes");
+	EnumStart("GameOptionTypes");
 	RegisterEnum(NO_GAMEOPTION);
 	RegisterEnum(GAMEOPTION_NO_CITY_RAZING);
 	RegisterEnum(GAMEOPTION_NO_BARBARIANS);
@@ -246,10 +274,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(GAMEOPTION_NO_TUTORIAL);
 	RegisterEnum(GAMEOPTION_NO_RELIGION);
 	RegisterEnum(NUM_GAMEOPTION_TYPES);
-
+	EnumEnd();
 
 	//DomainTypes
-	EnumStart(L, "DomainTypes");
+	EnumStart("DomainTypes");
 	RegisterEnum(NO_DOMAIN);
 	RegisterEnum(DOMAIN_SEA);
 	RegisterEnum(DOMAIN_AIR);
@@ -257,10 +285,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(DOMAIN_IMMOBILE);
 	RegisterEnum(DOMAIN_HOVER);
 	RegisterEnum(NUM_DOMAIN_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	//FeatureTypes
-	EnumStart(L, "FeatureTypes");
+	EnumStart("FeatureTypes");
 	RegisterEnum(NO_FEATURE);
 	RegisterEnum(FEATURE_ICE);
 	RegisterEnum(FEATURE_JUNGLE);
@@ -288,36 +316,36 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(FEATURE_KILIMANJARO);
 	RegisterEnum(FEATURE_SOLOMONS_MINES);
 	RegisterEnum(NUM_FEATURE_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	//FogOfWarModeTypes
-	EnumStart(L, "FogOfWarModeTypes");
+	EnumStart("FogOfWarModeTypes");
 	RegisterEnum(FOGOFWARMODE_OFF);
 	RegisterEnum(FOGOFWARMODE_NOVIS);
 	RegisterEnum(FOGOFWARMODE_UNEXPLORED);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "OrderTypes");
+	EnumStart("OrderTypes");
 	RegisterEnum(NO_ORDER);
 	RegisterEnum(ORDER_TRAIN);
 	RegisterEnum(ORDER_CONSTRUCT);
 	RegisterEnum(ORDER_CREATE);
 	RegisterEnum(ORDER_MAINTAIN);
 	RegisterEnum(NUM_ORDER_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	//PlotTypes
-	EnumStart(L, "PlotTypes");
+	EnumStart("PlotTypes");
 	RegisterEnum(NO_PLOT);
 	RegisterEnum(PLOT_MOUNTAIN); //deprecated
 	RegisterEnum(PLOT_HILLS);	//deprecated
 	RegisterEnum(PLOT_LAND);
 	RegisterEnum(PLOT_OCEAN);
 	RegisterEnum(NUM_PLOT_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	//TerrainTypes
-	EnumStart(L, "TerrainTypes");
+	EnumStart("TerrainTypes");
 	RegisterEnum(NO_TERRAIN);
 	RegisterEnum(TERRAIN_GRASS);
 	RegisterEnum(TERRAIN_PLAINS);
@@ -329,10 +357,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(TERRAIN_MOUNTAIN);
 	RegisterEnum(TERRAIN_HILL);
 	RegisterEnum(NUM_TERRAIN_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	//InterfaceModeTypes
-	EnumStart(L, "InterfaceModeTypes");
+	EnumStart("InterfaceModeTypes");
 	RegisterEnum(NO_INTERFACEMODE);
 	RegisterEnum(INTERFACEMODE_DEBUG);
 	RegisterEnum(INTERFACEMODE_SELECTION);
@@ -360,9 +388,9 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(INTERFACEMODE_ESTABLISH_TRADE_ROUTE);
 	RegisterEnum(INTERFACEMODE_SEALIFT);
 	RegisterEnum(NUM_INTERFACEMODE_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "NotificationTypes");
+	EnumStart("NotificationTypes");
 	CvNotificationXMLEntries* pkNotifications = GC.GetNotificationEntries();
 	if (pkNotifications)
 	{
@@ -370,13 +398,13 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 		{
 			CvNotificationEntry* pkEntry = pkNotifications->GetEntry(i);		
 			if (pkEntry)
-				pRegisterEnum(L, pkEntry->GetType(), (int)FStringHash(pkEntry->GetType()));
+				pEnum->namedValue(pkEntry->GetType(), (int)FStringHash(pkEntry->GetType()));
 		}
 	}
-	EnumEnd(L);
+	EnumEnd();
 
 	// ActivityTypes
-	EnumStart(L, "ActivityTypes");
+	EnumStart("ActivityTypes");
 	RegisterEnum(NO_ACTIVITY);
 	RegisterEnum(ACTIVITY_AWAKE);
 	RegisterEnum(ACTIVITY_HOLD);
@@ -385,17 +413,17 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(ACTIVITY_SENTRY);
 	RegisterEnum(ACTIVITY_INTERCEPT);
 	RegisterEnum(ACTIVITY_MISSION);
-	EnumEnd(L);
+	EnumEnd();
 
 	// MissionTypes
-	EnumStart(L, "MissionTypes");
+	EnumStart("MissionTypes");
 	RegisterEnum(NO_MISSION);
-	RegisterDynamicEnums(L, "Missions", "ID", "Type", "NUM_MISSION_TYPES");
-	EnumEnd(L);
+	RegisterDynamicEnums(*pEnum, "Missions", "ID", "Type", "NUM_MISSION_TYPES");
+	EnumEnd();
 
 
 	// ActionSubTypes
-	EnumStart(L, "ActionSubTypes");
+	EnumStart("ActionSubTypes");
 	RegisterEnum(ACTIONSUBTYPE_INTERFACEMODE);
 	RegisterEnum(ACTIONSUBTYPE_COMMAND);
 	RegisterEnum(ACTIONSUBTYPE_BUILD);
@@ -405,11 +433,11 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(ACTIONSUBTYPE_AUTOMATE);
 	RegisterEnum(ACTIONSUBTYPE_MISSION);
 	RegisterEnum(NUM_ACTIONSUBTYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 
 	// GameMessageTypes
-	EnumStart(L, "GameMessageTypes");
+	EnumStart("GameMessageTypes");
 	RegisterEnum(GAMEMESSAGE_NETWORK_READY);
 	RegisterEnum(GAMEMESSAGE_VERIFY_VERSION);
 	RegisterEnum(GAMEMESSAGE_VERSION_NACK);
@@ -503,10 +531,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(GAMEMESSAGE_SWAP_UNITS);
 	RegisterEnum(GAMEMESSAGE_SWAP_ORDER);
 	RegisterEnum(GAMEMESSAGE_AVOID_GROWTH);
-	EnumEnd(L);
+	EnumEnd();
 
 	// TaskTypes
-	EnumStart(L, "TaskTypes");
+	EnumStart("TaskTypes");
 	RegisterEnum(TASK_RAZE);
 	RegisterEnum(TASK_UNRAZE);
 	RegisterEnum(TASK_DISBAND);
@@ -531,10 +559,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(TASK_CREATE_PUPPET);
 	RegisterEnum(TASK_ANNEX_PUPPET);
 	RegisterEnum(NUM_TASK_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// CommandTypes
-	EnumStart(L, "CommandTypes");
+	EnumStart("CommandTypes");
 	RegisterEnum(COMMAND_PROMOTION);
 	RegisterEnum(COMMAND_UPGRADE);
 	RegisterEnum(COMMAND_AUTOMATE);
@@ -546,10 +574,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(COMMAND_GIFT);
 	RegisterEnum(COMMAND_HOTKEY);
 	RegisterEnum(NUM_COMMAND_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// DirectionTypes
-	EnumStart(L, "DirectionTypes");
+	EnumStart("DirectionTypes");
 	RegisterEnum(NO_DIRECTION);
 	RegisterEnum(DIRECTION_NORTHEAST);
 	RegisterEnum(DIRECTION_EAST);
@@ -558,10 +586,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(DIRECTION_WEST);
 	RegisterEnum(DIRECTION_NORTHWEST);
 	RegisterEnum(NUM_DIRECTION_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// DiploUIStateTypes
-	EnumStart(L, "DiploUIStateTypes");
+	EnumStart("DiploUIStateTypes");
 	RegisterEnum(NO_DIPLO_UI_STATE);
 
 	RegisterEnum(DIPLO_UI_STATE_DEFAULT_ROOT);
@@ -624,9 +652,9 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(DIPLO_UI_STATE_DISCUSS_END_WORK_WITH_US);
 
 	RegisterEnum(NUM_DIPLO_UI_STATES);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "FlowDirectionTypes");
+	EnumStart("FlowDirectionTypes");
 	RegisterEnum(NO_FLOWDIRECTION);
 
 	RegisterEnum(FLOWDIRECTION_NORTH);
@@ -644,15 +672,15 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(FLOWDIRECTION_NORTHWEST_MASK);
 	RegisterEnum(FLOWDIRECTION_SOUTHWEST_MASK);
 	RegisterEnum(FLOWDIRECTION_NORTHEAST_MASK);
-	EnumEnd(L);
+	EnumEnd();
 
 	// PolicyBranchTypes
-	EnumStart(L, "PolicyBranchTypes");
+	EnumStart("PolicyBranchTypes");
 	RegisterEnum(NO_POLICY_BRANCH_TYPE);
-	EnumEnd(L);
+	EnumEnd();
 
 	// FromUIDiploEventTypes
-	EnumStart(L, "FromUIDiploEventTypes");
+	EnumStart("FromUIDiploEventTypes");
 	RegisterEnum(NO_FROM_UI_DIPLO_EVENT);
 
 	RegisterEnum(FROM_UI_DIPLO_EVENT_HUMAN_DECLARES_WAR);
@@ -714,39 +742,39 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(FROM_UI_DIPLO_EVENT_MEAN_RESPONSE);
 
 	RegisterEnum(NUM_FROM_UI_DIPLO_EVENTS);
-	EnumEnd(L);
+	EnumEnd();
 
 	// CoopWarStates
-	EnumStart(L, "CoopWarStates");
+	EnumStart("CoopWarStates");
 	RegisterEnum(NO_COOP_WAR_STATE);
 	RegisterEnum(COOP_WAR_STATE_WARNED_TARGET);
 	RegisterEnum(COOP_WAR_STATE_REJECTED);
 	RegisterEnum(COOP_WAR_STATE_PREPARING);
 	RegisterEnum(COOP_WAR_STATE_ONGOING);
 	RegisterEnum(NUM_COOP_WAR_STATES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// ThreatTypes
-	EnumStart(L, "ThreatTypes");
+	EnumStart("ThreatTypes");
 	RegisterEnum(THREAT_NONE);
 	RegisterEnum(THREAT_MINOR);
 	RegisterEnum(THREAT_MAJOR);
 	RegisterEnum(THREAT_SEVERE);
 	RegisterEnum(THREAT_CRITICAL);
 	RegisterEnum(NUM_THREAT_VALUES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// DisputeLevelTypes
-	EnumStart(L, "DisputeLevelTypes");
+	EnumStart("DisputeLevelTypes");
 	RegisterEnum(DISPUTE_LEVEL_NONE);
 	RegisterEnum(DISPUTE_LEVEL_WEAK);
 	RegisterEnum(DISPUTE_LEVEL_STRONG);
 	RegisterEnum(DISPUTE_LEVEL_FIERCE);
 	RegisterEnum(NUM_DISPUTE_LEVELS);
-	EnumEnd(L);
+	EnumEnd();
 
 	// LeaderheadAnimationTypes
-	EnumStart(L, "LeaderheadAnimationTypes");
+	EnumStart("LeaderheadAnimationTypes");
 	RegisterEnum(NO_LEADERHEAD_ANIM);
 	RegisterEnum(LEADERHEAD_ANIM_INTRO);
 	RegisterEnum(LEADERHEAD_ANIM_NEUTRAL_HELLO);
@@ -763,10 +791,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(LEADERHEAD_ANIM_LETS_HEAR_IT);
 	RegisterEnum(LEADERHEAD_ANIM_YES);
 	RegisterEnum(LEADERHEAD_ANIM_NO);
-	EnumEnd(L);
+	EnumEnd();
 
 	// TradeableItems
-	EnumStart(L, "TradeableItems");
+	EnumStart("TradeableItems");
 	RegisterEnum(TRADE_ITEM_NONE);
 	RegisterEnum(TRADE_ITEM_GOLD);
 	RegisterEnum(TRADE_ITEM_GOLD_PER_TURN);
@@ -786,10 +814,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(TRADE_ITEM_VASSALAGE);
 	RegisterEnum(TRADE_ITEM_VASSALAGE_REVOKE);
 	RegisterEnum(NUM_TRADEABLE_ITEMS);
-	EnumEnd(L);
+	EnumEnd();
 
 	// EndTurnBlockingTypes
-	EnumStart(L, "EndTurnBlockingTypes");
+	EnumStart("EndTurnBlockingTypes");
 	RegisterEnum(NO_ENDTURN_BLOCKING_TYPE);
 	RegisterEnum(ENDTURN_BLOCKING_POLICY);
 	RegisterEnum(ENDTURN_BLOCKING_RESEARCH);
@@ -820,18 +848,18 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(ENDTURN_BLOCKING_EVENT_CHOICE);
 	RegisterEnum(ENDTURN_BLOCKING_CHOOSE_CITY_FATE);
 	RegisterEnum(NUM_ENDTURN_BLOCKING_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// ResourceUsageTypes
-	EnumStart(L, "ResourceUsageTypes");
+	EnumStart("ResourceUsageTypes");
 	RegisterEnum(RESOURCEUSAGE_BONUS);
 	RegisterEnum(RESOURCEUSAGE_STRATEGIC);
 	RegisterEnum(RESOURCEUSAGE_LUXURY);
 	RegisterEnum(NUM_RESOURCEUSAGE_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// CivApproachTypes
-	EnumStart(L, "CivApproachTypes");
+	EnumStart("CivApproachTypes");
 	RegisterEnum(CIV_APPROACH_WAR);
 	RegisterEnum(CIV_APPROACH_HOSTILE);
 	RegisterEnum(CIV_APPROACH_DECEPTIVE);
@@ -840,10 +868,10 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(CIV_APPROACH_NEUTRAL);
 	RegisterEnum(CIV_APPROACH_FRIENDLY);
 	RegisterEnum(NUM_CIV_APPROACHES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// MajorCivApproachTypes (retained for backwards compatibility, but recommended to use CivApproachTypes above)
-	EnumStart(L, "MajorCivApproachTypes");
+	EnumStart("MajorCivApproachTypes");
 	RegisterEnum(NO_MAJOR_CIV_APPROACH);
 	RegisterEnum(MAJOR_CIV_APPROACH_WAR);
 	RegisterEnum(MAJOR_CIV_APPROACH_HOSTILE);
@@ -853,9 +881,9 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(MAJOR_CIV_APPROACH_NEUTRAL);
 	RegisterEnum(MAJOR_CIV_APPROACH_FRIENDLY);
 	RegisterEnum(NUM_MAJOR_CIV_APPROACHES);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "AccomplishmentTypes");
+	EnumStart("AccomplishmentTypes");
 	RegisterEnum(ACCOMPLISHMENT_POLICY_BRANCH_ANCIENT);
 	RegisterEnum(ACCOMPLISHMENT_POLICY_BRANCH_MEDIEVAL);
 	RegisterEnum(ACCOMPLISHMENT_POLICY_BRANCH_INDUSTRIAL);
@@ -880,9 +908,9 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(ACCOMPLISHMENT_WARS_WON);
 	RegisterEnum(ACCOMPLISHMENT_CITY_CONVERTED);
 	RegisterEnum(ACCOMPLISHMENT_HISTORIC_EVENT);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "InstantYieldType");
+	EnumStart("InstantYieldType");
 	RegisterEnum(INSTANT_YIELD_TYPE_BIRTH);
 	RegisterEnum(INSTANT_YIELD_TYPE_DEATH);
 	RegisterEnum(INSTANT_YIELD_TYPE_PROPOSAL);
@@ -958,19 +986,19 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(INSTANT_YIELD_TYPE_SCIENCE_BUILDING_BOOST);
 	RegisterEnum(INSTANT_YIELD_TYPE_GP_GOLDEN_AGE);
 	RegisterEnum(NUM_INSTANT_YIELD_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "AggressivePostureTypes");
+	EnumStart("AggressivePostureTypes");
 	RegisterEnum(AGGRESSIVE_POSTURE_NONE);
 	RegisterEnum(AGGRESSIVE_POSTURE_LOW);
 	RegisterEnum(AGGRESSIVE_POSTURE_MEDIUM);
 	RegisterEnum(AGGRESSIVE_POSTURE_HIGH);
 	RegisterEnum(AGGRESSIVE_POSTURE_INCREDIBLE);
 	RegisterEnum(NUM_AGGRESSIVE_POSTURE_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// MinorCivTraitTypes
-	EnumStart(L, "MinorCivTraitTypes");
+	EnumStart("MinorCivTraitTypes");
 	RegisterEnum(NO_MINOR_CIV_TRAIT_TYPE);
 	RegisterEnum(MINOR_CIV_TRAIT_CULTURED);
 	RegisterEnum(MINOR_CIV_TRAIT_MILITARISTIC);
@@ -978,20 +1006,20 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(MINOR_CIV_TRAIT_MERCANTILE);
 	RegisterEnum(MINOR_CIV_TRAIT_RELIGIOUS);
 	RegisterEnum(NUM_MINOR_CIV_TRAIT_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// MinorCivPersonalityTypes
-	EnumStart(L, "MinorCivPersonalityTypes");
+	EnumStart("MinorCivPersonalityTypes");
 	RegisterEnum(NO_MINOR_CIV_PERSONALITY_TYPE);
 	RegisterEnum(MINOR_CIV_PERSONALITY_FRIENDLY);
 	RegisterEnum(MINOR_CIV_PERSONALITY_NEUTRAL);
 	RegisterEnum(MINOR_CIV_PERSONALITY_HOSTILE);
 	RegisterEnum(MINOR_CIV_PERSONALITY_IRRATIONAL);
 	RegisterEnum(NUM_MINOR_CIV_PERSONALITY_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// MinorCivQuestTypes
-	EnumStart(L, "MinorCivQuestTypes");
+	EnumStart("MinorCivQuestTypes");
 	RegisterEnum(NO_MINOR_CIV_QUEST_TYPE);
 	RegisterEnum(MINOR_CIV_QUEST_ROUTE);
 	RegisterEnum(MINOR_CIV_QUEST_KILL_CAMP);
@@ -1032,20 +1060,20 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(MINOR_CIV_QUEST_COUP);
 	RegisterEnum(MINOR_CIV_QUEST_ACQUIRE_CITY);
 	RegisterEnum(NUM_MINOR_CIV_QUEST_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	//Corps
-	EnumStart(L, "CorporationTypes");
+	EnumStart("CorporationTypes");
 	RegisterEnum(NO_CORPORATION);
-	EnumEnd(L);
+	EnumEnd();
 
 	//Contracts
-	EnumStart(L, "ContractTypes");
+	EnumStart("ContractTypes");
 	RegisterEnum(NO_CONTRACT);
-	EnumEnd(L);
+	EnumEnd();
 
 	// CityAIFocusTypes
-	EnumStart(L, "CityAIFocusTypes");
+	EnumStart("CityAIFocusTypes");
 	RegisterEnum(NO_CITY_AI_FOCUS_TYPE);
 	RegisterEnum(CITY_AI_FOCUS_TYPE_FOOD);
 	RegisterEnum(CITY_AI_FOCUS_TYPE_PRODUCTION);
@@ -1057,45 +1085,45 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(CITY_AI_FOCUS_TYPE_GOLD_GROWTH);
 	RegisterEnum(CITY_AI_FOCUS_TYPE_FAITH);
 	RegisterEnum(NUM_CITY_AI_FOCUS_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// AdvisorTypes
-	EnumStart(L, "AdvisorTypes");
+	EnumStart("AdvisorTypes");
 	RegisterEnum(NO_ADVISOR_TYPE);
 	RegisterEnum(ADVISOR_ECONOMIC);
 	RegisterEnum(ADVISOR_MILITARY);
 	RegisterEnum(ADVISOR_FOREIGN);
 	RegisterEnum(ADVISOR_SCIENCE);
 	RegisterEnum(NUM_ADVISOR_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// GenericWorldAnchorTypes
-	EnumStart(L, "GenericWorldAnchorTypes");
+	EnumStart("GenericWorldAnchorTypes");
 	RegisterEnum(NO_WORLD_ANCHOR);
 	RegisterEnum(WORLD_ANCHOR_NATURAL_WONDER);
 	RegisterEnum(WORLD_ANCHOR_SETTLER);
 	RegisterEnum(WORLD_ANCHOR_WORKER);
 	RegisterEnum(NUM_WORLD_ANCHORS);
-	EnumEnd(L);
+	EnumEnd();
 
 	// Game States
-	EnumStart(L, "GameStates");
-	pRegisterEnum(L, "MainMenu", 0);
-	pRegisterEnum(L, "MainGameView", 1);
-	pRegisterEnum(L, "GameLoad", 2);
-	pRegisterEnum(L, "LeaderHead", 3);
-	pRegisterEnum(L, "NUM_GAME_STATES", 4);
-	EnumEnd(L);
+	EnumStart("GameStates");
+	pEnum->namedValue("MainMenu", 0);
+	pEnum->namedValue("MainGameView", 1);
+	pEnum->namedValue("GameLoad", 2);
+	pEnum->namedValue("LeaderHead", 3);
+	pEnum->namedValue("NUM_GAME_STATES", 4);
+	EnumEnd();
 
 	// Gameplay Game States (not to be confused with the engine game states above)
-	EnumStart(L, "GameplayGameStateTypes");
+	EnumStart("GameplayGameStateTypes");
 	RegisterEnum(GAMESTATE_ON);
 	RegisterEnum(GAMESTATE_OVER);
 	RegisterEnum(GAMESTATE_EXTENDED);
-	EnumEnd(L);
+	EnumEnd();
 
 	//
-	EnumStart(L, "CombatPredictionTypes");
+	EnumStart("CombatPredictionTypes");
 	RegisterEnum(NO_COMBAT_PREDICTION);
 	RegisterEnum(COMBAT_PREDICTION_RANGED);
 	RegisterEnum(COMBAT_PREDICTION_STALEMATE);
@@ -1106,32 +1134,32 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(COMBAT_PREDICTION_MAJOR_DEFEAT);
 	RegisterEnum(COMBAT_PREDICTION_SMALL_DEFEAT);
 	RegisterEnum(NUM_COMBAT_PREDICTIONS);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "ChatTargetTypes");
+	EnumStart("ChatTargetTypes");
 	RegisterEnum(NO_CHATTARGET);
 	RegisterEnum(CHATTARGET_ALL);
 	RegisterEnum(CHATTARGET_TEAM);
 	RegisterEnum(CHATTARGET_PLAYER);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "ReligionTypes");
+	EnumStart("ReligionTypes");
 	RegisterEnum(NO_RELIGION);
 	RegisterEnum(RELIGION_PANTHEON);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "BeliefTypes");
+	EnumStart("BeliefTypes");
 	RegisterEnum(NO_BELIEF);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "FaithPurchaseTypes");
+	EnumStart("FaithPurchaseTypes");
 	RegisterEnum(NO_AUTOMATIC_FAITH_PURCHASE);
 	RegisterEnum(FAITH_PURCHASE_SAVE_PROPHET);
 	RegisterEnum(FAITH_PURCHASE_UNIT);
 	RegisterEnum(FAITH_PURCHASE_BUILDING);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "ResolutionDecisionTypes");
+	EnumStart("ResolutionDecisionTypes");
 	RegisterEnum(RESOLUTION_DECISION_NONE);
 	RegisterEnum(RESOLUTION_DECISION_YES_OR_NO);
 	RegisterEnum(RESOLUTION_DECISION_ANY_MEMBER);
@@ -1145,9 +1173,9 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(RESOLUTION_DECISION_CITY_CSD);
 	RegisterEnum(RESOLUTION_DECISION_MAJOR_CIV_MEMBER_IDEOLOGY);
 	RegisterEnum(NUM_RESOLUTION_DECISIONS);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "InfluenceLevelTypes");
+	EnumStart("InfluenceLevelTypes");
 	RegisterEnum(NO_INFLUENCE_LEVEL);
 	RegisterEnum(INFLUENCE_LEVEL_UNKNOWN);
 	RegisterEnum(INFLUENCE_LEVEL_EXOTIC);
@@ -1155,23 +1183,23 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(INFLUENCE_LEVEL_POPULAR);
 	RegisterEnum(INFLUENCE_LEVEL_INFLUENTIAL);
 	RegisterEnum(INFLUENCE_LEVEL_DOMINANT);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "InfluenceLevelTrend");
+	EnumStart("InfluenceLevelTrend");
 	RegisterEnum(INFLUENCE_TREND_FALLING);
 	RegisterEnum(INFLUENCE_TREND_STATIC);
 	RegisterEnum(INFLUENCE_TREND_RISING);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "PublicOpinionTypes");
+	EnumStart("PublicOpinionTypes");
 	RegisterEnum(NO_PUBLIC_OPINION);
 	RegisterEnum(PUBLIC_OPINION_CONTENT);
 	RegisterEnum(PUBLIC_OPINION_DISSIDENTS);
 	RegisterEnum(PUBLIC_OPINION_CIVIL_RESISTANCE);
 	RegisterEnum(PUBLIC_OPINION_REVOLUTIONARY_WAVE);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "StrengthTypes");
+	EnumStart("StrengthTypes");
 	RegisterEnum(STRENGTH_PATHETIC);
 	RegisterEnum(STRENGTH_WEAK);
 	RegisterEnum(STRENGTH_POOR);
@@ -1179,9 +1207,9 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(STRENGTH_STRONG);
 	RegisterEnum(STRENGTH_POWERFUL);
 	RegisterEnum(STRENGTH_IMMENSE);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "PeaceTreatyTypes");
+	EnumStart("PeaceTreatyTypes");
 	RegisterEnum(NO_PEACE_TREATY_TYPE);
 	RegisterEnum(PEACE_TREATY_WHITE_PEACE);
 	RegisterEnum(PEACE_TREATY_ARMISTICE);
@@ -1192,9 +1220,9 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(PEACE_TREATY_CESSION);
 	RegisterEnum(PEACE_TREATY_CAPITULATION);
 	RegisterEnum(PEACE_TREATY_UNCONDITIONAL_SURRENDER);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "CivOpinionTypes");
+	EnumStart("CivOpinionTypes");
 	RegisterEnum(CIV_OPINION_UNFORGIVABLE);
 	RegisterEnum(CIV_OPINION_ENEMY);
 	RegisterEnum(CIV_OPINION_COMPETITOR);
@@ -1202,9 +1230,9 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(CIV_OPINION_FAVORABLE);
 	RegisterEnum(CIV_OPINION_FRIEND);
 	RegisterEnum(CIV_OPINION_ALLY);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "ControlTypes");
+	EnumStart("ControlTypes");
 	RegisterEnum(NO_CONTROL);
 	RegisterEnum(CONTROL_CENTERONSELECTION);
 	RegisterEnum(CONTROL_SELECTYUNITTYPE);
@@ -1254,20 +1282,20 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(CONTROL_TOGGLE_AI_TAKEOVER);
 	RegisterEnum(CONTROL_SWITCH_TO_NEXT_PLAYER);
 	RegisterEnum(CONTROL_HUMAN_AI_PATH);
-	EnumEnd(L);
+	EnumEnd();
 
 	// TradeConnectionTypes
-	EnumStart(L, "TradeConnectionTypes");
+	EnumStart("TradeConnectionTypes");
 	RegisterEnum(TRADE_CONNECTION_INTERNATIONAL);
 	RegisterEnum(TRADE_CONNECTION_FOOD);
 	RegisterEnum(TRADE_CONNECTION_PRODUCTION);
 	RegisterEnum(TRADE_CONNECTION_WONDER_RESOURCE);
 	RegisterEnum(TRADE_CONNECTION_GOLD_INTERNAL);
 	RegisterEnum(NUM_TRADE_CONNECTION_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
 	// TerraformingEventTypes
-	EnumStart(L, "TerraformingEventTypes");
+	EnumStart("TerraformingEventTypes");
 	RegisterEnum(NO_TERRAFORMINGEVENT);
 	RegisterEnum(TERRAFORMINGEVENT_LOAD);
 	RegisterEnum(TERRAFORMINGEVENT_AREA);
@@ -1279,16 +1307,16 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(TERRAFORMINGEVENT_RIVER);
 	RegisterEnum(TERRAFORMINGEVENT_CITY);
 	RegisterEnum(NUM_TERRAFORMINGEVENT_TYPES);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "RoutePlanTypes");
+	EnumStart("RoutePlanTypes");
 	RegisterEnum(NO_PLANNED_ROUTE);
 	RegisterEnum(ROAD_PLANNING_EXCLUDE);
 	RegisterEnum(ROAD_PLANNING_INCLUDE);
 	RegisterEnum(ROAD_PLANNING_PRIORITY_CONSTRUCTION);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "WorkerPlanStatusTypes");
+	EnumStart("WorkerPlanStatusTypes");
 	RegisterEnum(WORKER_PLAN_STATUS_NONE);
 	RegisterEnum(WORKER_PLAN_STATUS_BUILT);
 	RegisterEnum(WORKER_PLAN_STATUS_IN_PROGRESS);
@@ -1300,77 +1328,19 @@ void CvLuaEnums::RegisterGlobals(lua_State* L)
 	RegisterEnum(WORKER_PLAN_STATUS_SUGGESTED);
 	RegisterEnum(WORKER_PLAN_STATUS_OUTSIDE_BORDERS);
 	RegisterEnum(WORKER_PLAN_STATUS_DISABLED);
-	EnumEnd(L);
+	EnumEnd();
 
-	EnumStart(L, "WorkerPlanSettingTypes");
+	EnumStart("WorkerPlanSettingTypes");
 	RegisterEnum(WORKER_PLAN_SETTING_SAFE_AUTOMATION);
 	RegisterEnum(WORKER_PLAN_SETTING_LEAVE_FORESTS);
 	RegisterEnum(WORKER_PLAN_SETTING_PLANS_ONLY);
 	RegisterEnum(WORKER_PLAN_SETTING_COMMIT_GREAT_PERSONS);
 	RegisterEnum(WORKER_PLAN_SETTING_LUXURIES_FIRST);
 	RegisterEnum(WORKER_PLAN_SETTING_STRATEGICS_FIRST);
-	EnumEnd(L);
+	EnumEnd();
 }
 //------------------------------------------------------------------------------
-void CvLuaEnums::pRegisterEnum(lua_State* L, const char* enumName, const int enumVal)
-{
-	lua_pushinteger(L, enumVal);
-	lua_setfield(L, -2, enumName);
-}
-//------------------------------------------------------------------------------
-void CvLuaEnums::pRegisterEnumUInt(lua_State* L, const char* enumName, const uint enumVal)
-{
-	lua_pushnumber(L, enumVal);
-	lua_setfield(L, -2, enumName);
-}
-//------------------------------------------------------------------------------
-void CvLuaEnums::EnumStart(lua_State* L, const char* enumType)
-{
-	lua_getglobal(L, enumType);
-	if(lua_isnil(L, -1))
-	{
-		lua_pop(L, 1);
-		lua_newtable(L);
-		lua_pushvalue(L, -1);
-		lua_setglobal(L, enumType);
-	}
-}
-//------------------------------------------------------------------------------
-void CvLuaEnums::EnumEnd(lua_State* L)
-{
-	lua_checkstack(L, 1);
-	lua_pop(L, 1);
-}
-//------------------------------------------------------------------------------
-void CvLuaEnums::RegisterDynamicEnums(lua_State* L, const char* szTableName, const char* szIdField, const char* szNameField, const char* szCountName)
-{
-	Database::Connection& db = *GC.GetGameDatabase();
-	Database::Results kResults;
 
-	char zSQL[256];
-	sprintf_s(zSQL, 255, "select %s, %s from %s", szIdField, szNameField, szTableName);
+REGISTER_SCRIPTING_LIBRARY(Enums, RegisterEnums);
 
-	if(db.Execute(kResults, zSQL))
-	{
-		while(kResults.Step())
-		{
-			const int value = kResults.GetInt(0);
-			const char* name = kResults.GetText(1);
-
-			lua_pushstring(L, name);
-			lua_pushvalue(L, -1);
-
-			lua_pushinteger(L, value);
-			lua_rawset(L, -4);
-
-			lua_rawseti(L, -2, value);
-		}
-	}
-
-	if(szCountName != NULL)
-	{
-		lua_pushstring(L, szCountName);
-		lua_pushinteger(L, db.Count(szTableName, false));
-		lua_rawset(L, -3);
-	}
-}
+} // namespace CvLuaEnums

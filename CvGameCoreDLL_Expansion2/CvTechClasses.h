@@ -16,6 +16,8 @@ class CvTechAI;
 
 #include "CvInfos.h"
 
+#include "Lua/!CvScriptingUID.h"
+
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  CLASS:      CvTechEntry
 //!  \brief		A single entry in the tech tree
@@ -295,11 +297,13 @@ FDataStream& operator<<(FDataStream&, const CvPlayerTechs&);
 //!  - One instance for each team of civs
 //!  - Accessed by any class that needs to check technology ownership
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-class CvTeamTechs
+class CvTeamTechs : public UIDSystem::UIDObject<CvTeamTechs>
 {
 public:
 	CvTeamTechs(void);
 	~CvTeamTechs(void);
+	static const char* getTypeName() { return "TeamTechs"; }
+	
 	void Init(CvTechXMLEntries* pTechs, CvTeam* pTeam);
 	void Uninit();
 	void Reset();
@@ -350,8 +354,6 @@ private:
 	int* m_paiTechCount;
 	CvTechXMLEntries* m_pTechs;
 	CvTeam* m_pTeam;
-public:
-	AutoInvalidatedPointerList m_PointerList;
 };
 FDataStream& operator<<(FDataStream&, const CvTeamTechs&);
 FDataStream& operator>>(FDataStream&, CvTeamTechs&);

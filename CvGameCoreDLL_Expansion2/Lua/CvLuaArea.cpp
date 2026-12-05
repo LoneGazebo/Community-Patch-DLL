@@ -12,12 +12,10 @@
 #include "../CustomMods.h"
 
 //Utility macro for registering methods
-#define Method(Name) lua_pushcclosure(L, l##Name, 0); lua_setfield(L, 1, #Name);
+#define Method(Name) kType.registerFunction(#Name, &l##Name);
 
-void CvLuaArea::CreateFunctable(lua_State* L)
+void CvLuaArea::Register(ScriptingApiCollection::Object& kType)
 {
-	lua_createtable(L,0,32);
-	
 	Method(IsNone);
 
 	Method(CalculateTotalBestNatureYield);
@@ -58,8 +56,8 @@ void CvLuaArea::CreateFunctable(lua_State* L)
 //bool isNone();
 int CvLuaArea::lIsNone(lua_State* L)
 {
-	const bool bExists = (GetInstance(L, false) != NULL);
-	lua_pushboolean(L, bExists);
+	const bool bDoesNotExist = (GetInstance(L, 1, false) == NULL);
+	lua_pushboolean(L, bDoesNotExist);
 
 	return 1;
 }
@@ -325,3 +323,4 @@ int CvLuaArea::lGetNumImprovements(lua_State* L)
 }
 
 LuaTypes_DefineInstanced( CvArea, CvLuaArea );
+REGISTER_SCRIPTING_LIBRARY(Area, CvLuaArea::RegisterType);

@@ -14,90 +14,68 @@
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 #include "CvGameCoreDLLPCH.h"
 #include "../CvGameCoreDLLPCH.h"
-#include "!CvLuaApi.h"
-#include "CvLuaGameInfo.h"
+#include "!VpScriptingSupport.h"
 
-//------------------------------------------------------------------------------
-void CvLuaGameInfo::RegisterGlobals(lua_State* L)
-{
-	//Register other game info structures.
-	luaVp_pcall(L, pRegisterActions);
-	luaVp_pcall(L, pRegisterTypesInfo);
-}
+namespace CvLuaGameInfo {
+	
+	static void pRegisterActions(ScriptingApiCollection* coll)
+	{	
+		std::vector<CvActionInfo*>& infos = GC.getActionInfo();
+		ScriptingApiCollection::Array& actions = coll->addGamecoreArray("GameInfoActions",infos.size());
+		
+		for(size_t row = 0; row<infos.size(); ++row)
+		{
+			CvActionInfo* pEntry = infos[row];
 
-//------------------------------------------------------------------------------
-int CvLuaGameInfo::pRegisterActions(lua_State* L)
-{
-	lua_newtable(L);
-	lua_pushvalue(L, -1);
-	lua_setglobal(L, "GameInfoActions");
+			actions.setVal( row, "MissionData", pEntry->getMissionData() );
+			actions.setVal( row, "CommandData", pEntry->getCommandData() );
 
-	const int t = lua_gettop(L);
-	int idx = 0;
+			actions.setVal( row, "AutomateType", pEntry->getAutomateType() );
+			actions.setVal( row, "InterfaceModeType", pEntry->getInterfaceModeType() );
+			actions.setVal( row, "MissionType", pEntry->getMissionType() );
+			actions.setVal( row, "CommandType", pEntry->getCommandType() );
+			actions.setVal( row, "ControlType", pEntry->getControlType() );
+			actions.setVal( row, "OriginalIndex", pEntry->getOriginalIndex() );
 
-	typedef std::vector<CvActionInfo*> ActionInfos;
-	ActionInfos& infos = GC.getActionInfo();
-	for(ActionInfos::const_iterator it = infos.begin(); it != infos.end(); ++it)
-	{
-		CvActionInfo* pEntry = (*it);
-		lua_createtable(L, 0, 0);
+			actions.setVal( row, "ConfirmCommand", pEntry->isConfirmCommand() );
+			actions.setVal( row, "Visible", pEntry->isVisible() );
+			actions.setVal( row, "SubType", (int)pEntry->getSubType() );
 
-		luaEx_quickset(L, -1, "MissionData", pEntry->getMissionData() );
-		luaEx_quickset(L, -1, "CommandData", pEntry->getCommandData() );
+			actions.setVal( row, "Type", pEntry->GetType() );
+			actions.setVal( row, "TextKey", pEntry->GetTextKey() );
 
-		luaEx_quickset(L, -1, "AutomateType", pEntry->getAutomateType() );
-		luaEx_quickset(L, -1, "InterfaceModeType", pEntry->getInterfaceModeType() );
-		luaEx_quickset(L, -1, "MissionType", pEntry->getMissionType() );
-		luaEx_quickset(L, -1, "CommandType", pEntry->getCommandType() );
-		luaEx_quickset(L, -1, "ControlType", pEntry->getControlType() );
-		luaEx_quickset(L, -1, "OriginalIndex", pEntry->getOriginalIndex() );
+			actions.setVal( row, "ActionInfoIndex", pEntry->getActionInfoIndex() );
+			actions.setVal( row, "HotKeyVal", pEntry->getHotKeyVal() );
+			actions.setVal( row, "HotKeyPriority", pEntry->getHotKeyPriority() );
+			actions.setVal( row, "HotKeyValAlt", pEntry->getHotKeyValAlt() );
+			actions.setVal( row, "HotKeyPriorityAlt", pEntry->getHotKeyPriorityAlt() );
+			actions.setVal( row, "OrderPriority", pEntry->getOrderPriority() );
 
-		luaEx_quickset(L, -1, "ConfirmCommand", pEntry->isConfirmCommand() );
-		luaEx_quickset(L, -1, "Visible", pEntry->isVisible() );
-		luaEx_quickset(L, -1, "SubType", (int)pEntry->getSubType() );
+			actions.setVal( row, "AltDown", pEntry->isAltDown() );
+			actions.setVal( row, "ShiftDown", pEntry->isShiftDown() );
+			actions.setVal( row, "CtrlDown", pEntry->isCtrlDown() );
+			actions.setVal( row, "AltDownAlt", pEntry->isAltDownAlt() );
+			actions.setVal( row, "ShiftDownAlt", pEntry->isShiftDownAlt() );
+			actions.setVal( row, "CtrlDownAlt", pEntry->isCtrlDownAlt() );
 
-		luaEx_quickset(L, -1, "Type", pEntry->GetType() );
-		luaEx_quickset(L, -1, "TextKey", pEntry->GetTextKey() );
-
-		luaEx_quickset(L, -1, "ActionInfoIndex", pEntry->getActionInfoIndex() );
-		luaEx_quickset(L, -1, "HotKeyVal", pEntry->getHotKeyVal() );
-		luaEx_quickset(L, -1, "HotKeyPriority", pEntry->getHotKeyPriority() );
-		luaEx_quickset(L, -1, "HotKeyValAlt", pEntry->getHotKeyValAlt() );
-		luaEx_quickset(L, -1, "HotKeyPriorityAlt", pEntry->getHotKeyPriorityAlt() );
-		luaEx_quickset(L, -1, "OrderPriority", pEntry->getOrderPriority() );
-
-		luaEx_quickset(L, -1, "AltDown", pEntry->isAltDown() );
-		luaEx_quickset(L, -1, "ShiftDown", pEntry->isShiftDown() );
-		luaEx_quickset(L, -1, "CtrlDown", pEntry->isCtrlDown() );
-		luaEx_quickset(L, -1, "AltDownAlt", pEntry->isAltDownAlt() );
-		luaEx_quickset(L, -1, "ShiftDownAlt", pEntry->isShiftDownAlt() );
-		luaEx_quickset(L, -1, "CtrlDownAlt", pEntry->isCtrlDownAlt() );
-
-		luaEx_quickset(L, -1, "HotKey", pEntry->getHotKeyString() );
-		luaEx_quickset(L, -1, "Help", pEntry->GetHelp() );
-		luaEx_quickset(L, -1, "DisabledHelp", pEntry->GetDisabledHelp() );
-
-		lua_rawseti(L, t, idx);
-
-		++idx;
+			actions.setVal( row, "HotKey", pEntry->getHotKeyString() );
+			actions.setVal( row, "Help", pEntry->GetHelp() );
+			actions.setVal( row, "DisabledHelp", pEntry->GetDisabledHelp() );
+		}
 	}
-
-	return 0;
-}
-//------------------------------------------------------------------------------
-int CvLuaGameInfo::pRegisterTypesInfo(lua_State* L)
-{
-	lua_newtable(L);
-	lua_pushvalue(L, -1);
-	lua_setglobal(L, "GameInfoTypes");
-
-	const CvGlobals::InfosMap& kInfosMap = GC.GetInfoTypes();
-	for(CvGlobals::InfosMap::const_iterator it = kInfosMap.begin();
-	        it != kInfosMap.end(); ++ it)
+	
+	static void pRegisterTypesInfo(ScriptingApiCollection* coll)
 	{
-		lua_pushinteger(L, (*it).second);
-		lua_setfield(L, -2, (*it).first.c_str());
-	}
+		ScriptingApiCollection::Object& map = coll->addGamecoreUtility("GameInfoTypes");
 
-	return 0;
+		const CvGlobals::InfosMap& kInfosMap = GC.GetInfoTypes();
+		for(CvGlobals::InfosMap::const_iterator it = kInfosMap.begin(); it != kInfosMap.end(); ++it)
+		{
+			map.namedValue(it->first.c_str(),(int)(it->second));
+		}
+	}
+	
+	REGISTER_SCRIPTING_LIBRARY(GameInfoTypes,pRegisterTypesInfo);
+	REGISTER_SCRIPTING_LIBRARY(GameInfoActions,pRegisterActions);
 }
+

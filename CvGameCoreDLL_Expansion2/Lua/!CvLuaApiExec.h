@@ -71,32 +71,32 @@ inline int luaEx_exec(lua_State* L,void(*func)()) {
 
 template<class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)() ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)() );
     return 1;
 }
 
 template<class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)() const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)() );
     return 1;
 }
 
 template<class T>
 int luaEx_exec(lua_State* L, void (T::*func)() ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)();
     return 0;
 }
 
 template<class T>
 int luaEx_exec(lua_State* L, void (T::*func)() const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)();
     return 0;
 }
@@ -115,32 +115,32 @@ int luaEx_exec(lua_State* L,void(*func)(A)) {
 
 template<class A, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1)) );
     return 1;
 }
 
 template<class A, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1)) );
     return 1;
 }
 
 template<class A, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1));
     return 0;
 }
 
 template<class A, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1));
     return 0;
 }
@@ -159,32 +159,32 @@ int luaEx_exec(lua_State* L,void(*func)(A, B)) {
 
 template<class A, class B, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A, B) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2)) );
     return 1;
 }
 
 template<class A, class B, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A, B) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2)) );
     return 1;
 }
 
 template<class A, class B, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A, B) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2));
     return 0;
 }
 
 template<class A, class B, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A, B) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2));
     return 0;
 }
@@ -203,32 +203,32 @@ int luaEx_exec(lua_State* L,void(*func)(A, B, C)) {
 
 template<class A, class B, class C, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A, B, C) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3)) );
     return 1;
 }
 
 template<class A, class B, class C, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A, B, C) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3)) );
     return 1;
 }
 
 template<class A, class B, class C, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A, B, C) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3));
     return 0;
 }
 
 template<class A, class B, class C, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A, B, C) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3));
     return 0;
 }
@@ -247,32 +247,32 @@ int luaEx_exec(lua_State* L,void(*func)(A, B, C, D)) {
 
 template<class A, class B, class C, class D, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A, B, C, D) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3), luaEx_to<D>(L,i0+4)) );
     return 1;
 }
 
 template<class A, class B, class C, class D, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A, B, C, D) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3), luaEx_to<D>(L,i0+4)) );
     return 1;
 }
 
 template<class A, class B, class C, class D, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A, B, C, D) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3), luaEx_to<D>(L,i0+4));
     return 0;
 }
 
 template<class A, class B, class C, class D, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A, B, C, D) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3), luaEx_to<D>(L,i0+4));
     return 0;
 }
@@ -291,32 +291,32 @@ int luaEx_exec(lua_State* L,void(*func)(A, B, C, D, E)) {
 
 template<class A, class B, class C, class D, class E, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A, B, C, D, E) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3), luaEx_to<D>(L,i0+4), luaEx_to<E>(L,i0+5)) );
     return 1;
 }
 
 template<class A, class B, class C, class D, class E, class R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(A, B, C, D, E) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3), luaEx_to<D>(L,i0+4), luaEx_to<E>(L,i0+5)) );
     return 1;
 }
 
 template<class A, class B, class C, class D, class E, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A, B, C, D, E) ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3), luaEx_to<D>(L,i0+4), luaEx_to<E>(L,i0+5));
     return 0;
 }
 
 template<class A, class B, class C, class D, class E, class T>
 int luaEx_exec(lua_State* L, void (T::*func)(A, B, C, D, E) const ) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    const T* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    const T* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(luaEx_to<A>(L,i0+1), luaEx_to<B>(L,i0+2), luaEx_to<C>(L,i0+3), luaEx_to<D>(L,i0+4), luaEx_to<E>(L,i0+5));
     return 0;
 }
@@ -355,8 +355,8 @@ function gen_bound_ret(const,tmpl,list,args,argsX)
     out = string.format([[
 template<%sclass R, class T>
 int luaEx_exec(lua_State* L, R (T::*func)(%s) %s) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    %sT* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    %sT* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     luaEx_push<R>( L, (inst->*func)(%s) );
     return 1;
 }]],opt1(tmpl),list,const,const,argsX);
@@ -367,8 +367,8 @@ function gen_bound_void(const,tmpl,list,args,argsX)
     out = string.format([[
 template<%sclass T>
 int luaEx_exec(lua_State* L, void (T::*func)(%s) %s) {
-    const int i0 = CvLuaGamecoreTypes::TypeGlobals<T>::IsStatic ? 0 : 1 ;
-    %sT* inst = CvLuaGamecoreTypes::TypeGlobals<T>::GetInstance(L,1);
+    const int i0 = VpScripting::TypeHelper<T>::IsStatic ? 0 : 1 ;
+    %sT* inst = VpScripting::TypeHelper<T>::GetInstance(L,1);
     (inst->*func)(%s);
     return 0;
 }]],opt1(tmpl),list,const,const,argsX);

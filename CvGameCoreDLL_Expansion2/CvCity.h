@@ -20,7 +20,7 @@
 #include "FAutoVariable.h"
 #include "CvPreGame.h"
 #include "CvSerialize.h"
-#include "CvStructs.h"
+#include "Lua/!CvScriptingUID.h"
 
 // 0 = center of city, 1-6 = the edge of city on points, 7-12 = one tile out
 #define NUM_CITY_BUILDING_DISPLAY_SLOTS (13)
@@ -71,12 +71,13 @@ struct SPlotStats
 	int iCityConnectionCount;
 };
 
-class CvCity
+class CvCity : public UIDSystem::UIDObject<CvCity>
 {
-
 public:
 	CvCity();
 	virtual ~CvCity();
+	static const char* getTypeName() { return "City"; }
+	
 
 	enum eUpdateMode {
 		YIELD_UPDATE_NONE, //don't do any bookkeeping
@@ -2279,8 +2280,6 @@ private:
 	// Prevent copying due to dynamic memory allocation
 	CvCity(const CvCity&);
 	CvCity& operator=(const CvCity&);
-public:
-	AutoInvalidatedPointerList m_PointerList;
 };
 
 namespace FSerialization

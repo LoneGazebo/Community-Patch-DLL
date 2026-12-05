@@ -21,12 +21,11 @@
 #pragma warning(disable:4800 ) //forcing value to bool 'true' or 'false'
 
 //Utility macro for registering methods
-#define Method(Name) lua_pushcclosure(L, l##Name, 0); lua_setfield(L, 1, #Name);
+#define Method(Name) kType.registerFunction(#Name, &l##Name);
 
 //------------------------------------------------------------------------------
-void CvLuaUnit::CreateFunctable(lua_State* L)
+void CvLuaUnit::Register(ScriptingApiCollection::Object& kType)
 {
-	lua_createtable(L,0,600);
 	
 	Method(IsNone);
 	Method(Convert);
@@ -650,7 +649,7 @@ void CvLuaUnit::CreateFunctable(lua_State* L)
 //bool isNone();
 int CvLuaUnit::lIsNone(lua_State* L)
 {
-	const bool bDoesNotExist = (GetInstance(L, false) == NULL);
+	const bool bDoesNotExist = (GetInstance(L, 1, false) == NULL);
 	lua_pushboolean(L, bDoesNotExist);
 
 	return 1;
@@ -6702,3 +6701,4 @@ LUAAPIIMPL(Unit, IsAdjacentToTerrain)
 LUAAPIIMPL(Unit, IsWithinDistanceOfTerrain)
 
 LuaTypes_DefineInstanced( CvUnit, CvLuaUnit );
+REGISTER_SCRIPTING_LIBRARY(Unit, CvLuaUnit::RegisterType);

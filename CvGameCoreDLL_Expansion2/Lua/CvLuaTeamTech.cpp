@@ -17,12 +17,11 @@
 #include "CvLuaTeamTech.h"
 
 //Utility macro for registering methods
-#define Method(Name) lua_pushcclosure(L, l##Name, 0); lua_setfield(L, 1, #Name);
+#define Method(Name) kType.registerFunction(#Name, &l##Name);
 
 //------------------------------------------------------------------------------
-void CvLuaTeamTech::CreateFunctable(lua_State* L)
+void CvLuaTeamTech::Register(ScriptingApiCollection::Object& kType)
 {
-	lua_createtable(L,0,25);
 	
 	Method(SetHasTech);
 	Method(HasTech);
@@ -219,3 +218,4 @@ int CvLuaTeamTech::lSetEurekaCounter(lua_State* L)
 }
 
 LuaTypes_DefineInstanced( CvTeamTechs, CvLuaTeamTech );
+REGISTER_SCRIPTING_LIBRARY(TeamTechs, CvLuaTeamTech::RegisterType);

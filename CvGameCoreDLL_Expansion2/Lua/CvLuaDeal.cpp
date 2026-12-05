@@ -16,14 +16,13 @@
 #pragma warning(disable:4800 ) //forcing value to bool 'true' or 'false'
 
 //Utility macro for registering methods
-#define Method(Name) lua_pushcclosure(L, l##Name, 0); lua_setfield(L, 1, #Name);
+#define Method(Name) kType.registerFunction(#Name, &l##Name);
 
 TradedItemList::iterator CvLuaDeal::m_iterator;
 
 //------------------------------------------------------------------------------
-void CvLuaDeal::CreateFunctable(lua_State* L)
+void CvLuaDeal::Register(ScriptingApiCollection::Object& kType)
 {
-	lua_createtable(L,0,70);
 	
 	Method(ClearItems);
 	Method(GetNumItems);
@@ -438,3 +437,4 @@ int CvLuaDeal::lChangeThirdPartyEmbargoDuration(lua_State* L)
 }
 
 LuaTypes_DefineInstanced( CvDeal, CvLuaDeal );
+REGISTER_SCRIPTING_LIBRARY(Deal, CvLuaDeal::RegisterType);

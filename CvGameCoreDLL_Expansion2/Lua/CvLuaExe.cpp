@@ -1,5 +1,7 @@
 #include "CvGameCoreDLLPCH.h"
-#include "CvLuaExe.h"
+// Add every function registered here to LuaCATS/Exe.d.lua as well.
+#include "!CvLuaApi.h"
+#include "!VpScriptingSupport.h"
 #include "../Exe/CvExe.h"
 
 namespace
@@ -32,108 +34,61 @@ int PushResultFromUIThread(lua_State* L, Exe::Reason (*pfnCall)())
 }
 } // namespace
 
-//------------------------------------------------------------------------------
-void CvLuaExe::RegisterGlobals(lua_State* L)
-{
-	lua_getglobal(L, "Exe");
-
-	if (lua_isnil(L, -1))
-	{
-		lua_pop(L, 1);
-		lua_createtable(L, 0, 11);
-		lua_pushvalue(L, -1);
-		lua_setglobal(L, "Exe");
-	}
-
-	lua_pushcclosure(L, lGetBuildName, 0);
-	lua_setfield(L, -2, "GetBuildName");
-
-	lua_pushcclosure(L, lCanScheduleResync, 0);
-	lua_setfield(L, -2, "CanScheduleResync");
-
-	lua_pushcclosure(L, lTryScheduleResync, 0);
-	lua_setfield(L, -2, "TryScheduleResync");
-
-	lua_pushcclosure(L, lCanDisableEngineYieldIconManager, 0);
-	lua_setfield(L, -2, "CanDisableEngineYieldIconManager");
-
-	lua_pushcclosure(L, lTryDisableEngineYieldIconManager, 0);
-	lua_setfield(L, -2, "TryDisableEngineYieldIconManager");
-
-	lua_pushcclosure(L, lCanEnableTunerInMultiplayer, 0);
-	lua_setfield(L, -2, "CanEnableTunerInMultiplayer");
-
-	lua_pushcclosure(L, lTryEnableTunerInMultiplayer, 0);
-	lua_setfield(L, -2, "TryEnableTunerInMultiplayer");
-
-	lua_pushcclosure(L, lCanGrowUICommandStream, 0);
-	lua_setfield(L, -2, "CanGrowUICommandStream");
-
-	lua_pushcclosure(L, lTryGrowUICommandStream, 0);
-	lua_setfield(L, -2, "TryGrowUICommandStream");
-
-	lua_pushcclosure(L, lCanGetUICommandStreamUsage, 0);
-	lua_setfield(L, -2, "CanGetUICommandStreamUsage");
-
-	lua_pushcclosure(L, lTryGetUICommandStreamUsage, 0);
-	lua_setfield(L, -2, "TryGetUICommandStreamUsage");
-
-	lua_pop(L, 1);
-}
+namespace CvLuaExe {
 
 //------------------------------------------------------------------------------
-int CvLuaExe::lGetBuildName(lua_State* L)
+static int lGetBuildName(lua_State* L)
 {
 	lua_pushstring(L, Exe::GetBuildName());
 	return 1;
 }
 
-int CvLuaExe::lCanScheduleResync(lua_State* L)
+static int lCanScheduleResync(lua_State* L)
 {
 	return PushResultFromUIThread(L, Exe::CanScheduleResync);
 }
 
-int CvLuaExe::lTryScheduleResync(lua_State* L)
+static int lTryScheduleResync(lua_State* L)
 {
 	return PushResultFromUIThread(L, Exe::TryScheduleResync);
 }
 
-int CvLuaExe::lCanDisableEngineYieldIconManager(lua_State* L)
+static int lCanDisableEngineYieldIconManager(lua_State* L)
 {
 	return PushResultFromUIThread(L, Exe::CanDisableEngineYieldIconManager);
 }
 
-int CvLuaExe::lTryDisableEngineYieldIconManager(lua_State* L)
+static int lTryDisableEngineYieldIconManager(lua_State* L)
 {
 	return PushResultFromUIThread(L, Exe::TryDisableEngineYieldIconManager);
 }
 
-int CvLuaExe::lCanEnableTunerInMultiplayer(lua_State* L)
+static int lCanEnableTunerInMultiplayer(lua_State* L)
 {
 	return PushResultFromUIThread(L, Exe::CanEnableTunerInMultiplayer);
 }
 
-int CvLuaExe::lTryEnableTunerInMultiplayer(lua_State* L)
+static int lTryEnableTunerInMultiplayer(lua_State* L)
 {
 	return PushResultFromUIThread(L, Exe::TryEnableTunerInMultiplayer);
 }
 
-int CvLuaExe::lCanGrowUICommandStream(lua_State* L)
+static int lCanGrowUICommandStream(lua_State* L)
 {
 	return PushResultFromUIThread(L, Exe::CanGrowUICommandStream);
 }
 
-int CvLuaExe::lTryGrowUICommandStream(lua_State* L)
+static int lTryGrowUICommandStream(lua_State* L)
 {
 	return PushResultFromUIThread(L, Exe::TryGrowUICommandStream);
 }
 
-int CvLuaExe::lCanGetUICommandStreamUsage(lua_State* L)
+static int lCanGetUICommandStreamUsage(lua_State* L)
 {
 	return PushResultFromUIThread(L, Exe::CanGetUICommandStreamUsage);
 }
 
-int CvLuaExe::lTryGetUICommandStreamUsage(lua_State* L)
+static int lTryGetUICommandStreamUsage(lua_State* L)
 {
 	if (gDLL->IsGameCoreThread())
 	{
@@ -159,3 +114,24 @@ int CvLuaExe::lTryGetUICommandStreamUsage(lua_State* L)
 
 	return 2;
 }
+
+//------------------------------------------------------------------------------
+static void RegisterExe(ScriptingApiCollection* coll)
+{
+	ScriptingApiCollection::Object& exe = coll->addGamecoreUtility("Exe");
+	exe.registerFunction("GetBuildName", lGetBuildName);
+	exe.registerFunction("CanScheduleResync", lCanScheduleResync);
+	exe.registerFunction("TryScheduleResync", lTryScheduleResync);
+	exe.registerFunction("CanDisableEngineYieldIconManager", lCanDisableEngineYieldIconManager);
+	exe.registerFunction("TryDisableEngineYieldIconManager", lTryDisableEngineYieldIconManager);
+	exe.registerFunction("CanEnableTunerInMultiplayer", lCanEnableTunerInMultiplayer);
+	exe.registerFunction("TryEnableTunerInMultiplayer", lTryEnableTunerInMultiplayer);
+	exe.registerFunction("CanGrowUICommandStream", lCanGrowUICommandStream);
+	exe.registerFunction("TryGrowUICommandStream", lTryGrowUICommandStream);
+	exe.registerFunction("CanGetUICommandStreamUsage", lCanGetUICommandStreamUsage);
+	exe.registerFunction("TryGetUICommandStreamUsage", lTryGetUICommandStreamUsage);
+}
+
+REGISTER_SCRIPTING_LIBRARY(Exe, RegisterExe);
+
+} // namespace CvLuaExe

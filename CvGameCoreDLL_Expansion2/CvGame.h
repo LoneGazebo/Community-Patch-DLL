@@ -52,6 +52,7 @@ public:
 class CvGame
 {
 public:
+	static const char* getTypeName() { return "Game"; }
 	CvGame();
 	~CvGame();
 

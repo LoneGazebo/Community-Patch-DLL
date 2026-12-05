@@ -27,14 +27,14 @@ end);
 
 function postinit( core )
 	local vpreg = REGISTRY.vpdllinternals ;
-	core.LuaTypes = {} ;
-	for tag,tab in pairs(vpreg) do
-		if tab.__hint then
-			vpreg[tab.__hint] = tab ;
-			core[tab.__hint] = tab.__meta.__index ;
-			core.LuaTypes[tab.__hint] = tab.__meta.__index ;
-		end
-	end
+--	core.LuaTypes = {} ;
+--	for tag,tab in pairs(vpreg) do
+--		if tab.__hint then
+--			vpreg[tab.__hint] = tab ;
+--			core[tab.__hint] = tab.__meta.__index ;
+--			core.LuaTypes[tab.__hint] = tab.__meta.__index ;
+--		end
+--	end
 	
 	include("GamecorePostProcess.lua");
 	do_gamecore_post(core,vpreg);

@@ -188,6 +188,7 @@ typedef std::map<PlayerTypes, std::map<int, int>> UnitKillCount;
 class CvMap
 {
 public:
+	static const char* getTypeName() { return "Map"; }
 
 	CvMap();
 	virtual ~CvMap();
@@ -231,7 +232,6 @@ public:
 	CvArea* findBiggestArea(bool bWater);
 	CvLandmass* findBiggestLandmass(bool bWater);
 
-	int getMapFractalFlags();
 	bool findWater(CvPlot* pPlot, int iRange, bool bFreshWater);
 
 	inline int isPlot(int iX, int iY) const

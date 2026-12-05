@@ -14,15 +14,14 @@
 #pragma warning(disable:4800 ) //forcing value to bool 'true' or 'false'
 
 //Utility macro for registering methods
-#define Method(Name) lua_pushcclosure(L, l##Name, 0); lua_setfield(L, 1, #Name);
+#define Method(Name) kType.registerFunction(#Name, &l##Name);
 
 
 //using namespace CvLuaArgs;
 
 //------------------------------------------------------------------------------
-void CvLuaCity::CreateFunctable(lua_State* L)
+void CvLuaCity::Register(ScriptingApiCollection::Object& kType)
 {
-	lua_createtable(L,0,750);
 	
 	Method(IsNone);
 	Method(Kill);
@@ -768,7 +767,7 @@ void CvLuaCity::CreateFunctable(lua_State* L)
 //bool isNone();
 int CvLuaCity::lIsNone(lua_State* L)
 {
-	const bool bDoesNotExist = (GetInstance(L, false) == NULL);
+	const bool bDoesNotExist = (GetInstance(L, 1, false) == NULL);
 	lua_pushboolean(L, bDoesNotExist);
 
 	return 1;
@@ -7061,3 +7060,4 @@ int CvLuaCity::lGetCompetitiveSpawnUnitType(lua_State* L)
 }
 
 LuaTypes_DefineInstanced( CvCity, CvLuaCity );
+REGISTER_SCRIPTING_LIBRARY(City, CvLuaCity::RegisterType);

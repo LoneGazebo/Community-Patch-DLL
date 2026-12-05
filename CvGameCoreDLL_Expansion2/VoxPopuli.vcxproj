@@ -447,10 +447,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Use</PrecompiledHeader>
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">CvGameCoreDLLPCH.h</PrecompiledHeaderFile>
     </ClCompile>
-    <ClCompile Include="CvFractal.cpp">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Use</PrecompiledHeader>
-      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">CvGameCoreDLLPCH.h</PrecompiledHeaderFile>
-    </ClCompile>
     <ClCompile Include="CvGame.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Use</PrecompiledHeader>
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">CvGameCoreDLLPCH.h</PrecompiledHeaderFile>
@@ -871,7 +867,6 @@
     <ClInclude Include="CvEspionageClasses.h" />
     <ClInclude Include="CvEventLog.h" />
     <ClInclude Include="CvFlavorManager.h" />
-    <ClInclude Include="CvFractal.h" />
     <ClInclude Include="CvGame.h" />
     <ClInclude Include="CvGameCoreDLL.h" />
     <ClInclude Include="CvGameCoreDLLPCH.h" />
@@ -947,21 +942,21 @@
     <ClInclude Include="SqliteLogger.h" />
     <ClInclude Include="SqliteLoggerRegistrations.h" />
     <ClInclude Include="HHMods.h" />
+    <ClInclude Include="Lua\!CvLuaApi.h" />
+    <ClInclude Include="Lua\!CvLuaApiExec.h" />
+    <ClInclude Include="Lua\!CvLuaApiInstanceTemplates.h" />
+    <ClInclude Include="Lua\!CvScriptingUID.h" />
+    <ClInclude Include="Lua\!VpScriptingClasses.h" />
+    <ClInclude Include="Lua\!VpScriptingSupport.h" />
     <ClInclude Include="Lua\CvLuaArea.h" />
     <ClInclude Include="Lua\CvLuaArgsHandle.h" />
     <ClInclude Include="Lua\CvLuaCity.h" />
     <ClInclude Include="Lua\CvLuaDeal.h" />
-    <ClInclude Include="Lua\CvLuaEnums.h" />
-    <ClInclude Include="Lua\CvLuaExe.h" />
-    <ClInclude Include="Lua\CvLuaFractal.h" />
     <ClInclude Include="Lua\CvLuaGame.h" />
-    <ClInclude Include="Lua\CvLuaGameInfo.h" />
     <ClInclude Include="Lua\CvLuaLeague.h" />
     <ClInclude Include="Lua\CvLuaMap.h" />
     <ClInclude Include="Lua\CvLuaPlayer.h" />
     <ClInclude Include="Lua\CvLuaPlot.h" />
-    <ClInclude Include="Lua\CvLuaScopedIndirectInstance.h" />
-    <ClInclude Include="Lua\CvLuaScopedInstance.h" />
     <ClInclude Include="Lua\CvLuaSupport.h" />
     <ClInclude Include="Lua\CvLuaTeam.h" />
     <ClInclude Include="Lua\CvLuaTeamTech.h" />
