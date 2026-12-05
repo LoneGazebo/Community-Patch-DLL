@@ -13487,6 +13487,10 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 								continue;
 						}
 
+						// This civ has no unit of this class
+						if (eFreeUnit == NO_UNIT)
+							continue;
+
 						for (iFreeUnitLoop = 0; iFreeUnitLoop < iNumFreeUnits; iFreeUnitLoop++)
 						{
 							SpawnFreeUnit(eFreeUnit);
