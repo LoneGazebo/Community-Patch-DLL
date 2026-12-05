@@ -6,7 +6,7 @@ SET Text = 'Military Land Units start with the [COLOR_POSITIVE_TEXT]{TXT_KEY_PRO
 WHERE Tag = 'TXT_KEY_TRAIT_RIVER_EXPANSION';
 
 UPDATE Language_en_US
-SET Text = 'The Minuteman is very powerful as it requires 50% less expereince to unlock the Range Promotion, thanks to Barrage I. Combined with Ignoring Rough Terrain you can position many Minutemen quickly and strike Cities or Units many times while being safe from ranged retaliation. Make sure to finish off units with them to gain Golden Age Points. Minuteman are also excellent in defense as they can retreat in Rough terrain and fire in the same turn.[NEWLINE][NEWLINE]Barrage Promotion Line is heavily recommeded thanks to the easy access to Range Promotion. Make Minutemen the core of your army at the cost of Melee and Siege Units.'
+SET Text = 'The Minuteman requires significantly less experience to unlock the [COLOR_POSITIVE_TEXT]Range[ENDCOLOR] Promotion, thanks to starting with [COLOR_POSITIVE_TEXT]Barrage I[ENDCOLOR], so this promotion line is strongly recommended. Try to build them rather than upgrading existing units to take advantage of getting the free [COLOR_POSITIVE_TEXT]Barrage I[ENDCOLOR] Promotion.[NEWLINE][NEWLINE]The [COLOR_POSITIVE_TEXT]Ignores Terrain Cost[ENDCOLOR] Promotion allows them to move onto Hills and fire on the same turn which can be used to push through rough terrain while getting first strike on enemy units. When possible try to finish off units with them to gain [ICON_GOLDEN_AGE] Golden Age Points and avoid facing mounted units in open terrain as this is their main weakness.'
 WHERE Tag = 'TXT_KEY_UNIT_AMERICAN_MINUTEMAN_STRATEGY';
 
 --------------------
