@@ -442,6 +442,7 @@ bool CvCityStrategyAI::SetSpecialization(CitySpecializationTypes eSpecialization
 
 		// Turn on new specialization
 		SpecializationFlavorChange(true, m_eSpecialization);
+		FlavorUpdate();
 
 		// May want to reconsider production
 		m_pCity->AI_setChooseProductionDirty(true);
@@ -733,7 +734,6 @@ void CvCityStrategyAI::ChooseProduction(BuildingTypes eIgnoreBldg, UnitTypes eIg
 		if(iTempWeight > 0)
 		{						
 			m_BuildablesPrecheck.push_back(buildable, iTempWeight);
-			kPlayer.GetMilitaryAI()->BumpNumberOfTimesOpsBuildSkippedOver();
 		}
 	}
 	// Next units for sneak attack armies
@@ -904,7 +904,6 @@ void CvCityStrategyAI::ChooseProduction(BuildingTypes eIgnoreBldg, UnitTypes eIg
 		case NOT_A_CITY_BUILDABLE:
 			UNREACHABLE(); // m_BuildablesPrecheck is never supposed to have these items.
 		case CITY_BUILDABLE_UNIT_FOR_OPERATION: //promised unit
-		case CITY_BUILDABLE_UNIT_FOR_ARMY: //useful unit
 			{
 				UnitTypes eUnitType = (UnitTypes) selection.m_iIndex;
 				bool bCitySameAsMuster = false;
@@ -924,6 +923,19 @@ void CvCityStrategyAI::ChooseProduction(BuildingTypes eIgnoreBldg, UnitTypes eIg
 					else
 						LogInvalidItem(selection, iNewWeight);
 				}
+				break;
+			}
+		case CITY_BUILDABLE_UNIT_FOR_ARMY: //useful unit
+			{
+				UnitTypes eUnitType = (UnitTypes) selection.m_iIndex;
+				int iNewWeight = GetUnitProductionAI()->CheckUnitBuildSanity(eUnitType, false, m_BuildablesPrecheck.GetWeight(iI), false, false);
+				if (iNewWeight > 0)
+				{
+					selection.m_iValue = iNewWeight;
+					m_Buildables.push_back(selection, iNewWeight);
+				}
+				else
+					LogInvalidItem(selection, iNewWeight);
 				break;
 			}
 		case CITY_BUILDABLE_UNIT: //any unit
@@ -991,6 +1003,7 @@ void CvCityStrategyAI::ChooseProduction(BuildingTypes eIgnoreBldg, UnitTypes eIg
 		m_Buildables = m_BuildablesPrecheck;
 
 	bool bPushedOrderForSettler = false;
+	bool bPushedOrderForOperation = false;
 	if (!m_Buildables.empty())
 	{
 		int iRushIfMoreThanXTurns = /*15*/ GD_INT_GET(AI_ATTEMPT_RUSH_OVER_X_TURNS_TO_BUILD);
@@ -1112,6 +1125,7 @@ void CvCityStrategyAI::ChooseProduction(BuildingTypes eIgnoreBldg, UnitTypes eIg
 				if (selection.m_eBuildableType == CITY_BUILDABLE_UNIT_FOR_OPERATION)
 				{
 					kPlayer.GetMilitaryAI()->ResetNumberOfTimesOpsBuildSkippedOver();
+					bPushedOrderForOperation = true;
 				}
 				break;
 			}
@@ -1144,6 +1158,9 @@ void CvCityStrategyAI::ChooseProduction(BuildingTypes eIgnoreBldg, UnitTypes eIg
 		kPlayer.GetMilitaryAI()->ResetNumberOfTimesSettlerBuildSkippedOver();
 	else
 		kPlayer.GetMilitaryAI()->BumpNumberOfTimesSettlerBuildSkippedOver();
+
+	if (eUnitForOperation != NO_UNIT && !bPushedOrderForOperation)
+		kPlayer.GetMilitaryAI()->BumpNumberOfTimesOpsBuildSkippedOver();
 }
 
 /// Pick the next build for a city (unit, building)
@@ -1192,7 +1209,6 @@ CvCityBuildable CvCityStrategyAI::ChooseHurry(bool bUnitOnly, bool bFaithPurchas
 					{
 						buildable.m_iValue = iTempWeight;
 						m_BuildablesPrecheck.push_back(buildable, iTempWeight);
-						kPlayer.GetMilitaryAI()->BumpNumberOfTimesOpsBuildSkippedOver();
 					}
 				}
 			}

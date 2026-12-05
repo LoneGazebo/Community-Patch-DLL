@@ -101,7 +101,7 @@ void CvCityAI::AI_chooseProduction(bool bInterruptWonders, bool bInterruptBuildi
 			bAlreadyBuildingWonder = true;
 		if (bAlreadyBuildingWonder && !bInterruptWonders)
 			return;
-		else if (!bInterruptBuildings)
+		else if (!bAlreadyBuildingWonder && !bInterruptBuildings)
 			return;
 	}
 
