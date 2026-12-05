@@ -37,7 +37,7 @@ function Map.IsWrapX() end
 function Map.IsWrapY() end
 
 --- @param iOption integer
---- @return integer
+--- @return integer|nil
 function Map.GetCustomOption(iOption) end
 
 --- Get a random integer between `0` and `iRange - 1` inclusive
