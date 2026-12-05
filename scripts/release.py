@@ -67,10 +67,11 @@ BUG_REPORT_YML = PROJECT_DIR / ".github" / "ISSUE_TEMPLATE" / "bug_report_v5.yml
 BUILD_DIR = PROJECT_DIR / "Build"
 OUTPUT_DIR = PROJECT_DIR / "Output"
 
-# Inno Setup paths (common installation locations)
+# Inno Setup paths (common installation locations; "Install for me only" puts it under %LOCALAPPDATA%\Programs)
 INNO_SETUP_PATHS = [
     Path(r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe"),
     Path(r"C:\Program Files\Inno Setup 6\ISCC.exe"),
+    Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Inno Setup 6" / "ISCC.exe",
     Path(r"C:\Program Files (x86)\Inno Setup 5\ISCC.exe"),
     Path(r"C:\Program Files\Inno Setup 5\ISCC.exe"),
 ]
