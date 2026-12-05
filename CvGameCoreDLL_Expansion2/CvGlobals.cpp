@@ -2859,29 +2859,67 @@ static const char* GetOnlyFilename( const char* in )
 	return ret == NULL ? in : ( ret + 1 ) ;
 }
 
-// --- Call-site-verified raw stack scan -------------------------------------
+// --- Crash-time call stack (EBP chain + call-site-verified scan) -----------
 // Why not dbghelp StackWalk64/SymInitialize: the dominant field crash class
 // is 32-bit address-space exhaustion (largest free Sub2G block under 1 MB;
 // issues 13262/13270/13344). Under that condition LoadLibrary(dbghelp) and
 // its working-buffer allocations fail (verified under exhaustion in a test
 // harness), and for the frequent eip=0 execute-AV signature StackWalk64 has
-// no valid starting frame at all. The raw scan allocates NOTHING (stack
-// buffers only), needs no PDBs at runtime, and recovers caller candidates
-// even from eip=0. False-positive risk (stale values that pass the
-// preceded-by-call test) is acceptable for a first-pass triage line and is
-// filtered offline against the official PDB, exactly like the dumps are.
+// no valid starting frame at all. This walker allocates NOTHING (stack
+// buffers only) and needs no PDBs at runtime:
+//  - eip outside every module (typically 0, a call through a NULL pointer):
+//    the call left its return address at [esp], which is the caller.
+//  - EBP chain: exact for code built with frame pointers (Debug /Oy-, most
+//    system DLLs). Release /Oy code uses EBP as a general register; the
+//    chain then stops at the first link that is not a verified call site.
+//  - Scan: call-site-verified values above esp outside the chain. These are
+//    candidates (stale return addresses from earlier, deeper calls pass the
+//    call-site test too); they are filtered offline against the official PDB.
+//    Repeats of a recent value are counted, not listed, so a stale flood
+//    (deep recursion leftovers) cannot crowd the real outer frames out.
 
-// Does the byte sequence immediately before 'addr' decode as an x86 CALL?
-// Covers E8 rel32 (5 bytes), FF /2 r/m32 (2..7 bytes), 9A ptr16:32 (7 bytes).
-static bool IsPrecededByCall(const unsigned char* addr)
+// Bytes taken by an x86 ModRM byte plus its SIB byte and displacement.
+static int ModRmOperandLength(const unsigned char* pModRm)
 {
-	if (addr[-5] == 0xE8) return true;                       // call rel32
-	if (addr[-7] == 0x9A) return true;                       // call far
+	const int iMod = pModRm[0] >> 6;
+	const int iRm = pModRm[0] & 7;
+	int n = 1;
+	if (iMod == 3)
+		return n;
+	if (iRm == 4)
+	{
+		++n; // SIB
+		if (iMod == 0 && (pModRm[1] & 7) == 5)
+			n += 4;
+	}
+	else if (iMod == 0 && iRm == 5)
+		n += 4;
+	if (iMod == 1)
+		n += 1;
+	else if (iMod == 2)
+		n += 4;
+	return n;
+}
+
+// Does a call instruction end exactly at 'addr' (inside module hMod)?
+// E8 rel32 whose target lies in the same module, FF /2 r/m32 with its full
+// ModRM/SIB/displacement encoding (2..7 bytes), or 9A ptr16:32 (7 bytes).
+static bool IsPrecededByCall(const unsigned char* addr, HMODULE hMod)
+{
+	if (addr[-5] == 0xE8) // call rel32
+	{
+		const unsigned char* pTarget = addr + *(const int*)(addr - 4);
+		HMODULE hTarget = NULL;
+		if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+		                       (LPCSTR)pTarget, &hTarget) && hTarget == hMod)
+			return true;
+	}
+	if (addr[-7] == 0x9A) return true; // call far
 	for (int len = 2; len <= 7; ++len)
 	{
 		const unsigned char* p = addr - len;
-		if (p[0] == 0xFF && ((p[1] >> 3) & 7) == 2) return true; // call r/m32
-		if (len >= 3 && p[0] == 0x66 && p[1] == 0xFF && ((p[2] >> 3) & 7) == 2) return true;
+		if (p[0] == 0xFF && ((p[1] >> 3) & 7) == 2 && 1 + ModRmOperandLength(p + 1) == len)
+			return true; // call r/m32
 	}
 	return false;
 }
@@ -2896,9 +2934,78 @@ static bool IsRangeReadable(const void* p, SIZE_T n)
 	return ((const unsigned char*)p + n) <= ((const unsigned char*)mi.BaseAddress + mi.RegionSize);
 }
 
-// Appends up to nMax call-site-verified return-address candidates from the
-// crash-time stack as "module+0xRVA" lines. Zero heap allocation; safe under
-// address-space exhaustion. Returns the number of frames appended.
+// Is dwVal a return address: inside a loaded module's code, directly after
+// a call instruction? Fills the module handle and RVA.
+static bool IsReturnAddress(DWORD dwVal, HMODULE& hMod, DWORD& dwRva)
+{
+	if (dwVal < 0x10000)
+		return false; // below any module
+	hMod = NULL;
+	if (!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+	                        (LPCSTR)(UINT_PTR)dwVal, &hMod))
+		return false; // not inside any loaded module
+	dwRva = dwVal - (DWORD)(UINT_PTR)hMod;
+	if (dwRva < 0x1000)
+		return false; // inside the PE headers, not code
+	if (!IsRangeReadable((const unsigned char*)(UINT_PTR)dwVal - 8, 8))
+		return false;
+	return IsPrecededByCall((const unsigned char*)(UINT_PTR)dwVal, hMod);
+}
+
+// Appends one "  module+0xRVA  (how, esp+0xOFFSET)" line.
+static bool AppendStackLine(char* szOut, size_t cchOut, size_t& used, HMODULE hMod, DWORD dwRva,
+                            const char* szHow, DWORD dwEspOffset)
+{
+	char szMod[MAX_PATH] = "???";
+	GetModuleFileNameA(hMod, szMod, MAX_PATH);
+	int n = _snprintf_s(szOut + used, cchOut - used, _TRUNCATE, "  %s+0x%08x  (%s, esp+0x%x)\n",
+	                    GetOnlyFilename(szMod), dwRva, szHow, dwEspOffset);
+	if (n < 0)
+		return false; // output buffer full
+	used += n;
+	return true;
+}
+
+static const int STACK_SCAN_RECENT = 8; // repeat-suppression window
+static const int STACK_SCAN_BELOW_CHAIN = 8; // most lines from below the first EBP link
+
+// Scans [dwFrom, dwTo) for call-site-verified values, appending them as
+// "scan" lines; a value equal to one of the last few listed is counted in
+// iRepeats instead.
+static void AppendScanRange(char* szOut, size_t cchOut, size_t& used, int& nFound, int nMax, DWORD dwEsp,
+                            DWORD dwFrom, DWORD dwTo, DWORD* pRecent, int& iRecent, int& iRepeats)
+{
+	// Hard cap so a corrupt ESP cannot spin the filter: 16k DWORDs = 64 KB.
+	int iScanBudget = 16384;
+	for (DWORD dwAddr = dwFrom; dwAddr + 4 <= dwTo && iScanBudget-- > 0 && nFound < nMax; dwAddr += 4)
+	{
+		if (!IsRangeReadable((const void*)(UINT_PTR)dwAddr, sizeof(DWORD)))
+			break; // walked off the committed stack
+		DWORD dwVal = *(const DWORD*)(UINT_PTR)dwAddr;
+		HMODULE hMod = NULL;
+		DWORD dwRva = 0;
+		if (!IsReturnAddress(dwVal, hMod, dwRva))
+			continue;
+		bool bRepeat = false;
+		for (int i = 0; i < STACK_SCAN_RECENT; ++i)
+			if (pRecent[i] == dwVal)
+				bRepeat = true;
+		if (bRepeat)
+		{
+			++iRepeats;
+			continue;
+		}
+		pRecent[iRecent++ % STACK_SCAN_RECENT] = dwVal;
+		if (!AppendStackLine(szOut, cchOut, used, hMod, dwRva, "scan", dwAddr - dwEsp))
+			break;
+		++nFound;
+	}
+}
+
+// Appends up to nMax return addresses from the crash-time stack, innermost
+// first, as "module+0xRVA" lines tagged with how each was found. Zero heap
+// allocation; safe under address-space exhaustion. Returns the number of
+// frames appended.
 static int AppendStackScan(char* szOut, size_t cchOut, const CONTEXT* pCtx, int nMax)
 {
 	size_t used = strlen(szOut);
@@ -2907,44 +3014,87 @@ static int AppendStackScan(char* szOut, size_t cchOut, const CONTEXT* pCtx, int 
 	// Crash-time stack bounds: ESP from the exception context, stack top from
 	// the TEB (NT_TIB::StackBase) - the filter runs on the faulting thread.
 	NT_TIB* pTib = (NT_TIB*)NtCurrentTeb();
-	DWORD* pStack = (DWORD*)(pCtx->Esp & ~(DWORD)3);
-	DWORD* pStackTop = (DWORD*)pTib->StackBase;
+	const DWORD dwEsp = pCtx->Esp & ~(DWORD)3;
+	const DWORD dwTop = (DWORD)(UINT_PTR)pTib->StackBase;
+	DWORD dwFrom = dwEsp; // everything below has been accounted for
 
-	// Hard caps so a corrupt ESP cannot spin the filter: 16k DWORDs = 64 KB.
-	int iScanBudget = 16384;
+	DWORD aRecent[STACK_SCAN_RECENT] = {0};
+	int iRecent = 0;
+	int iRepeats = 0;
+	HMODULE hMod = NULL;
+	DWORD dwRva = 0;
 
-	for (DWORD* p = pStack; p < pStackTop && iScanBudget-- > 0 && nFound < nMax; ++p)
+	// eip outside every module: [esp] is the return address of the call that
+	// jumped there.
+	HMODULE hEip = NULL;
+	if (!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+	                        (LPCSTR)(UINT_PTR)pCtx->Eip, &hEip) &&
+	    dwEsp + 4 <= dwTop && IsRangeReadable((const void*)(UINT_PTR)dwEsp, sizeof(DWORD)) &&
+	    IsReturnAddress(*(const DWORD*)(UINT_PTR)dwEsp, hMod, dwRva) &&
+	    AppendStackLine(szOut, cchOut, used, hMod, dwRva, "caller of invalid eip", 0))
 	{
-		if (!IsRangeReadable(p, sizeof(DWORD)))
-			break; // walked off the committed stack
-
-		DWORD dwVal = *p;
-		if (dwVal < 0x10000)
-			continue; // below any module
-
-		HMODULE hMod = NULL;
-		if (!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-		                        (LPCSTR)(UINT_PTR)dwVal, &hMod))
-			continue; // not inside any loaded module
-
-		DWORD dwRva = dwVal - (DWORD)(UINT_PTR)hMod;
-		if (dwRva < 0x1000)
-			continue; // inside the PE headers, not code
-
-		if (!IsRangeReadable((const unsigned char*)(UINT_PTR)dwVal - 8, 8))
-			continue;
-		if (!IsPrecededByCall((const unsigned char*)(UINT_PTR)dwVal))
-			continue; // not a plausible return address
-
-		char szMod[MAX_PATH] = "???";
-		GetModuleFileNameA(hMod, szMod, MAX_PATH);
-
-		int n = _snprintf_s(szOut + used, cchOut - used, _TRUNCATE, "  %s+0x%08x\n",
-		                    GetOnlyFilename(szMod), dwRva);
-		if (n < 0)
-			break; // output buffer full
-		used += n;
+		aRecent[iRecent++] = *(const DWORD*)(UINT_PTR)dwEsp;
 		++nFound;
+		dwFrom = dwEsp + 4;
+	}
+
+	// Length of the EBP chain (no output yet), so the scan below its first
+	// link cannot take the lines the chain needs: a crashing function with a
+	// large uninitialised frame holds nothing but stale values there.
+	int nChain = 0;
+	for (DWORD dwLink = pCtx->Ebp; nChain < nMax && (dwLink & 3) == 0 && dwLink >= dwFrom && dwLink + 8 <= dwTop &&
+	     IsRangeReadable((const void*)(UINT_PTR)dwLink, 8); )
+	{
+		const DWORD dwNextLink = ((const DWORD*)(UINT_PTR)dwLink)[0];
+		if (!IsReturnAddress(((const DWORD*)(UINT_PTR)dwLink)[1], hMod, dwRva))
+			break;
+		++nChain;
+		if (dwNextLink <= dwLink)
+			break;
+		dwLink = dwNextLink;
+	}
+
+	// EBP chain. Values below its first link are scanned first, up to
+	// STACK_SCAN_BELOW_CHAIN lines: frames of functions without a frame
+	// pointer (Release DLL code) sit between esp and the first
+	// frame-pointer frame.
+	DWORD dwEbp = pCtx->Ebp;
+	bool bChainStarted = false;
+	while (nFound < nMax && (dwEbp & 3) == 0 && dwEbp >= dwFrom && dwEbp + 8 <= dwTop &&
+	       IsRangeReadable((const void*)(UINT_PTR)dwEbp, 8))
+	{
+		const DWORD dwNextEbp = ((const DWORD*)(UINT_PTR)dwEbp)[0];
+		const DWORD dwRet = ((const DWORD*)(UINT_PTR)dwEbp)[1];
+		if (!IsReturnAddress(dwRet, hMod, dwRva))
+			break; // not a frame-pointer frame: EBP is a general register here
+		if (!bChainStarted)
+		{
+			int nBelow = nMax - nFound - nChain; // keep the chain's lines free
+			if (nBelow > STACK_SCAN_BELOW_CHAIN)
+				nBelow = STACK_SCAN_BELOW_CHAIN;
+			if (nBelow < 0)
+				nBelow = 0;
+			const int nBelowMax = nFound + nBelow;
+			AppendScanRange(szOut, cchOut, used, nFound, nBelowMax, dwEsp, dwFrom, dwEbp + 4, aRecent, iRecent, iRepeats);
+			bChainStarted = true;
+		}
+		if (nFound >= nMax || !AppendStackLine(szOut, cchOut, used, hMod, dwRva, "ebp", dwEbp + 4 - dwEsp))
+			break;
+		aRecent[iRecent++ % STACK_SCAN_RECENT] = dwRet;
+		++nFound;
+		dwFrom = dwEbp + 8;
+		if (dwNextEbp <= dwEbp)
+			break; // a chain only grows toward the stack base
+		dwEbp = dwNextEbp;
+	}
+
+	// Past the chain (or without one): scan the rest of the stack.
+	AppendScanRange(szOut, cchOut, used, nFound, nMax, dwEsp, dwFrom, dwTop, aRecent, iRecent, iRepeats);
+	if (iRepeats > 0)
+	{
+		int n = _snprintf_s(szOut + used, cchOut - used, _TRUNCATE, "  (%d repeated candidates omitted)\n", iRepeats);
+		if (n > 0)
+			used += n;
 	}
 	szOut[used] = '\0';
 	return nFound;
@@ -3136,13 +3286,13 @@ LONG WINAPI CustomFilter(EXCEPTION_POINTERS* ExceptionInfo)
 			bAddressSpaceLow ? " (note: address space nearly exhausted, see largest free block below)" : "");
 	}
 
-	// Call-site-verified stack scan: full list into crashes.log; the popup
-	// later shows only the first frames so its height stays bounded. Uses
-	// only stack memory - works under address-space exhaustion and for the
-	// eip=0 signature where a real unwinder has no starting frame.
+	// Crash-time call stack: full list into crashes.log; the popup later
+	// shows only the first frames so its height stays bounded. Uses only
+	// stack memory - works under address-space exhaustion and for the eip=0
+	// signature where a real unwinder has no starting frame.
 	char szStackTrace[2048];
 	_snprintf_s(szStackTrace, _countof(szStackTrace), _TRUNCATE,
-		"Stack (return-address candidates, module+RVA, innermost first):\n");
+		"Stack (module+RVA, innermost first; ebp = frame-pointer chain, scan = candidate, may be stale):\n");
 	int iStackFrames = 0;
 	if (ExceptionInfo && ExceptionInfo->ContextRecord)
 		iStackFrames = AppendStackScan(szStackTrace, _countof(szStackTrace), ExceptionInfo->ContextRecord, 24);
