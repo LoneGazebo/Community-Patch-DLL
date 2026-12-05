@@ -126,6 +126,9 @@ The precompiled header needs more memory than the `/Zm` value allows. The projec
 ### Build stops responding at end of pass 2
 Delete the hidden `.vs` folder and the `BuildOutput`/`BuildTemp` folders, then reopen the solution.
 
+### Building without Git
+Every build first runs `update_commit_id.bat` (`.sh` on Linux), which writes the DLL's version from `git describe`. Without Git, or in a folder that is not a Git repository (GitHub's "Download ZIP"), it takes the version from `commit_id_archive.txt` instead, which source downloads fill in: the DLL then reports the same version as a build in the repository, with `Archive` in place of `Clean` or `Dirty` (for example `Release-5.5-10-g1e2d17936 Archive`, or `No-Tag 1e2d17936 Archive` when no tag is reachable). A copy without that reports `No-Git unknown Source`.
+
 ## Alternative: Clang Build
 
 If you prefer not to use the MSVC toolchain in Visual Studio, there are Python-based clang build scripts available:

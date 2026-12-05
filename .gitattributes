@@ -10,3 +10,5 @@
 *.lua		eol=crlf
 *.xml		eol=crlf
 *.sql		eol=crlf
+*.sh		eol=lf
+commit_id_archive.txt	export-subst
