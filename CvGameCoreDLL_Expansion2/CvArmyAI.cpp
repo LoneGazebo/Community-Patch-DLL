@@ -581,7 +581,7 @@ void CvArmyAI::AddUnit(int iUnitID, int iSlotNum, bool bIsRequired)
 	}
 
 	// remove this unit from an army if it is already in one
-	thisPlayer.removeFromArmy(pThisUnit->getArmyID(), GetID());
+	thisPlayer.removeFromArmy(pThisUnit->getArmyID(), iUnitID);
 
 	// check for potential upgrade
 	if (pThisUnit->CanUpgradeRightNow(false))
