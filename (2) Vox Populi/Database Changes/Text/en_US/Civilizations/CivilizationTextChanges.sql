@@ -71,7 +71,7 @@ SET Text = 'Killing enemy Units grants 150% of their [ICON_STRENGTH] Strength as
 WHERE Tag = 'TXT_KEY_TRAIT_CULTURE_FROM_KILLS';
 
 UPDATE Language_en_US
-SET Text = 'The {TXT_KEY_UNIT_AZTEC_JAGUAR} is the Aztec unique unit, replacing the {TXT_KEY_UNIT_WARRIOR}. It is much stronger, especially in forests and jungles, and can heal when defeating an enemy unit.'
+SET Text = 'The Jaguar has a large bonus when attacking units at or below 50% health. Combined with the large healing after defeating an enemy unit, it makes them perfect for finishing off wounded enemies on the frontline. Therefore, they benefit a lot from ranged units softening up their targets first. The lack of [ICON_RES_IRON] Iron requirement allows you to mass produce Jaguars to overwhelm your enemies and trigger your Unique Ability to generate yields from killing Units and trigger [ICON_GOLDEN_AGE] Golden Ages by winning wars.'
 WHERE Tag = 'TXT_KEY_UNIT_AZTEC_JAGUAR_STRATEGY';
 
 --------------------
