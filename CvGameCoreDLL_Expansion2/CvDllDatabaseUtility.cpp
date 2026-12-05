@@ -528,6 +528,125 @@ void CvDllDatabaseUtility::DatabaseRemapper()
 }
 
 //------------------------------------------------------------------------------
+// The checks and Database.log lines of Database::Connection::ValidateFKConstraints, with one change: a parent
+// that is not a table of the main database (the localization views such as Language_en_US) is copied once
+// into an indexed temp table. Checked against the view itself, SQLite rebuilds the view's index for every
+// foreign key that points at it, which was most of the time the check took.
+static bool ValidateFKConstraints(Database::Connection& kDB)
+{
+	kDB.LogMessage("Validating Foreign Key Constraints...");
+
+	std::vector<std::string> vTables;
+	{
+		Database::Results kTables;
+		if (!kDB.Execute(kTables, "select name from sqlite_master where type = 'table'"))
+			return false;
+		while (kTables.Step())
+			vTables.push_back(kTables.GetText(0));
+	}
+	std::vector<std::string> vSortedTables(vTables);
+	std::sort(vSortedTables.begin(), vSortedTables.end());
+
+	char szSQL[512];
+
+	// Copy the parents first, while no other statement is open
+	std::map<std::string, std::string> mapParentCopies; // "parent.column" -> temp table holding that column
+	for (std::vector<std::string>::const_iterator itTable = vTables.begin(); itTable != vTables.end(); ++itTable)
+	{
+		sprintf_s(szSQL, "pragma foreign_key_list(%s);", itTable->c_str());
+		Database::Results kForeignKeys;
+		if (kDB.Execute(kForeignKeys, szSQL))
+		{
+			while (kForeignKeys.Step())
+			{
+				const std::string strParent = kForeignKeys.GetText(2);
+				if (!std::binary_search(vSortedTables.begin(), vSortedTables.end(), strParent))
+					mapParentCopies[strParent + "." + kForeignKeys.GetText(4)] = std::string();
+			}
+		}
+	}
+	uint uiCopy = 0;
+	for (std::map<std::string, std::string>::iterator itCopy = mapParentCopies.begin(); itCopy != mapParentCopies.end(); ++itCopy)
+	{
+		const std::string::size_type uiDot = itCopy->first.rfind('.');
+		const std::string strParent = itCopy->first.substr(0, uiDot);
+		const std::string strColumn = itCopy->first.substr(uiDot + 1);
+		char szCopy[64];
+		sprintf_s(szCopy, "ValidateFKParent%u", uiCopy++);
+		// "create table ... as select" keeps the column's affinity, NULLs and duplicates, so "not in" finds the same rows
+		sprintf_s(szSQL, "create temp table %s as select \"%s\" as Value from %s;", szCopy, strColumn.c_str(), strParent.c_str());
+		if (kDB.Execute(szSQL))
+		{
+			itCopy->second = szCopy;
+			sprintf_s(szSQL, "create index temp.%s_Value on %s(Value);", szCopy, szCopy);
+			kDB.Execute(szSQL);
+		}
+		// Without a copy the check below reads the parent itself, and fails or passes as before
+	}
+
+	bool bValid = true;
+	bool bChecked = true;
+	char szMessage[1024];
+	for (std::vector<std::string>::const_iterator itTable = vTables.begin(); itTable != vTables.end() && bChecked; ++itTable)
+	{
+		const char* szTable = itTable->c_str();
+		sprintf_s(szSQL, "pragma foreign_key_list(%s);", szTable);
+		Database::Results kForeignKeys;
+		if (!kDB.Execute(kForeignKeys, szSQL))
+		{
+			bValid = false;
+			break;
+		}
+
+		while (kForeignKeys.Step())
+		{
+			const std::string strParent = kForeignKeys.GetText(2);
+			const std::string strFrom = kForeignKeys.GetText(3);
+			std::string strCheckTable = strParent;
+			std::string strCheckColumn = kForeignKeys.GetText(4);
+			std::map<std::string, std::string>::const_iterator itCopy = mapParentCopies.find(strParent + "." + strCheckColumn);
+			if (itCopy != mapParentCopies.end() && !itCopy->second.empty())
+			{
+				strCheckTable = "temp." + itCopy->second;
+				strCheckColumn = "Value";
+			}
+
+			const char* szFrom = strFrom.c_str();
+			sprintf_s(szSQL, "select \"%s\" from %s where %s not null and %s not in (select \"%s\" from %s);",
+				szFrom, szTable, szFrom, szFrom, strCheckColumn.c_str(), strCheckTable.c_str());
+			Database::Results kInvalid;
+			if (!kDB.Execute(kInvalid, szSQL))
+			{
+				sprintf_s(szMessage, "Failure to check references for foreign key %s(%s).", szTable, szFrom);
+				kDB.LogError(szMessage);
+				kDB.LogError(kDB.ErrorMessage());
+				bValid = false;
+				bChecked = false;
+				break;
+			}
+			while (kInvalid.Step())
+			{
+				bValid = false;
+				sprintf_s(szMessage, "Invalid Reference on %s.%s - \"%s\" does not exist in %s", szTable, szFrom, kInvalid.GetText(0), strParent.c_str());
+				kDB.LogError(szMessage);
+			}
+		}
+	}
+
+	for (std::map<std::string, std::string>::const_iterator itCopy = mapParentCopies.begin(); itCopy != mapParentCopies.end(); ++itCopy)
+	{
+		if (!itCopy->second.empty())
+		{
+			sprintf_s(szSQL, "drop table temp.%s;", itCopy->second.c_str());
+			kDB.Execute(szSQL);
+		}
+	}
+
+	kDB.LogMessage(bValid ? "Passed Validation." : "Failed Validation.");
+	return bValid;
+}
+
+//------------------------------------------------------------------------------
 bool CvDllDatabaseUtility::ValidateGameDatabase()
 {
 	//This function contains a suite of useful game database unit tests that will
@@ -547,7 +666,7 @@ bool CvDllDatabaseUtility::ValidateGameDatabase()
 	//Validate FK constraints
 	{
 		cvStopWatch watch("Validate FK Constraints");
-		DB.ValidateFKConstraints();
+		ValidateFKConstraints(DB);
 	}
 
 	LogMsg("Performing Localization Checks");
