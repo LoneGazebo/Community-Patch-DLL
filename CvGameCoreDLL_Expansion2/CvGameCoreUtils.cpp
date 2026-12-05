@@ -118,7 +118,7 @@ static void AppendToAssertLog(const char* szKind, const char* expr, const char* 
 	ctime_s(timeBuffer, sizeof(timeBuffer), &rawtime);
 	timeBuffer[24] = '\0'; // Remove newline
 
-	fprintf(pLog, "\n[%s] %s in %s:%u\n", timeBuffer, szKind, file, line);
+	fprintf(pLog, "\n[%s] %s in %s:%u\n", timeBuffer, szKind, ShortenFilePath(file), line);
 	fprintf(pLog, "Expression: %s\n", expr);
 	if (msg && *msg) {
 		fprintf(pLog, "Message: %s\n", msg);
