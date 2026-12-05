@@ -626,11 +626,12 @@ bool CvDealAI::IsDealWithHumanAcceptable(CvDeal* pDeal, PlayerTypes eOtherPlayer
 	if (pDeal->GetSurrenderingPlayer() == GetPlayer()->GetID())
 	{
 		int iMaxPeace = (GetCachedValueOfPeaceWithHuman() * -1);
-		if (iTotalValueToMe < 0)
-			iTotalValueToMe *= -1;
-
-		if (iTotalValueToMe <= iMaxPeace)
+		int iCostToMe = -iTotalValueToMe;
+		if (iCostToMe <= iMaxPeace)
+		{
+			iTotalValueToMe = iCostToMe;
 			return true;
+		}
 	}
 
 	// Peace deal where we're not surrendering, value must equal cached value
@@ -929,7 +930,7 @@ int CvDealAI::GetTradeItemValue(TradeableItems eItem, bool bFromMe, PlayerTypes 
 
 	//cache lookup
 	PlayerTypes eMyPlayer = GetPlayer()->GetID();
-	SDealItemValueParams currentCall(eItem, bFromMe, eOtherPlayer, iData1, iData2, iData3, bFlag1, iDuration, bEqualize);
+	SDealItemValueParams currentCall(eItem, bFromMe, eOtherPlayer, iData1, iData2, iData3, bFlag1, iDuration, bIsAIOffer, bEqualize);
 	if (m_dealItemValues.find(currentCall) != m_dealItemValues.end())
 		return m_dealItemValues[currentCall];
 
@@ -1241,7 +1242,11 @@ int CvDealAI::GetGPTForForValueExchange(int iGPTorValue, bool bNumGPTFromValue, 
 	// We passed in Value, we want to know how much GPT we get for it
 	if (bNumGPTFromValue)
 	{
-		int iOneGPTValue = GetOneGPTValue(false);
+		int iDealDuration = max(1, GC.getGame().getGameSpeedInfo().GetDealDuration());
+		int iEffectiveTurns = (iNumTurns > 0) ? iNumTurns : iDealDuration;
+		int iInterestPercent = /*25*/ GD_INT_GET(EACH_GOLD_PER_TURN_VALUE_PERCENT) * iEffectiveTurns / iDealDuration;
+		int iOneGPTValue = (iEffectiveTurns * 100) / (100 + max(iInterestPercent, 0));
+		iOneGPTValue = max(1, iOneGPTValue);
 		// see WithinAcceptableRange
 		return (iGPTorValue + iOneGPTValue / 2 - 1) / iOneGPTValue;
 	}
@@ -3041,7 +3046,7 @@ int CvDealAI::GetThirdPartyWarValue(bool bFromMe, PlayerTypes eOtherPlayer, Team
 
 	// Scale with WarmongerHate flavor
 	// Rationale: If the AI hates warmongers, they'll require more in order to go to war, and they'll also pay more to have others wage their battles
-	iItemValue *= bFromMe ? GetPlayer()->GetDiplomacyAI()->GetWarmongerHate() : GetPlayer()->GetDiplomacyAI()->GetWarmongerHate() / 2;
+	iItemValue *= bFromMe ? GetPlayer()->GetDiplomacyAI()->GetWarmongerHate() : max(1, GetPlayer()->GetDiplomacyAI()->GetWarmongerHate() / 2);
 
 	if (!kPlayerDeclaringWar.isHuman(ISHUMAN_AI_DIPLOMACY))
 	{

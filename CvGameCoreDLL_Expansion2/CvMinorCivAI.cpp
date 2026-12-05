@@ -5090,6 +5090,8 @@ void CvMinorCivAI::DoChangeAliveStatus(bool bAlive)
 		}
 		if (MOD_BALANCE_VP)
 		{
+			SetRebellion(false);
+			SetRebellionActive(false);
 			SetTurnsSinceRebellion(0);
 		}
 
@@ -11807,6 +11809,8 @@ void CvMinorCivAI::DoDefection()
 	for (int iMajorLoop = 0; iMajorLoop < MAX_MAJOR_CIVS; iMajorLoop++)
 	{
 		PlayerTypes eMajorLoop = (PlayerTypes) iMajorLoop;
+		if (!GET_PLAYER(eMajorLoop).isAlive() || !IsHasMetPlayer(eMajorLoop))
+			continue;
 
 		if((GET_PLAYER(eMajorLoop).GetPlayerPolicies()->GetLateGamePolicyTree() == ePreferredIdeology) && (ePreferredIdeology != NO_POLICY_BRANCH_TYPE))
 		{

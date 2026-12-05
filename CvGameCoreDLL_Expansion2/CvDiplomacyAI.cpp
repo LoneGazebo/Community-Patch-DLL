@@ -25519,7 +25519,7 @@ void CvDiplomacyAI::DoUpdatePeaceTreatyWillingness(bool bMyTurn)
 		bool bCapturedAnyCityWeWantToLiberate = false;
 		bool bWeAreInAnyDanger = false;
 		bool bAnySeriousDangerUs = false;
-		bool bAllWarsArePhony = false;
+		bool bAllWarsArePhony = true;
 		bool bFailedAnyVassalagePrereq = false;
 		int iLowestWarScore = 0;
 		int iLowestTurnsSinceCityCapture = INT_MAX;
@@ -25672,7 +25672,7 @@ void CvDiplomacyAI::DoUpdatePeaceTreatyWillingness(bool bMyTurn)
 			continue;
 		}
 		// If this is a phony war and they're not in danger, let's offer peace.
-		else if (bAllWarsArePhony && !bTheyAreInAnyDanger)
+		else if (bPopulatedWarAllies && bAllWarsArePhony && !bTheyAreInAnyDanger)
 		{
 			vMakePeaceTeams.push_back(*it);
 			if (bLog)
