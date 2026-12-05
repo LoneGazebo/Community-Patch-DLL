@@ -7,11 +7,15 @@ import tempfile
 from pathlib import Path
 import argparse
 import sys
+import shutil
 
 class Config(Enum):
     Release = 0
     Debug = 1
 
+if 'VS90COMNTOOLS' not in os.environ:
+    sys.exit('VS90COMNTOOLS is not set: Visual C++ 2008 (VC9) is not installed. Use build_vp_clang_sdk.py, or install VC9 with '
+             'install-vc9.ps1 from https://github.com/JohnsterID/vc9-toolset (it sets VS90COMNTOOLS).')
 VS_2008_VARS_BAT = Path(os.environ['VS90COMNTOOLS']).joinpath('vsvars32.bat')
 CORE_DLL = 'CvGameCore_Expansion2'
 PROJECT_DIR = Path().resolve()
@@ -469,6 +473,18 @@ def link_dll(link: str, link_args: list[str], build_dir: Path, out_dir: Path, lo
         sys.exit(1)
     print(f'linking dll finished after {end_time - start_time} seconds')
 
+def warn_if_32bit_linker(config: Config):
+    """The Release build links with LTO, which needs more memory than a 32-bit lld-link.exe can use."""
+    linker = shutil.which('lld-link.exe')
+    if config != Config.Release or linker is None:
+        return
+    with open(linker, 'rb') as f:
+        header = f.read(4096)
+    pe = int.from_bytes(header[0x3c:0x40], 'little')
+    if header[pe + 4:pe + 6] == b'\x4c\x01':  # IMAGE_FILE_MACHINE_I386
+        print(f'WARNING: {linker} is 32-bit; the Release (LTO) link can run out of memory. '
+              'Put a 64-bit LLVM (C:\\Program Files\\LLVM\\bin) first in PATH.')
+
 arg_parser = argparse.ArgumentParser(description='Build VP.')
 arg_parser.add_argument('--config', type=str, default='debug', choices=['release', 'debug'])
 arg_parser.add_argument('-j', '--jobs', type=int, default=default_jobs(), help=f'concurrent compiles (default: {default_jobs()}, one per logical CPU)')
@@ -477,6 +493,7 @@ config = Config.Release if args.config == 'release' else Config.Debug
 
 cl = 'clang-cl.exe'
 link = 'lld-link.exe'
+warn_if_32bit_linker(config)
 build_dir = PROJECT_DIR.joinpath(BUILD_DIR[config])
 out_dir = PROJECT_DIR.joinpath(PROJECT_DIR, OUT_DIR[config])
 cl_args = ' '.join(build_cl_config_args(config))
