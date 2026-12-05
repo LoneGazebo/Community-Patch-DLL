@@ -8,6 +8,7 @@
 #include "CvGameCoreDLLPCH.h"
 #include "CvDllTeam.h"
 #include "CvDllContext.h"
+#include "CvGameCoreUtils.h"
 
 CvDllTeam::CvDllTeam(CvTeam* pTeam)
 	: m_uiRefCount(1)
@@ -153,7 +154,9 @@ void CvDllTeam::Read(FDataStream& kStream)
 //------------------------------------------------------------------------------
 void CvDllTeam::Write(FDataStream& kStream) const
 {
-	m_pTeam->Write(kStream);
+	CvBufferedWriteStream kBuffered(kStream);
+	m_pTeam->Write(kBuffered);
+	kBuffered.Flush();
 }
 //------------------------------------------------------------------------------
 int CvDllTeam::GetTechCount() const

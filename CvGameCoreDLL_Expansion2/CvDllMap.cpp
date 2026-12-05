@@ -11,6 +11,7 @@
 #include "CvDllContext.h"
 #include "CvDllMap.h"
 #include "CvDllPlot.h"
+#include "CvGameCoreUtils.h"
 
 CvDllMap::CvDllMap(CvMap* pMap)
 	: m_uiRefCount(1)
@@ -191,7 +192,9 @@ void CvDllMap::Read(FDataStream& kStream)
 //------------------------------------------------------------------------------
 void CvDllMap::Write(FDataStream& kStream) const
 {
-	m_pMap->Write(kStream);
+	CvBufferedWriteStream kBuffered(kStream);
+	m_pMap->Write(kBuffered);
+	kBuffered.Flush();
 }
 //------------------------------------------------------------------------------
 int CvDllMap::Validate()
